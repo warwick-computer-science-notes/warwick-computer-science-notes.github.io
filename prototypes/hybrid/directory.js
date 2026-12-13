@@ -12,7 +12,7 @@ function countLabel(index, path) {
 
 function noteLink(path) {
   const link = document.createElement('a');
-  link.href = '../../?note=' + encodeURIComponent(path);
+  link.href = '?note=' + encodeURIComponent(path);
   link.className = 'note';
   link.textContent = folderName(path)
     .replace(/\.html$/i, '')
@@ -25,11 +25,10 @@ function noteLink(path) {
 
 function renderDirectory(index, path) {
   const main = document.querySelector('main');
-  main.className = 'browser';
   const home = document.createElement('a');
   home.href = './';
   home.textContent = 'Home';
-  if (!Object.hasOwn(index, path) || index[path].isFile) {
+  if (!Object.hasOwn(index, path)) {
     document.title = 'Directory unavailable · Warwick CS Notes';
     const message = document.createElement('p');
     message.textContent = 'This directory is unavailable.';
@@ -43,6 +42,11 @@ function renderDirectory(index, path) {
     .sort((a, b) => folderName(a).localeCompare(folderName(b), 'en', { numeric: true }));
   const accents = ['var(--blue)', 'var(--mauve)', 'var(--mint)', '#fab387'];
   const accent = key => accents[years.indexOf(key) % accents.length] || 'var(--mint)';
+  if (index[path].isFile) {
+    renderReader(trail, accent(trail[1]));
+    return;
+  }
+  main.className = 'browser';
   main.style.setProperty('--accent', accent(trail[1]));
 
   const crumbs = document.createElement('nav');

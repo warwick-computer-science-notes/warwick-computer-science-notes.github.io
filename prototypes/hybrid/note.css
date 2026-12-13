@@ -1,0 +1,39 @@
+/* Applied only to the hybrid preview iframe. */
+:root { color-scheme:dark; zoom:.85 }
+:root[data-theme=pastel] {
+  --bg:#11111b;
+  --surface:#1e1e2e;
+  --red:#f38ba8;
+  --orange:#fab387;
+  --yellow:#f9e2af;
+  --green:#a6e3a1;
+  --blue:#89dceb;
+  --purple:#cba6f7;
+  --accent:#89b4fa;
+}
+body { overflow-wrap:anywhere }
+h1, h2 { scroll-margin-top:1rem }
+#content { min-width:0 }
+#content pre, #content .table-scroll, #content .katex-display, #content .math-inline {
+  max-width:100%;
+  overflow-x:auto;
+  overflow-y:hidden;
+}
+#content .math-inline {
+  display:inline-block;
+  vertical-align:middle;
+  padding-block:.35em;
+  margin-block:-.35em;
+}
+#content .math-inline > .katex { padding-right:.3em }
+#content table { overflow-wrap:normal }
+#content .katex-display { padding-block:.3em }
+#content .katex-display > .katex { width:max-content; min-width:100% }
+@media(max-width:700px) {
+  body { padding:1rem; line-height:1.65 }
+  h1 { font-size:2rem }
+  h2 { font-size:1.65rem }
+  h1:first-child, h2:first-child { margin-top:.5rem }
+  ul, ol { padding-left:1.4rem }
+  th, td { padding:.4rem }
+}
