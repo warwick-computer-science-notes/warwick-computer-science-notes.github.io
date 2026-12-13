@@ -1,54 +1,42 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Warwick Computer Science revision notes">
-  <title>Warwick Revision Notes</title>
+  <meta name="description" content="Computer Science revision notes collab, organised by year and module.">
+  <title>Warwick CS Notes</title>
+  <link rel="icon" href="assets/book.svg">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="styles/directory.css">
+  <link rel="stylesheet" href="styles/reader.css">
+  <script type="module" src="script.js"></script>
 </head>
 <body>
   <header>
-    <a id="site-home" class="header-link" href="https://bluetot.github.io" aria-label="Go to BlueTot home page">Home</a>
-    <button id="toc-toggle" class="icon-button" type="button" aria-label="Toggle table of contents" hidden>☰</button>
-    <button id="back" class="icon-button" type="button" aria-label="Go back" hidden>←</button>
-    <a id="brand" href="./" aria-label="Warwick Revision Notes home">
-      <strong>BlueTot's Revision Notes</strong>
-      <span id="note-title">Home</span>
-    </a>
+    <a class="brand" href="./"><span aria-hidden="true">&lt;/&gt;</span> Warwick CS Notes</a>
+    <a href="https://github.com/warwick-computer-science-notes/warwick-computer-science-notes.github.io">GitHub ↗</a>
   </header>
-  <main id="layout">
-    <section id="landing" class="page-view" hidden>
-      <div class="hero">
-        <p class="eyebrow">Warwick Computer Science</p>
-        <h1>Revision Notes</h1>
-        <p class="hero-copy">My exam revision notes by year and module</p>
-        <button id="browse-notes" class="primary-button" type="button">Browse notes <span aria-hidden="true">→</span></button>
-      </div>
-      <div class="landing-section">
-        <h2>Browse by year</h2>
-        <div id="year-grid" class="entry-grid"></div>
-      </div>
-    </section>
-    <section id="directory-view" class="page-view" hidden>
-      <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
-      <div class="directory-heading">
-        <div><p class="eyebrow">Directory</p><h1 id="directory-title">Notes</h1></div>
-        <p id="directory-count"></p>
-      </div>
-      <div id="dirlist" class="entry-grid"></div>
-    </section>
-    <nav id="toc-panel" aria-label="Table of contents" hidden><div id="toc-list"></div></nav>
-    <div id="note-container" hidden><iframe id="note-frame" title="Selected revision note"></iframe></div>
-    <section id="status-view" class="page-view status-view" hidden aria-live="polite">
-      <div class="status-card">
-        <div class="status-icon" aria-hidden="true">!</div>
-        <h1 id="status-title">Something went wrong</h1>
-        <p id="status-message"></p>
-        <button id="status-action" class="primary-button" type="button">Return home</button>
-      </div>
-    </section>
+  <main tabindex="-1">
+    <p role="status">Loading notes…</p>
   </main>
-  <script src="script.js"></script>
+  <template id="landing">
+    <img src="assets/book.svg" width="112" height="70" alt="">
+    <h1><button type="button" title="Replay flicker" aria-label="Revision Notes — replay flicker">Revision Notes</button></h1>
+    <p>Computer Science revision notes collab</p>
+    <nav id="years" aria-label="Browse by year and module"></nav>
+    <a class="all" href="?note=%2F">Browse all notes →</a>
+  </template>
+  <template id="reader">
+    <div class="reader-bar">
+      <button id="toggle" aria-label="Toggle contents" aria-controls="contents" title="Toggle contents">☰</button>
+      <nav class="crumbs" aria-label="Breadcrumb"></nav>
+    </div>
+    <nav id="contents" aria-label="Table of contents" hidden>
+      <h2>Contents</h2>
+      <div id="sections">Loading…</div>
+    </nav>
+    <div id="shade" hidden></div>
+    <iframe title="Revision note"></iframe>
+  </template>
 </body>
 </html>
