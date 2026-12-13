@@ -1,6 +1,6 @@
 # Warwick Revision Notes
 
-Computer Science revision notes by Warwick students, organised by year and module. Visit the link in the repository's About section to browse the notes.
+Computer Science revision notes collab, organised by year and module. Visit the link in the repository's About section to browse the notes.
 
 ## Modules Covered
 
