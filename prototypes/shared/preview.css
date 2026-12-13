@@ -1,0 +1,128 @@
+* { box-sizing:border-box }
+:root {
+  color-scheme:dark;
+  --blue:#89b4fa;
+  --mauve:#cba6f7;
+  --mint:#94e2d5;
+  --line:#343449;
+  --muted:#a6adc8;
+  --ink:#11111b;
+}
+body {
+  margin:0;
+  min-height:100vh;
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+  color:#cdd6f4;
+  background:var(--ink);
+  font:16px/1.5 Consolas, "Liberation Mono", monospace;
+}
+a { color:inherit; text-decoration:none }
+a:hover, .all:hover { color:var(--mint) }
+:focus-visible { outline:2px solid var(--mint); outline-offset:5px }
+header, footer, footer nav, label, #years, #years a { display:flex; align-items:center }
+header, footer {
+  justify-content:space-between;
+  padding:1.6rem 5vw;
+  font-size:.92rem;
+}
+.brand { font-weight:bold }
+.brand span { color:var(--mint); margin-right:.4em }
+main { margin:auto; width:min(90%, 1040px); padding:3rem 0 }
+h1 { margin:0; font-size:clamp(1rem,9.8vw,5.5rem); line-height:1.1; letter-spacing:-.065em }
+button {
+  background:none;
+  padding:0;
+  color:inherit;
+  border:none;
+  font:inherit;
+  letter-spacing:inherit;
+  cursor:pointer;
+  white-space:pre;
+}
+button span { display:inline-block; position:relative; visibility:hidden }
+button span::after {
+  content:attr(data-glyph);
+  position:absolute;
+  inset:0;
+  visibility:visible;
+  text-align:center;
+}
+button::after { content:"_"; color:var(--mint) }
+p { color:var(--muted); font-size:clamp(1rem,1.6vw,1.15rem); margin:1.2rem 0 2.5rem }
+#years { gap:1rem; flex-wrap:wrap }
+#years a {
+  --accent:var(--blue);
+  font-weight:bold;
+  gap:1.5rem;
+  min-height:54px;
+  font-size:1.2rem;
+}
+#years a:nth-child(even) { --accent:var(--mauve) }
+#years a::after { content:"→"; font-weight:normal; font-size:1.35em }
+.all { display:inline-block; color:var(--muted); margin-top:1.2rem; padding:.6rem 0; font-size:.95rem }
+.minimal { text-align:center }
+.minimal img { margin-bottom:1.7rem }
+.minimal #years { justify-content:center }
+.minimal #years a {
+  color:var(--ink);
+  background:var(--accent);
+  padding:.5rem clamp(.8rem,3vw,2rem);
+  border-radius:7px;
+}
+.minimal #years a:hover { background:#e3e8ff }
+.directory { background:#181825 }
+.directory main { max-width:760px }
+.path { color:var(--mint); margin-bottom:1.4rem; font-size:1.15rem }
+.directory #years { display:block; counter-reset:year; border-top:1px solid var(--line) }
+.directory #years a {
+  border-bottom:1px solid var(--line);
+  padding:1.35rem .7rem;
+  font-size:1.5rem;
+  color:var(--accent);
+}
+.directory #years a::before {
+  counter-increment:year;
+  content:counter(year, decimal-leading-zero);
+  color:var(--muted);
+  font-size:.85rem;
+  font-weight:normal;
+}
+.directory small { margin-left:auto; color:var(--muted); font:normal .95rem Consolas, monospace }
+.directory #years a:hover { background:#232336 }
+.typographic { background:#1e1e2e }
+.typographic header { border-bottom:1px solid var(--line) }
+.typographic h1 { font:700 min(9.7vw,7.3rem)/1.02 Arial, sans-serif; letter-spacing:-.045em }
+.typographic em { font:italic 1.08em Georgia, serif; color:var(--mauve); letter-spacing:-.025em }
+.typographic button span:nth-child(9) { width:.34em }
+.typographic button::after { content:"."; color:#f9e2af }
+.typographic p { margin:2rem 0 3rem }
+.typographic #years { display:inline-flex; gap:5vw; margin-right:5vw; vertical-align:middle }
+.typographic #years a { color:var(--accent); border-bottom:1px solid; font-size:clamp(1.25rem,3vw,2rem) }
+.typographic #years a::after { content:"↗"; font-size:1em }
+.typographic #years a:hover { color:var(--mint) }
+.typographic .all { vertical-align:middle; margin:0 }
+footer {
+  border-top:1px solid var(--line);
+  font-size:.81rem;
+  padding-block:1rem;
+  flex-wrap:wrap;
+  gap:.8rem;
+  color:var(--muted);
+}
+footer nav { flex-wrap:wrap; gap:1.5em; text-transform:capitalize }
+footer a { padding:.5em 0 }
+footer [aria-current] { color:var(--mint); text-decoration:underline; text-underline-offset:.45em }
+select { margin-left:.6rem; padding:.45rem; border:1px solid var(--line); background:#181825; font:inherit }
+@media(max-width:640px) {
+  header { font-size:.8rem; padding-block:1.2rem }
+  main { padding:2rem 0 }
+  .minimal img { width:110px; height:auto }
+  #years a { gap:.7rem; font-size:1rem }
+  .directory #years a { font-size:1.15rem }
+  .typographic #years { display:flex; gap:2rem }
+  .typographic .all { margin-top:1rem }
+  footer { justify-content:center; font-size:clamp(.7rem,3.2vw,.81rem) }
+  footer nav { gap:3vw }
+}
