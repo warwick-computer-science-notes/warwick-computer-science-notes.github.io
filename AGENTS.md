@@ -2,7 +2,7 @@
 
 ## Site structure
 
-- `index.html`, `style.css`, and `script.js` make up the static GitHub Pages viewer. The viewer reads `structure.json` to build the navigation and opens rendered HTML from `notes/` in an iframe.
+- `index.html`, `style.css`, and `script.js` are the viewer entry points. Frontend modules live in `scripts/`, with additional styles in `styles/` and artwork in `assets/`. The viewer reads `structure.json` to build the navigation and opens rendered HTML from `notes/` in an iframe. Keep the Pages artifact assembly in sync with frontend dependencies.
 - Edit Markdown in `content/<year>/<module>/`. When adding a note, map its source to an HTML path under `notes/` in `.tatum/render-list.json`.
 - Tatum renders the notes with the `.tatum/bluetot` template, and `scripts/update-dir-structure.js` generates the navigation index. Git ignores `notes/` and `structure.json`.
 

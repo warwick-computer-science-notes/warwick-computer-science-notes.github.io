@@ -42,9 +42,10 @@ jobs:
 
       - name: Assemble Pages artifact
         run: |
-          mkdir _site
+          mkdir -p _site/scripts
           cp index.html style.css script.js structure.json _site/
-          cp -R notes _site/notes
+          cp scripts/directory.js scripts/reader.js scripts/flicker.js _site/scripts/
+          cp -R assets styles notes _site/
           touch _site/.nojekyll
 
       - name: Upload Pages artifact

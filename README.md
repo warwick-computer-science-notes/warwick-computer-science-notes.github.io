@@ -1,6 +1,6 @@
 # Warwick Revision Notes
 
-A github pages hosted website for Warwick Computer Science revision notes. Visit the URL in the *about* to visit the website.
+Computer Science revision notes by Warwick students, organised by year and module. Visit the link in the repository's About section to browse the notes.
 
 ## Modules Covered
 
@@ -24,6 +24,12 @@ A github pages hosted website for Warwick Computer Science revision notes. Visit
 * CS275 - Probability & Statistics
 
 ## Contributing
+
+### Website viewer
+
+The homepage, directories and reader share `index.html`, `style.css` and the router in `script.js`. Frontend modules in `scripts/` handle directory listings, the reader and the title animation. Their styles live in `styles/`, with the book icon in `assets/`. The reader applies `styles/note.css` to the iframe for responsive layout. Tatum supplies the note colours and typography.
+
+Use the existing `?note=` URLs when sharing a directory or note. The viewer accepts both Windows and Linux path separators. When adding frontend files, check the artifact assembly step in `.github/workflows/pages.yml` so the PR preview and deployed site include them.
 
 ### Rerendering Notes
 

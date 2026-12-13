@@ -5,8 +5,6 @@
   border-bottom:1px solid var(--line);
   background:#181825;
 }
-.reading button::after { content:none }
-.reading button { white-space:normal }
 .reading .reader-bar { display:flex; align-items:center; min-width:0; flex:1; gap:.75rem }
 .reading .crumbs { min-width:0; flex-wrap:nowrap; white-space:nowrap }
 .reading .crumbs span { text-overflow:ellipsis; overflow:hidden }
@@ -19,23 +17,6 @@
   color:var(--accent);
 }
 #toggle:hover { background:#28283b }
-.settings { position:relative }
-.settings summary { cursor:pointer; padding:.6rem 0; color:var(--muted) }
-.settings summary:hover, .settings[open] summary { color:var(--mint) }
-.settings div {
-  position:absolute;
-  right:0;
-  top:calc(100% + .65rem);
-  z-index:4;
-  padding:1rem;
-  background:#1e1e2e;
-  border:1px solid var(--line);
-  border-radius:6px;
-  box-shadow:0 8px 30px #0006;
-}
-.settings label { justify-content:space-between; white-space:nowrap; gap:1rem }
-.settings label + label { margin-top:.75rem }
-.settings select { width:8rem }
 .reading main {
   position:relative;
   display:flex;
@@ -66,7 +47,6 @@
   padding:1.25rem 1rem 2rem;
   font-size:.9rem;
 }
-#contents[data-theme=original] { background:#2a2a3a }
 #contents > a { display:inline-block; padding:.5rem; color:var(--accent) }
 #contents > a:hover { text-decoration:underline }
 #contents h2 { margin:1.25rem .5rem .8rem; font-size:1rem }
@@ -85,11 +65,10 @@
 #shade { position:absolute; inset:0; background:#07071199; z-index:1 }
 @media(max-width:760px) {
   .reading header { flex-wrap:wrap; gap:0 .85rem; padding:.25rem 4vw .5rem; font-size:.8rem }
-  .reading .brand { margin-right:auto }
+  .reading .brand { margin-right:auto; padding-block:.65rem }
   .reading .reader-bar { order:1; flex-basis:100%; gap:.6rem }
   .reading .crumbs { font-size:.8rem; gap:.45rem }
   .reading .crumbs a::after { margin-left:.45rem }
-  .settings div { right:-3rem }
   #contents { position:absolute; inset:0 auto 0 0; z-index:2; width:min(84vw,320px) }
   #sections button { min-height:44px }
 }

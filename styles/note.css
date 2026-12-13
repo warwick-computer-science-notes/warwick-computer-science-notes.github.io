@@ -1,16 +1,4 @@
-/* Applied only to the hybrid preview iframe. */
 :root { color-scheme:dark; zoom:.85 }
-:root[data-theme=pastel] {
-  --bg:#11111b;
-  --surface:#1e1e2e;
-  --red:#f38ba8;
-  --orange:#fab387;
-  --yellow:#f9e2af;
-  --green:#a6e3a1;
-  --blue:#89dceb;
-  --purple:#cba6f7;
-  --accent:#89b4fa;
-}
 body { overflow-wrap:anywhere }
 h1, h2 { scroll-margin-top:1rem }
 #content { min-width:0 }

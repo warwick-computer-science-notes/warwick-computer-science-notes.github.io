@@ -1,55 +1,38 @@
-function renderReader(trail, accent) {
+import { folderLabel, folderLink, noteLabel } from './directory.js';
+
+let desktopOpen = true;
+try {
+  desktopOpen = sessionStorage.getItem('reader-contents') !== 'closed';
+} catch {
+  // The reader also works when browser storage is disabled.
+}
+
+export function renderReader(main, trail, signal) {
   const path = trail.at(-1);
   const moduleName = folderLabel(trail.at(-2));
-  const title = noteLink(path).textContent;
+  const title = noteLabel(path);
   document.title = title + ' · ' + moduleName + ' · Warwick CS Notes';
   document.body.classList.add('reading');
-  document.body.style.setProperty('--accent', accent);
-  document.querySelector('footer').remove();
-  const header = document.querySelector('header');
-  header.querySelector('.brand').insertAdjacentHTML('afterend', `
-    <div class="reader-bar">
-      <button id="toggle" aria-label="Toggle contents" aria-controls="contents" title="Toggle contents">☰</button>
-      <nav class="crumbs" aria-label="Breadcrumb"></nav>
-    </div>
-    <details class="settings">
-      <summary>View</summary>
-      <div>
-        <label>Note colours
-          <select id="palette"><option value="original">Original</option><option value="pastel">Pastel</option></select>
-        </label>
-        <label>Sidebar
-          <select id="sidebar"><option value="dark">Dark</option><option value="original">Original</option></select>
-        </label>
-      </div>
-    </details>`);
-  const crumbs = header.querySelector('.crumbs');
+  const reader = document.querySelector('#reader').content.cloneNode(true);
+  const bar = reader.querySelector('.reader-bar');
+  document.querySelector('.brand').after(bar);
+  signal.addEventListener('abort', () => bar.remove());
+  const crumbs = bar.querySelector('.crumbs');
   const current = document.createElement('span');
   current.textContent = title;
   current.title = title;
   current.setAttribute('aria-current', 'page');
   crumbs.append(...trail.slice(1, -1).map(folderLink), current);
 
-  const main = document.querySelector('main');
-  main.innerHTML = `
-    <nav id="contents" aria-label="Table of contents" hidden>
-      <h2>Contents</h2>
-      <div id="sections">Loading…</div>
-    </nav>
-    <div id="shade" hidden></div>
-    <iframe></iframe>`;
-  const panel = main.querySelector('#contents');
+  const panel = reader.querySelector('#contents');
   const back = folderLink(trail.at(-2));
   back.textContent = '← ' + moduleName;
   panel.prepend(back);
   const sections = panel.querySelector('#sections');
-  const frame = main.querySelector('iframe');
+  const frame = reader.querySelector('iframe');
   frame.title = moduleName + ' · ' + title;
-  const settings = header.querySelector('.settings');
-  const palette = settings.querySelector('#palette');
-  const sidebar = settings.querySelector('#sidebar');
-  const toggle = header.querySelector('#toggle');
-  const shade = main.querySelector('#shade');
+  const toggle = bar.querySelector('#toggle');
+  const shade = reader.querySelector('#shade');
   const mobile = matchMedia('(max-width: 760px)');
 
   function setContents(open) {
@@ -58,19 +41,25 @@ function renderReader(trail, accent) {
     frame.inert = !shade.hidden;
     toggle.setAttribute('aria-expanded', String(open));
     if (open) {
-      settings.open = false;
       panel.querySelector('[aria-current]')?.scrollIntoView({block:'nearest'});
     }
   }
   function resetLayout() {
-    setContents(!mobile.matches && sessionStorage.getItem('reader-contents') !== 'closed');
+    setContents(!mobile.matches && desktopOpen);
   }
-  resetLayout();
-  mobile.onchange = resetLayout;
+  mobile.addEventListener('change', resetLayout, { signal });
   toggle.onclick = () => {
     setContents(panel.hidden);
-    if (!mobile.matches) sessionStorage.setItem('reader-contents', panel.hidden ? 'closed' : 'open');
-    else if (!panel.hidden) back.focus();
+    if (mobile.matches) {
+      if (!panel.hidden) back.focus();
+      return;
+    }
+    desktopOpen = !panel.hidden;
+    try {
+      sessionStorage.setItem('reader-contents', desktopOpen ? 'open' : 'closed');
+    } catch {
+      // Keep the preference in memory for this visit.
+    }
   };
   shade.onclick = () => {
     setContents(false);
@@ -78,39 +67,18 @@ function renderReader(trail, accent) {
   };
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
-    if (settings.open) {
-      settings.open = false;
-      settings.querySelector('summary').focus();
-    } else if (!shade.hidden) shade.click();
-  });
-  document.addEventListener('click', event => {
-    if (!settings.contains(event.target)) settings.open = false;
-  });
-  settings.ontoggle = () => {
-    if (settings.open && mobile.matches) setContents(false);
-  };
+    if (!shade.hidden) shade.click();
+  }, { signal });
 
-  sidebar.value = sessionStorage.getItem('reader-sidebar') || 'dark';
-  palette.value = sessionStorage.getItem('reader-palette') || 'original';
-  panel.dataset.theme = sidebar.value;
-  sidebar.onchange = () => {
-    panel.dataset.theme = sidebar.value;
-    sessionStorage.setItem('reader-sidebar', sidebar.value);
-  };
-  palette.onchange = () => {
-    frame.contentDocument.documentElement.dataset.theme = palette.value;
-    sessionStorage.setItem('reader-palette', palette.value);
-  };
-
-  const stylesheet = new URL('note.css', location.href);
+  const stylesheet = new URL('../styles/note.css', import.meta.url);
   frame.onload = () => {
+    if (signal.aborted) return;
     const doc = frame.contentDocument;
     if (!doc?.querySelector('#content')) {
       frame.replaceWith('Could not load this note. Please return to the module and try again.');
       sections.textContent = 'Note unavailable';
       return;
     }
-    doc.documentElement.dataset.theme = palette.value;
     const link = doc.createElement('link');
     link.rel = 'stylesheet';
     link.href = stylesheet.href;
@@ -121,13 +89,14 @@ function renderReader(trail, accent) {
       table.replaceWith(wrapper);
       wrapper.append(table);
     }
-    doc.addEventListener('pointerdown', () => { settings.open = false; });
     buildSections(doc, sections, () => {
       if (mobile.matches) setContents(false);
       frame.focus();
     });
   };
-  frame.src = '../../notes/' + path.split(/[\\/]/).map(encodeURIComponent).filter(Boolean).join('/');
+  frame.src = 'notes' + path.split('/').map(encodeURIComponent).join('/');
+  main.append(reader);
+  resetLayout();
 }
 
 function buildSections(doc, sections, onSelect) {
