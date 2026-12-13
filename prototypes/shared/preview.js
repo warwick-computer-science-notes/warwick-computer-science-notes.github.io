@@ -1,5 +1,5 @@
 const variant = document.body.className;
-const variants = ['minimal', 'directory', 'typographic'];
+const variants = ['minimal', 'directory', 'typographic', 'hybrid'];
 document.body.insertAdjacentHTML('afterbegin', `
   <header>
     <a class="brand" href="./"><span aria-hidden="true">&lt;/&gt;</span> Warwick CS Notes</a>
@@ -21,26 +21,46 @@ document.body.insertAdjacentHTML('beforeend', `
     </label>
   </footer>`);
 
+function folderName(path) {
+  return path.split(/[\\/]/).pop();
+}
+
+function folderLink(path) {
+  const link = document.createElement('a');
+  link.href = '../../?note=' + encodeURIComponent(path);
+  link.textContent = folderName(path).toUpperCase().replace(/^YEAR\s*(\d+)$/, 'Year $1');
+  return link;
+}
+
+function moduleRow(link, modules) {
+  const row = document.createElement('section');
+  const heading = document.createElement('h2');
+  heading.append(link);
+  const list = document.createElement('div');
+  list.className = 'modules';
+  list.append(...modules.map(folderLink));
+  row.append(heading, list);
+  return row;
+}
+
 async function loadYears() {
   const years = document.querySelector('#years');
   try {
     const response = await fetch('../../structure.json');
     if (!response.ok) throw new Error('Directory unavailable');
     const index = await response.json();
-    const paths = index['/'].children.filter(path => !index[path].isFile)
-      .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
-    for (const path of paths) {
-      const link = document.createElement('a');
-      link.href = '../../?note=' + encodeURIComponent(path);
-      const label = path.split(/[\\/]/).pop().replace(/^year\s*(\d+)$/i, 'Year $1');
-      const count = index[path].children.length;
-      link.textContent = label;
-      if (variant === 'directory') {
+    const folders = parent => index[parent].children.filter(path => !index[path].isFile)
+      .sort((a, b) => folderName(a).localeCompare(folderName(b), 'en', { numeric: true }));
+    for (const path of folders('/')) {
+      const link = folderLink(path);
+      const modules = folders(path);
+      if (variant === 'directory' || variant === 'hybrid') {
+        const count = modules.length;
         const detail = document.createElement('small');
         detail.textContent = count + (count === 1 ? ' module' : ' modules');
         link.append(detail);
       }
-      years.append(link);
+      years.append(variant === 'hybrid' ? moduleRow(link, modules) : link);
     }
   } catch {
     years.textContent = 'Could not load years. Please refresh.';
