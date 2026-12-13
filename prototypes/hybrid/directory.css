@@ -1,0 +1,62 @@
+.hybrid .browser {
+  text-align:left;
+  margin-block:clamp(0rem, 4vh, 3rem) auto;
+  overflow-wrap:anywhere;
+}
+.crumbs, .directory-title, .entries a {
+  display:flex;
+  align-items:center;
+  gap:1rem;
+}
+.crumbs {
+  flex-wrap:wrap;
+  gap:.75rem;
+  font-size:.95rem;
+  color:var(--muted);
+}
+.crumbs a { padding:.5rem 0 }
+.crumbs span { color:var(--accent) }
+.crumbs a::after { content:"/"; margin-left:.75rem; color:#737896 }
+.directory-title { margin:1rem 0 1.75rem; flex-wrap:wrap; align-items:baseline }
+.directory-title h1 { color:var(--accent); font-size:clamp(2.3rem,8vw,3.75rem) }
+.directory-title h1::after { content:"_"; color:var(--mint) }
+.browser small { white-space:nowrap }
+.entries { border-top:1px solid var(--line) }
+.entries a {
+  min-height:60px;
+  border-bottom:1px solid var(--line);
+  padding:.75rem .5rem;
+  font-size:1.15rem;
+  font-weight:bold;
+  color:var(--accent);
+}
+.entries a::before {
+  content:"";
+  flex:none;
+  width:20px;
+  height:16px;
+  background:var(--accent);
+  clip-path:polygon(0 0,40% 0,40% 12.5%,50% 12.5%,50% 25%,100% 25%,100% 100%,0 100%);
+}
+.entries a::after { content:"→"; color:var(--accent); font:normal 1.45rem monospace }
+.entries .note { color:#cdd6f4; min-height:76px }
+.entries .note::before {
+  width:16px;
+  height:20px;
+  background:linear-gradient(var(--ink),var(--ink)) 3px 9px/10px 2px no-repeat,
+    linear-gradient(var(--ink),var(--ink)) 3px 13px/7px 2px no-repeat, var(--accent);
+  clip-path:polygon(0 0,62.5% 0,62.5% 30%,100% 30%,100% 100%,0 100%);
+}
+.entries .note::after { margin-left:auto }
+.entries a:is(:hover,:focus-visible) { color:white; background:#1e1e2e }
+@media(min-width:641px) and (max-height:840px) {
+  .hybrid .browser { margin-top:0; padding-top:.5rem }
+  .directory-title { margin:.5rem 0 1.25rem }
+  .entries a { min-height:54px; padding-block:.45rem }
+}
+@media(max-width:640px) {
+  .hybrid .browser { margin-top:0; padding-block:.5rem }
+  .directory-title { margin:.5rem 0 1.2rem }
+  .entries a { font-size:1rem; padding-inline:.2rem; gap:.75rem }
+  .browser small, .crumbs { font-size:.85rem }
+}

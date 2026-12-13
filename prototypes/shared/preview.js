@@ -1,4 +1,5 @@
 const variant = document.body.className;
+const directoryPath = variant === 'hybrid' ? new URLSearchParams(location.search).get('note') : null;
 const variants = ['minimal', 'directory', 'typographic', 'hybrid'];
 document.body.insertAdjacentHTML('afterbegin', `
   <header>
@@ -25,10 +26,14 @@ function folderName(path) {
   return path.split(/[\\/]/).pop();
 }
 
+function folderLabel(path) {
+  return path === '/' ? 'All notes' : folderName(path).toUpperCase().replace(/^YEAR\s*(\d+)$/, 'Year $1');
+}
+
 function folderLink(path) {
   const link = document.createElement('a');
-  link.href = '../../?note=' + encodeURIComponent(path);
-  link.textContent = folderName(path).toUpperCase().replace(/^YEAR\s*(\d+)$/, 'Year $1');
+  link.href = (variant === 'hybrid' ? '?note=' : '../../?note=') + encodeURIComponent(path);
+  link.textContent = folderLabel(path);
   return link;
 }
 
@@ -43,12 +48,23 @@ function moduleRow(link, modules) {
   return row;
 }
 
-async function loadYears() {
+async function loadPreview() {
   const years = document.querySelector('#years');
+  if (directoryPath !== null) {
+    document.querySelector('footer label').remove();
+    document.querySelector('main').replaceChildren(years);
+    years.textContent = 'Loading directory…';
+  } else {
+    setupFlicker();
+  }
   try {
     const response = await fetch('../../structure.json');
     if (!response.ok) throw new Error('Directory unavailable');
     const index = await response.json();
+    if (directoryPath !== null) {
+      renderDirectory(index, directoryPath);
+      return;
+    }
     const folders = parent => index[parent].children.filter(path => !index[path].isFile)
       .sort((a, b) => folderName(a).localeCompare(folderName(b), 'en', { numeric: true }));
     for (const path of folders('/')) {
@@ -63,60 +79,62 @@ async function loadYears() {
       years.append(variant === 'hybrid' ? moduleRow(link, modules) : link);
     }
   } catch {
-    years.textContent = 'Could not load years. Please refresh.';
+    years.textContent = 'Could not load the directory. Please refresh.';
   }
 }
-loadYears();
+loadPreview();
 
-const title = document.querySelector('h1 em') || document.querySelector('h1');
-const word = title.textContent;
-const replay = document.createElement('button');
-replay.type = 'button';
-replay.title = 'Replay flicker';
-replay.setAttribute('aria-label', word + ' — replay flicker');
-title.replaceChildren(replay);
+function setupFlicker() {
+  const title = document.querySelector('h1 em') || document.querySelector('h1');
+  const word = title.textContent;
+  const replay = document.createElement('button');
+  replay.type = 'button';
+  replay.title = 'Replay flicker';
+  replay.setAttribute('aria-label', word + ' — replay flicker');
+  title.replaceChildren(replay);
 
-// Keep each glyph in its final position, even with proportional type.
-const letters = [...word].map(char => {
-  const slot = document.createElement('span');
-  slot.textContent = char;
-  slot.dataset.glyph = char;
-  replay.append(slot);
-  return slot;
-});
+  // Keep each glyph in its final position, even with proportional type.
+  const letters = [...word].map(char => {
+    const slot = document.createElement('span');
+    slot.textContent = char;
+    slot.dataset.glyph = char;
+    replay.append(slot);
+    return slot;
+  });
 
-// BlueTot's 13-step probability curve, restricted to printable characters.
-const curve = [.008, .039, .098, .183, .288, .406, .529, .652, .765, .861, .935, .983, 1];
-const symbols = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789#%&!?+=/<>[]{}';
-const motion = matchMedia('(prefers-reduced-motion: reduce)');
-const speed = document.querySelector('select');
-const key = 'preview-flicker';
-speed.value = sessionStorage.getItem(key) || '1200';
-let timer;
-function flicker() {
-  clearInterval(timer);
-  const duration = motion.matches ? 0 : Number(speed.value);
-  const start = performance.now();
-  function tick() {
-    const step = duration ? Math.floor((performance.now() - start) * curve.length / duration) : curve.length;
-    const done = step >= curve.length - 1;
-    letters.forEach((letter, i) => {
-      const fixed = done || word[i] === ' ' || (duration === 800 && i % 3 !== 1);
-      const pool = variant === 'typographic' && word[i] === 'i' ? 'il!|:.' : symbols;
-      letter.dataset.glyph = fixed || Math.random() < curve[step]
-        ? word[i] : pool[Math.floor(Math.random() * pool.length)];
-    });
-    if (done) clearInterval(timer);
+  // BlueTot's 13-step probability curve, restricted to printable characters.
+  const curve = [.008, .039, .098, .183, .288, .406, .529, .652, .765, .861, .935, .983, 1];
+  const symbols = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789#%&!?+=/<>[]{}';
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const speed = document.querySelector('select');
+  const key = 'preview-flicker';
+  speed.value = sessionStorage.getItem(key) || '1200';
+  let timer;
+  function flicker() {
+    clearInterval(timer);
+    const duration = motion.matches ? 0 : Number(speed.value);
+    const start = performance.now();
+    function tick() {
+      const step = duration ? Math.floor((performance.now() - start) * curve.length / duration) : curve.length;
+      const done = step >= curve.length - 1;
+      letters.forEach((letter, i) => {
+        const fixed = done || word[i] === ' ' || (duration === 800 && i % 3 !== 1);
+        const pool = variant === 'typographic' && word[i] === 'i' ? 'il!|:.' : symbols;
+        letter.dataset.glyph = fixed || Math.random() < curve[step]
+          ? word[i] : pool[Math.floor(Math.random() * pool.length)];
+      });
+      if (done) clearInterval(timer);
+    }
+    timer = setInterval(tick, 20);
+    tick();
   }
-  timer = setInterval(tick, 20);
-  tick();
+  replay.onclick = flicker;
+  speed.onchange = () => {
+    sessionStorage.setItem(key, speed.value);
+    flicker();
+  };
+  motion.onchange = flicker;
+  const seen = key + '-' + variant;
+  if (!sessionStorage.getItem(seen)) flicker();
+  sessionStorage.setItem(seen, 'seen');
 }
-replay.onclick = flicker;
-speed.onchange = () => {
-  sessionStorage.setItem(key, speed.value);
-  flicker();
-};
-motion.onchange = flicker;
-const seen = key + '-' + variant;
-if (!sessionStorage.getItem(seen)) flicker();
-sessionStorage.setItem(seen, 'seen');
