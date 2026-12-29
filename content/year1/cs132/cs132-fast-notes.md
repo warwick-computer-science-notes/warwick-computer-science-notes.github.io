@@ -1,12 +1,14 @@
-# 1. Numeric Representation & Digital Logic
+# CS132 Fast Notes
 
-## 1.1 Numeric Representation
+## 1. Numeric Representation & Digital Logic
+
+### 1.1 Numeric Representation
 
 - ***Def***. *word size* is the number of bits that can be processed simultaneously
 
-### Negative Numbers
+#### Negative Numbers
 
-#### Signed Magnitude
+##### Signed Magnitude
 
 - **MSB** used as the indicator, $1$ if negative, $0$ otherwise
 - **Advantages**:
@@ -17,7 +19,7 @@
     * Reduced range: $2^N - 1$
     * subtraction is difficult to implement
 
-#### Two's Complement
+##### Two's Complement
 
 - **MSB** represents $-1$ times the place value, i.e. $-2^{N-1}$
 - **Convert positive to negative**:
@@ -32,7 +34,7 @@
     * less intuitive to read
     * asymmetrical range
 
-#### Biased Form
+##### Biased Form
 - Uses two's complement but all values are shifted down by subtracting a bias $B$
 - $B$ is usually $2^{N-1}$ or $2^{N-1}-1$ for $N$ bit number
 - Range: $-B$ to $2^{N-1}-1-B$
@@ -43,16 +45,16 @@
     * bias must be subtracted to get the true value
     * not suitable for direct arithmetic operations without conversion
 
-### Binary Multiplication
+#### Binary Multiplication
 
-#### Unsigned
+##### Unsigned
 
 - Partial product is $2n$ bits
 - Repeat $n$ times:
     * if LSB of multiplier is 1, add multiplicand to $n$ most significant bits of PP
     * shift PP right 1, shift multiplier right 1
 
-#### Signed - Booth's Algorithm
+##### Signed - Booth's Algorithm
 
 - **important**: shift multiplier by 1 left first
 - same as unsigned but:
@@ -62,9 +64,9 @@
     * if we are transitioning from $0$ to $1$: subtract
     * if we are transitioning from $1$ to $0$: add
 
-### Fractional Numbers
+#### Fractional Numbers
 
-#### Fixed Point
+##### Fixed Point
 
 - Specify decimal point place for all decimals
 - **Advantages**
@@ -74,7 +76,7 @@
     * difficult to translate across systems
     * limited range and lower precision for same number of bits
 
-#### Floating Point (IEEE 754-2008)
+##### Floating Point (IEEE 754-2008)
 
 | IEEE Standard 754-208 | binary16 | binary32 (float) | binary64 (double) | binary128 (quad) |
 |:--------|---|----|-----|---|
@@ -90,25 +92,25 @@ $$\text{value} = (-1)^s \times (1 + m) \times 2^{e - B} $$
 For *floats*:
 - $$ \text{value} = (-1)^s \times (1 + m) \times 2^{e - 127} $$
 
-#### Floating Point Arithmetic
+##### Floating Point Arithmetic
 
 - shift mantissa to make both exponents match
 - then add the mantissas
 
-#### Floating Point Multiplication
+##### Floating Point Multiplication
 
 - Multiply mantissas
 - Add exponents
 - Round down results
 
-## 1.2 Digital Logic
+### 1.2 Digital Logic
 
-### Laws of Boolean Algebra
+#### Laws of Boolean Algebra
 
 - **most important one**: (absoprtion law variant)
     * $$A + \bar{A} \cdot B = A + B$$
 
-### Karnaugh Maps
+#### Karnaugh Maps
 
 - remember - inputs follow **gray code** - $00, 01, 11, 10$
 - find groupings of *powers of 2*
@@ -119,11 +121,11 @@ For *floats*:
 - **Disadvantages**:
     * not all functions can be represented, e.g. **XOR**
 
-# 2. Computational & Sequential Logic
+## 2. Computational & Sequential Logic
 
-## 2.1 Computational Logic
+### 2.1 Computational Logic
 
-### Universal Gates
+#### Universal Gates
 
 - **NAND** and **NOR** are universal gates.
 - We can express everything as a NAND gate:
@@ -134,7 +136,7 @@ For *floats*:
 
 ![Screenshot](../../Images/img_20250611_220145.png)
 
-### Adders
+#### Adders
 
 - 1-bit half adder:
     * sum is **XOR**
@@ -156,18 +158,18 @@ For *floats*:
 - The **N**-bit full adder-subtractor is created by doing a **BITWISE XOR** with $b$ and the subtract line $Z$, and pass $Z$ into the carry in.
 - This effectively computes `a + ~b + 1`, which is the same as `a - b` in two's complement
 
-### Decoders and Encoders
+#### Decoders and Encoders
 
 - **Decoder** takes $n$ bit string and selects *one* output line depending on the value of the bit string, denoted by $n \times m$ decoder
 - **Encoder** is opposite - inputs decide which outputs are high or low, denoted by $m \times n$ encoder. **only one input can be active at a time**
 ![Screenshot](../../Images/img_20250611_220822.png)
 
-#### Active High vs Active Low
+##### Active High vs Active Low
 
 - **Def*** *active high* is when the signal performs its function when the logic level is $1$
 - *active low* is same, but for logic level $0$
 
-### Mux and Demux
+#### Mux and Demux
 
 - **MUX** selects an input line based on a signal, named as $n-1$ MUX (note *hyphen* is used)
 - **DEMUX** selects which line an output can appear on,b ased on a signal and input line, named as $1-n$ DEMUX
@@ -175,20 +177,20 @@ For *floats*:
 ![Screenshot](../../Images/img_20250611_221058.png)
 ![Screenshot](../../Images/img_20250611_221106.png)
 
-### 3-state logic
+#### 3-state logic
 
 - Has 3 states: high, low, unconnected
 - **active low enable**: when enable is 0, input = output.
 - used to connect/disconnect components to a bus
     * **note** this for drawing control units!
 
-### Integrated circuits
+#### Integrated circuits
 
 - **PAL** (programmable array logic) - can only be programmed once
 - **PLA** (programmable logic array) - contains *AND* gates that feed into *OR* gates
 - **FPGA** (field programmable gate array) - contains millions of gates enough to replicate an entire chip
 
-## Sequential Logic
+### Sequential Logic
 
 - **computational vs sequential logic**
     * *computational* - output depends on inputs only
@@ -196,20 +198,20 @@ For *floats*:
 - ***Def***. *flip-flop*: change occurs on either rising or falling edge
 - ***Def***. *latch*: change occurs in both edges
 
-### SR Latch
+#### SR Latch
 
 - **NAND** gate design is active low, **NOR** gate is active high.
 - If both inputs are high or low, there is an undefined state
 
 ![Screenshot](../../Images/img_20250611_222435.png)
 
-#### SR Latch with Enable
+##### SR Latch with Enable
 
 - use **AND** gates if using **NOR** design
 - use **NAND** gates if using **NAND** design
 - connect nand gate up to each of $R$, $S$, and *enable*
 
-### D Latch
+#### D Latch
 
 - Having two inputs on SR latch is difficult to manage:
     * have to manage multiple inputs, and make sure only one is ever active
@@ -218,35 +220,35 @@ For *floats*:
 ![Screenshot](../../Images/img_20250611_222654.png)
 
 
-#### D Latch with Enable
+##### D Latch with Enable
 
 - same design as **SR with enable** but we are using a D latch
 - the D latch with enable effectively copies the input $D$ to the output $Q$ when the enable is active.
 
 ![Screenshot](../../Images/img_20250611_222736.png)
 
-### D Flip Flop
+#### D Flip Flop
 
 - Two D latches connected from *output* to *input*, but the first D latch has a *negated clock*
 - used as **singular unit of memory**
 
 ![Screenshot](../../Images/img_20250611_222812.png)
 
-### Other flip flops
+#### Other flip flops
 
 - **T flip flop**: toggles output on rising/falling edge of clock
 - **JK flip flop**: combines D and T flip flops.
     * when $J = K$, we get a toggle
     * when $J \ne K$, we get a D flip flop
 
-### N bit register
+#### N bit register
 
 - Put $N$ D flip flops in a line, connected to a common clock
     * can use other flip flop but D is the most common
 
 ![Screenshot](../../Images/img_20250611_222932.png)
 
-### N bit shift register
+#### N bit shift register
 
 - connect $N$ D flip flops from *output* to input*
 - to make it **serial**, only log the **final output**, i.e. the output of the last flip flop
@@ -254,7 +256,7 @@ For *floats*:
 
 ![Screenshot](../../Images/img_20250611_223017.png)
 
-### N bit counter
+#### N bit counter
 
 - $N$ D flip flops in a row
 - The negated output $P$ is connected into $D$ for every D flip flop.
@@ -262,11 +264,11 @@ For *floats*:
 
 ![Screenshot](../../Images/img_20250611_223908.png)
 
-# 3. Memory Systems
+## 3. Memory Systems
 
-## Memory Types
+### Memory Types
 
-### Memory Hierarchy
+#### Memory Hierarchy
 
 - The *memory hierarchy* describes the hierarchy of memory types based on their *frequency of access*, *access time*, *capacity required*, and cost per byte.
 - At the top, memory is **fast, expensive and small**. At the bottom, memory is **slow, cheap and large**
@@ -275,12 +277,12 @@ For *floats*:
 
 ![Screenshot](../../Images/img_20250612_102903.png)
 
-### 1. Registers
+#### 1. Registers
 
 - very limited, built into circuitry of processor (less than 1kB)
 - extremely fast as it is very close to components
 
-### 2. Cache
+#### 2. Cache
 
 - Multiple layers - L1, L2, L3, (L4)
 - main block of fast memory
@@ -297,11 +299,11 @@ For *floats*:
     * **Average memory time**:
     $$\text{averge memory time} = \text{hit time} + (\text{miss rate} \times \text{miss penalty})$$
 
-### 3. Main Memory
+#### 3. Main Memory
 
 - Stores the **heap** and **stack**
 
-#### Static RAM
+##### Static RAM
 
 - Stores data using flip-flops, made using $6$ tranistors per bit
 - Uses *4 cross-coupled transition*, which forms a stable logic gate
@@ -318,7 +320,7 @@ For *floats*:
     * higher power consumption
     * not suitable for main memory
 
-#### Dynamic RAM
+##### Dynamic RAM
 
 - Stores data as charge in a capacitor, which discharges over time so it needs to be refreshed periodically
 - Presence or absence of charge represents a 0 or 1
@@ -334,7 +336,7 @@ For *floats*:
     - less reliable
     - higher latency
 
-#### Chip Organisation
+##### Chip Organisation
 
 - just remember there are **address selects** (row select) and **column select**
 - it can be **serial**, where we only select one column, or it could be **parallel**, where we feed a bus into the columns
@@ -344,13 +346,13 @@ For *floats*:
 
 ![Screenshot](../../Images/img_20250612_102126.png)
 
-### 4. Magnetic Disk (HDD)
+#### 4. Magnetic Disk (HDD)
 
 - Contains a collection of *spinning ferromagnetic disks* where we *magnetise* certain pieces of data
 - An *arm* moves in and out of disks to record in particular areas.
 - Disks are constantly spinning
 
-#### Magnetism Strategies
+##### Magnetism Strategies
 
 - ***Def***. *self clocking* = no need separate clock to read off
 - Strategy must be **compact, easy to read, and ideally self clocked**
@@ -369,14 +371,14 @@ For *floats*:
     * *high to low*: 0. *low to high*: 1.
     * self clocking
 
-#### Tracks and Sectors
+##### Tracks and Sectors
 
 - A **track** contains multiple **sectors** separated by a gap
 - Each sector contains a *preamble, data block and ECC*
 - preamble is used for synchronisation
 - $$t_{access} = t_{seek} + t_{latency} + t_{settle} + t_{read}$$
 
-### 5. Optical Disks (tape is not discussed)
+#### 5. Optical Disks (tape is not discussed)
 
 - contains spiral grooves. tracks contain pits and lands
 - difference between land and pit encodes logical 1 or 0
@@ -389,23 +391,23 @@ For *floats*:
 - **DVD**s just use a laser with smaller wavelength
 - optical disks are often used for backup and can handle scratches very well
 
-## Errors in Memory
+### Errors in Memory
 
-### types of errrs
+#### types of errrs
 
 - thermal noise
 - electrical component noise
 - transmission circuit noise
 - magnetic media noise
 
-### single errors
+#### single errors
 
 - ***Def***. small, isolated incidences, can occur randomly
 - can be dealt by:
     * **sending data multiple times** : time and resource expensive
     * **parity bits**: extremely cheap
 
-#### parity bits
+##### parity bits
 
 - simple enough i think
 - **software** - modelled using state transition diagram. if using odd, start at even, vice versa
@@ -423,17 +425,17 @@ For *floats*:
 
 ![Screenshot](../../Images/img_20250612_103725.png)
 
-### burst errors
+#### burst errors
 
 - ***Def***. when a collection of bits change
 
-#### checksum
+##### checksum
 
 - **chunk** the data and calculate a checksum
 - calculate the parity it for each column to generate a new *checksum* character
 - fails if more than $14$ bits error, or even number of errors in bit column
 
-#### block level ECC
+##### block level ECC
 
 - combine parity bits and checksum column
 - capable of detecting and correcting single errors
@@ -443,7 +445,7 @@ For *floats*:
 - **disadvantages**:
     * requires a large block of data
 
-#### word level ECC - hamming codes
+##### word level ECC - hamming codes
 
 - for $m$ check bits we have $2^m - 1$ total bits and $2^m - m - 1$ data bits
 - In hadamard 7,4:
@@ -468,7 +470,7 @@ For *floats*:
     * overhead increases with data size
     * inefficient for large scale storage
 
-#### word level ECC - hadamard codes
+##### word level ECC - hadamard codes
 
 - start with the hadmard matrix $[H]_2 = \begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}$
 - replace each entry with $[H]_{n}$ to get the matrix $[H]_{2n}$
@@ -481,7 +483,7 @@ For *floats*:
     * very high redundancy (low efficiency)
     * impractical for large messages
 
-# 4. I/O
+## 4. I/O
 
 ### Memory Mapped I/O
 
@@ -618,4 +620,4 @@ For *floats*:
 - everything still controlled by processor
 - more complex hardware and software - context switching
 
-# 5 . Processor Architecture
+## 5 . Processor Architecture

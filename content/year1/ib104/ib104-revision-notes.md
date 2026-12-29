@@ -1,8 +1,10 @@
-# 1. Basics of Linear Programming
+# IB104 Revision Notes
 
-## 1.1 Analytics, OR/MS, Mathematical Programming
+## 1. Basics of Linear Programming
 
-### Analytics
+### 1.1 Analytics, OR/MS, Mathematical Programming
+
+#### Analytics
 
 - Analytics is a broader umbrella term
 - Refers to the use of **data**, **statistical analysis**, and **computational models** to gain *insights* and *drive business decisions*.
@@ -14,9 +16,9 @@
     * **Prescriptive analytics** - what should we do?
         * optimisation, simulation
 
-### OR/MS
+#### OR/MS
 
-#### Operational Research (OR)
+##### Operational Research (OR)
 
 - A **scientific** approach to decision-making that involves the operations of organisational systems.
 - Discipline of applying advanced analytical methods to help make better decisions
@@ -33,7 +35,7 @@
     * higher quality
     * lower cost
 
-#### Management Science (MS)
+##### Management Science (MS)
 
 - Application of **OR** in Business contexts or *managerial settings*.
 - Bridges the gap between theoretical models and buiness decision making.
@@ -44,7 +46,7 @@
     * Marketing science
 - Integrates quantitative methods with managerial insights and organisational strategy
 
-#### Development and Impact of OR/MS
+##### Development and Impact of OR/MS
 
 - **Development of OR**
     * started as research on military operations
@@ -58,7 +60,7 @@
     * **Extent and Profile**
         * nearly half of top 500 corporations have an OR/MS department
 
-#### Models
+##### Models
 
 ![Screenshot](../../Images/img_20250531_113754.png)
 
@@ -77,7 +79,7 @@
     2. *restrictions* for decision making
     3. appropriate objective **criterion* for evaluating the alternative
 
-### Mathematical Programming
+#### Mathematical Programming
 
 - **programming** means *planning*, not *computer programming*
 - Seek to *optimise* something subject to some constraints
@@ -93,9 +95,9 @@
     * Non-linear
     * Integer
 
-## 1.2 Linear Programming Formulation
+### 1.2 Linear Programming Formulation
 
-### Linear Programming
+#### Linear Programming
 
 - Linear programming is a technique for dealing with **constrained optimisation problems**, e.g. allocation of limited resources in an optimal manner
 - Three parts ofa n LP model:
@@ -105,7 +107,7 @@
 - All **relationships** of variables are *linear*
     * keep in mind $\max$ and $\min$ aren't actually linear
 
-### Typical LP Applications
+#### Typical LP Applications
 
 - **Manufacturing**
     * decide a product mix to maximise profits
@@ -123,9 +125,9 @@
     * given set of demands, determine which warehouse should ship how much product to which customers
     * to minimise total transportation cost
 
-### Paint Problem
+#### Paint Problem
 
-#### Problem Description
+##### Problem Description
 
 - A company makes **two types of paint** in bulk by mixing two raw materials in different proportions.
 
@@ -137,7 +139,7 @@
 
 - What product mix will maximise the company's gross revenue?
 
-#### Formulation of LP Model
+##### Formulation of LP Model
 
 1. **define appropriate decision variables**
     * let $x_1$ = amount of paint 1, $x_2$ = amount of paint 2
@@ -157,9 +159,9 @@
             * $2x_2 + x_2 \le 8$
             * $x_1, x_2 \ge 0$
 
-## 1.3 Graphical Solution to LP Problems
+### 1.3 Graphical Solution to LP Problems
 
-### Overview
+#### Overview
 
 - The **graphical** method can be used to solve **two-variable** linear programs
 - Plot the constraints on a coordinate plane to identify the **feasible region**.
@@ -167,7 +169,7 @@
     1. shifting the *objective function line* to optimise the value
     2. or comparing the objective function value of all vertices to choose the maximum and minimum
 
-### Plotting Constraints
+#### Plotting Constraints
 
 - For example, the constraints are given as follows:
     * $x_1 + x_2 \le 20$
@@ -182,7 +184,7 @@
 
 ![Screenshot](../../Images/img_20250531_142546.png)
 
-### Method 1
+#### Method 1
 
 - The objective function to be maximised is given as follows: $$z = 3x_1 + 2x_2 $$
 - Follow the following steps:
@@ -192,7 +194,7 @@
 
 ![Screenshot](../../Images/img_20250531_142759.png)
 
-### Method 2
+#### Method 2
 
 - Evaluate the values of objevtive function
     1. Find the vertices of the feasible region by finding intersection points of constraint lines
@@ -205,9 +207,9 @@
 
 ![Screenshot](../../Images/img_20250531_142945.png)
 
-### Special Cases in the Graphical Method
+#### Special Cases in the Graphical Method
 
-#### Multiple Optimum solutions
+##### Multiple Optimum solutions
 
 - For example: $\max z = x + y$
     * $\text{s.t.}$
@@ -218,7 +220,7 @@
 
 ![Screenshot](../../Images/img_20250531_143134.png)
 
-#### Unbounded Solutions
+##### Unbounded Solutions
 
 - For example:$ \max z = x + y$
     * $\text{s.t.}$
@@ -231,7 +233,7 @@
 
 ![Screenshot](../../Images/img_20250531_143333.png)
 
-#### Infeasibility
+##### Infeasibility
 
 - For example: $\max z = x + y$
     * $\text{s.t.}$
@@ -242,13 +244,13 @@
 
 ![Screenshot](../../Images/img_20250531_143437.png)
 
-# 2. Duality of Linear Programming
+## 2. Duality of Linear Programming
 
-## 2.1 Duality in LP - Part I (Introduction)
+### 2.1 Duality in LP - Part I (Introduction)
 
-### Two Related LP Problems
+#### Two Related LP Problems
 
-#### Oil Refinery Problem
+##### Oil Refinery Problem
 
 - Consider the following problem:
     * An oil refinery produces two products: **jet fuel** and **gasoline**.
@@ -258,7 +260,7 @@
         1. Only $10000$ barrels of crude oil are available for processing
         2. Both proucts are shipped in trucks, delivery capacity of truck is $180000$ barrel-miles
     * **Q** - how much of each product should be produced for maximum profit?
-#### Oil Refinery LP
+##### Oil Refinery LP
 
 - We can formulate the problem as an LP.
 - Let $x_1$ = no. of barrels of jet fuel, $x_2$ = no. of barrels of gasoline
@@ -270,7 +272,7 @@
         * $x_1, x_2 \ge 0$
 - By the graphical method, the solution is $x_1^* = 6000, x_2^* = 4000, z^* = 1400$
 
-#### Purchasing Refinery Problem
+##### Purchasing Refinery Problem
 
 - Consider the following related problem:
     * A company would like to **purchase all resources** of the oil refinery, i.e. its crude oil and the delivery capacity of its truck fleet
@@ -278,7 +280,7 @@
     * The price needs to be **high enough** to persuade the oil refinery to sell their resources instead of producing goods/services.
     * **Q** - how does the company set the prices to **minimise** the total cost of purchasing?
 
-#### Purchasing Refinery LP
+##### Purchasing Refinery LP
 
 - Let $p_1$ = price per barrel of crude oil, $p_2$ = price per barrel-mile of truck delivery capacity.
 - **Constraints**:
@@ -296,9 +298,9 @@
 - The optimal prices are $(p_1^*, p_2^*) = (0.05, 0.005)$
 - Minimum purchasing cost $q^* = 1400$, equal to the maximum profit $z^* = 1400$.
 
-### Duality
+#### Duality
 
-#### Duality in Optimisation
+##### Duality in Optimisation
 
 - Provides another persepctive for optimisation problems
 - Useful in problem solving
@@ -315,7 +317,7 @@
         * $z \ge x$
         * $z \ge -x$
 
-#### Duality in Linear Programming
+##### Duality in Linear Programming
 
 - The two problems presented above have a **primal-dual** relationship.
 - There is a **one-to-one** correspondence between *primal* and *dual*:
@@ -343,7 +345,7 @@
     * Coefficients of **objective function** become **constraint RHS** values, and vice versa
     * Read coefficients in constraints **column by column** to create dual
 
-#### Duality in Matrix Form
+##### Duality in Matrix Form
 
 - The duality relationship can be simply expressed in matrix notation:
 - If the primal is:
@@ -355,7 +357,7 @@
 - Note the use of *transpose* to multiply a row and column matrix to produce a constant.
 - If $x_i$ is a free variable, we can set $x_i = x_i' - x_i''$ where both $x_i', x_i'' \ge 0$.
 
-#### Example
+##### Example
 
 - For example, these two LP problems form a primal-dual pair:
 
@@ -363,7 +365,7 @@
 |:-------|------|
 | $$ \max 0.1x_1 + 0.2x_2 \\ \text{s.t.} \\ \hspace{1.5em} x_1 + x_2 \le 10 \\ \hspace{1.5em}x_1 \ge 1 \\ \hspace{1.5em}x_2 \ge 2 \\ \hspace{1.5em}x_1 + 3x_2 \le 18 \\ \hspace{1.5em}x_1 \space \text{free} \\ \hspace{1.5em}x_2 \space \text{free} $$ | $$ \min 10p_1 + p_2 + 2p_3 + 18p_4 \\ \text{s.t.} \\ \hspace{1.5em}p_1 \ge 0 \\ \hspace{1.5em}p_2 \le 0 \\ \hspace{1.5em}p_3 \le 0 \\ \hspace{1.5em}p_4 \ge 0 \\ \hspace{1.5em}p_1 + p_2 + p_4 = 0.1 \\ \hspace{1.5em}p_1 + p_3 + p_4 = 0.2 $$ |
 
-#### Example - Matrix Form
+##### Example - Matrix Form
 
 - We can also express the same primal LP in matrix form:
 
@@ -379,9 +381,9 @@
 |:-------------|-----------------------|
 | $$ \min \textbf{b}^T\textbf{p} \\ \text{s.t.} \space \textbf{p} \ge \textbf{0} \\ \hspace{1.5em} \textbf{A}^T \textbf{p} \ge \textbf{c}$$ | $$ \begin{pmatrix}1 & -1 & 0 & 1 \\ 1 & 0 & -1 & 3\end{pmatrix}\begin{pmatrix}p_1 \\ p_2 \\ p_3 \\ p_4\end{pmatrix} \ge \begin{pmatrix}0.1 \\ 0.2\end{pmatrix}$$ |
 
-## 2.2 Duality in LP - Part II (Formulation)
+### 2.2 Duality in LP - Part II (Formulation)
 
-### Number of Decision Variables and Constraints
+#### Number of Decision Variables and Constraints
 - When given an LP problem, we associate each type of decision variable with a type of constraint, and vice versa.
 - If in the primal we have:
     * $n$ decision variables $\implies$ $n$ constraints in the dual
@@ -391,7 +393,7 @@
     * The **vector** variable maps to a **vector** of constraints
     * The **singular** variable maps to a **single** constraint
 
-### Example - Zero Sum Game
+#### Example - Zero Sum Game
 
 | Primal | Variables, Constraints |
 |:-------|------------------------|
@@ -428,9 +430,9 @@
 
 ![Screenshot](../../Images/img_20250601_112930.png)
 
-## 2.3 Duality in LP - Part III (Duality Theorems)
+### 2.3 Duality in LP - Part III (Duality Theorems)
 
-### Weak Duality
+#### Weak Duality
 
 - Given the matrix forms of the primal-dual pair:
 
@@ -444,24 +446,24 @@
         $$ \textbf{c}^T\textbf{x} \le \textbf{b}^T\textbf{p}$$
     * i.e. the primal objective function is not more than the dual objective function
 
-### Strong Duality
+#### Strong Duality
 
 - Exactly one of the following holds for the primal dual problem pair ($P$, $D$):
     1. Both problems are feasible and optimal solutions $\textbf{x}^*, \textbf{p}^*$ are achievable with $Z_P =Z_D$.
     2. One problem is unbounded and the other is infeasible
     3. Both problems are infeasible
 
-#### Unboundedness
+##### Unboundedness
 - ***Def***. Unboundedness is where there exists a *sequence of feasible solutions* whose objective values go to infinity ($+\infty$ for $\max$, $-\infty$ for $\min$)
 - *does not mean unboundedness of the feasible set*
 
-#### Infeasibility
+##### Infeasibility
 - ***Def***. Infeasibility is when the feasible set is *empty*
 - Infeasible objective values are:
     * $+\infty$ for minimisation
     * $-\infty$ for maximisation
 
-#### Formalisation
+##### Formalisation
 - Using these definitions, we can formalise case 2 and 3
 - Case $2$:
     * $Z_P \to +\infty$ and $Z_D = +\infty$
@@ -470,7 +472,7 @@
     * $Z_P = -\infty$ and $Z_D = +\infty$
 - **NOTE** - Primal is always maximisation here
 
-#### Example
+##### Example
 
 - Take this primal-dual pair:
 
@@ -485,7 +487,7 @@
 - The dual is infeasible, as $x_1, x_2 \le 0$ but we need $x_1 + x_2 \ge 10$. This is impossible as $x_1 + x_2$ will always be non-positive.
 - This is an example of **Case 2** in the **Strong Duality Theorem**.
 
-### Complementary Slackness Theorem
+#### Complementary Slackness Theorem
 
 - Consider a primal-dual feasible solution pair $(\textbf{x}, \textbf{p}$) of $(P)$ and $(D)$.
 - $(\textbf{x}, \textbf{p})$ is an optimal solution pair **if and only if** the following complementary slackness conditions hold:
@@ -495,7 +497,7 @@
 - where $u_i = b_i = \sum_{j=1}^n a_{ij}x_j$ and $v_j = \sum_{i=1}^m p_i a_{ij} - c_j$ are primal and slack dual variables respectively.
 - The CS Theorem applies even when the primal / dual constraints are in the form of equalities
 
-#### Consequences
+##### Consequences
 
 - The **CS** theorem states that:
     * either $u_i$ or $p_i = 0, \forall i$
@@ -507,7 +509,7 @@
     * i.e. if resources are not used up in the *primal*, the resources must be used up in the *dual*
     * We can eliminate variables to make it solvable by hand.
 
-#### Example
+##### Example
 
 - Take this primal-dual pair:
 
@@ -535,11 +537,11 @@
 - Solving the system of equations: $(p_1^*, p_4^*) = (0.05, 0.05)$
 - Hence the optimal dual solution is $$\textbf{p}^* = \begin{pmatrix}0.05 & 0 & 0 & 0.05\end{pmatrix}^T$$
 
-## 2.4 Transportation Problem - Part I (Intro, BFS)
+### 2.4 Transportation Problem - Part I (Intro, BFS)
 
-### Overview
+#### Overview
 
-#### General Description of the TP
+##### General Description of the TP
 
 1. A set of $m$ **supply points** from which a good/service is shipped. Supply point $i$ can supply at most $s_i$ units.
 2. A set of $n$ **demand points** to which the good is shipped. Demand point $j$ must receive at least $d_j$ units of the shipped good.
@@ -551,7 +553,7 @@
 
 ![Screenshot](../../Images/img_20250601_132239.png)
 
-#### LP Formulation
+##### LP Formulation
 
 - Let $X_{ij}$ be the number of units shipped from supply point $i$ to demand point $j$.
 - The TP is formulated as so:
@@ -564,7 +566,7 @@
 - There are $n$ inequalities corresponding to **demand constraints**.
 - There are $mn$ decision variables.
 
-#### Balanced TP
+##### Balanced TP
 
 - ***Def***. If *total supply equals total demand*, the problem is said to be a **balanced** transportation problem.
 
@@ -577,14 +579,14 @@
     * Hence we **must** have equalities only.
 - It is simple to find a basic feasible solution for a **balanced TP**
 
-#### Balancing a TP if $s < d$
+##### Balancing a TP if $s < d$
 
 - If a TP has $s < d$, it has **no feasible solution** as one or more of the demands will be left unmet. 
 - Realistically, a **penalty cost** is associated with unmet demand. 
 - We can add a **dummy supply point** with the capacity of $d - s$, converting the problem into a balanced TP of **minimising the total of the transportation and penalty costs**
 - If *all the penalty costs* are $+\infty$, the problem reduces to the **original infeasibility**
 
-##### Example
+###### Example
 
 - Suppose we have this TP:
 
@@ -609,13 +611,13 @@
 | Dummy | £20 | £22 | £23 | 20 |
 | Demand | 40 | 40 | 40 | (million litres) |
 
-#### Balancing a TP if $s > d$
+##### Balancing a TP if $s > d$
 
 - Similarly, if $s > d$, then we can balance the problem by **adding a dummy demand point**.
 - Since shipments to the dummy demand point are not real, they are assigned a cost of **zero**
     * i.e. the goods stay at the supply point $\implies$ cost is 0.
 
-##### Example
+###### Example
 
 - For example, take this TP:
 
@@ -633,7 +635,7 @@
 |Reservoir 2 | £9 | £7 | £8 | £0 | 80 |
 | Demand | 40 | 40 | 40 | 10 | (million litres) |
 
-### Basic Feasible Solution
+#### Basic Feasible Solution
 
 - There are two simple methods for finding a **BFS** for a *balanced TP:
     * Northwest-Corner Method (NWC)
@@ -641,14 +643,14 @@
 - These two approaches give a **feasible** solution but is often not **optimal**
 - The **simplex** optimisation method is required to transform a **BFS** into the *optimal solution*
 
-#### Northwest-Corner Method (NWC)
+##### Northwest-Corner Method (NWC)
 
 - Begin in the upper left (northwest) corner of the table and set $x_{11}$ to be as large as possible
     * This value is equal to the **minimum** of the capacities of the column and row.
 - Cross off one of the columns and move to the next available square, heading for the **bottom-right** corner
 - If both column and row **can be crossed off**, only **cross off one**.
 
-##### Example
+###### Example
 
 - We start off with the following TP table:
 
@@ -706,9 +708,9 @@
 | X |- |3|2|0|
 | X |- |-|-|3|
 
-#### Minimum-Cost Method
+##### Minimum-Cost Method
 
-##### Overview
+###### Overview
 
 - The **NWC** method *does not utilise shipping costs*.
 - It can yield an initial BFS easily, but the **total shipping cost may be very high**
@@ -718,13 +720,13 @@
     * If the TP is a maximisation problem, multiply all objective coefficients $c_{ij}$ by $(-1)$ to obtain an equivalent minimisation problem
     * **MC** method does not guarantee optimality of the obtained **BFS**, it is just generally better than the **NWC** method
 
-##### Methodology
+###### Methodology
 
 1. Find decision variable with **smallest shipping cost** ($X_{ij}$). Then assign $X_{ij}$ its largest possible value, which is $\min(s_i, d_j)$.
 2. As in the **NWC** method, cross out row $i$ or column $j$ (but not **both**) and reduce the supply or demand of the uncrossed-out row/col by the value of $X_{ij}$.
 3. Choose the cell with the minimum cost of shipping from the remaining un-crossed out space, and repeat the procedure.
 
-##### Example
+###### Example
 
 - Suppose the **shipping cost tableau** is the following:
 
@@ -784,9 +786,9 @@
 
 - **NOTE** - with the **NWC** and **MC** methods, we always fill out $n + m - 1$ cells where $n$ is the number of rows and $m$ is the number of columns.
 
-## 2.5 Transportation Problem - Part II (Simplex Method)
+### 2.5 Transportation Problem - Part II (Simplex Method)
 
-### Dual of the TP
+#### Dual of the TP
 
 - Recall the **balanced** transportation problem LP:
 
@@ -819,7 +821,7 @@
 |:-----|
 | $$ \max \sum_{i=1}^m s_i u_i + \sum_{j=1}^n d_j v_j \\ \text{s.t.} \\ \hspace{1.5em} u_i + v_j \le c_{ij} \hspace{2em} i \in \{1, ..., m\}, j \in \{1, ..., n\} \\ \hspace{1.5em} u_i, v_j \space \text{are sign free}$$ |
 
-### Optimality
+#### Optimality
 
 - The primal **BFS** $\textbf{x}$ is optimal **if and only if** there exists a feasible solution $(\textbf{u}, \textbf{v})$ to the dual that satisfies the **complementary slackness conditions**:
 
@@ -835,7 +837,7 @@
     * a **basic** variable is a *non-zero* variable
     * Hence a **non-basic** variable is a variable that is $0$.
 
-### TP Simplex Method
+#### TP Simplex Method
 
 1. Balance the problem
 2. Use the **NWC** or **MC** method to find an *initial basic feasible solution* (BFS)
@@ -851,7 +853,7 @@
 
 - **NB** for maximisation problem, the $\le$ in step 4 is replaced by $\ge$ and "greatest" in step 5 is replaced by "least".
 
-### Step 5 - Changing the Basis
+#### Step 5 - Changing the Basis
 
 1. Find a **loop** consisting of the new entering variable and **some** (**not** necessarily all) basic variables
 2. Label the entering variable as odd. Go around the loop and label all the variables alternately as ood or even.
@@ -860,7 +862,7 @@
 
 - **NB** - if the solution is feasible and all CS conditions are satisfied, then the solution is optimal. $\implies$ we can stop.
 
-#### Loops
+##### Loops
 
 - ***Def***. A *loop* is an **ordered sequence** of **at least four different cells** such that:
     1. Any two conseuctive cells lie in either the same row / column
@@ -878,9 +880,9 @@
 * 3. It is not a loop, as there are three cells in the same column
 * 4. It is not a loop, as we cannot connect the start and end.
 
-### Fully Worked Example
+#### Fully Worked Example
 
-#### Problem Statement
+##### Problem Statement
 
 - Consider the following transportation problem of sending tonnes of sugar fromp lant $i$ to city $j$ to minimise transportation cost:
 
@@ -888,7 +890,7 @@
 |:---------------|
 | $$ \min z = 10x_{11} + 12x_{12} + 14x_{13} + 14x_{14} + \\ \hspace{4em} 12x_{21} + 9x_{22} + 11x_{23} + 14x_{24} + \\ \hspace{4em} 17x_{31} + 10x_{32} + 7x_{33} + 9x_{34} \\ \text{s.t.} \\ \hspace{1.5em} \text{(supply constraints)} \\ \hspace{1.5em} x_{11} + x_{12} + x_{13} + x_{14} \le 30 \\ \hspace{1.5em} x_{21} + x_{22} + x_{23} + x_{24} \le 40 \\ \hspace{1.5em} x_{31} + x_{32} + x_{33 } + x_{34} \le 60 \\ \hspace{1.5em} \text{(demand constraints)} \\ \hspace{1.5em} x_{11 } + x_{21} + x_{31} \ge 15 \\ \hspace{1.5em} x_{12} + x_{22} + x_{32} \ge 25 \\ \hspace{1.5em} x_{13} + x_{23} + x_{33} \ge 40 \\ \hspace{1.5em} x_{14} + x_{24} + x_{34} \ge 50 \\ \hspace{1.5em} \text{(non-negativity)} \\ \hspace{1.5em} x_{ij} \ge 0, \forall i, \forall j $$|
 
-#### Basic Feasible Solution
+##### Basic Feasible Solution
 
 - The TP can be formulated as a table:
 
@@ -924,7 +926,7 @@ $$\begin{cases}d_{13} = u_1 + v_3 - c_{13} = 0 + 14 - 14 = 0 \\ d_{14} = u_1 + v
 - If not, enter the $x_{ij}$ with the largest $d_{ij}$ into the basis.
     * $d_{14}$ is the largest slack so we enter $x_{14}$ into the basis.
 
-#### Changing the Basis
+##### Changing the Basis
 
 - Recall that this is our $x_{ij}$ matrix:
 
@@ -974,11 +976,11 @@ $$\begin{cases} d_{12} = v_1 + v_2 - c_{12} = 0 + 10 - 12 = -2 \\ d_{13} = u_1 +
 | 40 | - | 25 | 15 | - |
 | 60 | - | - | 25 | 35 |
 
-# 3. Game Theory
+## 3. Game Theory
 
-## 3.1 Matrix Games
+### 3.1 Matrix Games
 
-### Bi-Matrix Games
+#### Bi-Matrix Games
 
 - ***Def.*** a *bimatrix* is a matrix of pairs.
 - ***Def.*** A player's **utility** is the value they get from playing that option.
@@ -991,7 +993,7 @@ $$\begin{cases} d_{12} = v_1 + v_2 - c_{12} = 0 + 10 - 12 = -2 \\ d_{13} = u_1 +
 | Football | $3,2$ | $1,1$ |
 | Opera | $0,0$ | $2,3$ |
 
-### Zero Sum Games
+#### Zero Sum Games
 
 - Another common *bi-matrix* game is the **matching pennies game**. Two players show either *heads or tails*. If the same, Column player pays Row player £1. If different, Row player pays Column player £1.
 - This is summarised in the following table:
@@ -1012,9 +1014,9 @@ $$\begin{cases} d_{12} = v_1 + v_2 - c_{12} = 0 + 10 - 12 = -2 \\ d_{13} = u_1 +
 | Heads | +1 | -1 |
 | Tails | -1 | +1 |
 
-## 3.2 Strategies
+### 3.2 Strategies
 
-### Definitions
+#### Definitions
 
 - ***Def***. A **strategy** is a complete description of how to play the game
 - ***Def***. A **pure strategy** is where a player plays the same thing every time.
@@ -1023,7 +1025,7 @@ $$\begin{cases} d_{12} = v_1 + v_2 - c_{12} = 0 + 10 - 12 = -2 \\ d_{13} = u_1 +
     * *a pair of strategies for two players*
 - ***Def***. The **value** of a game to a player is the **best** utility the player can guarantee.
 
-#### Example
+##### Example
 
 - Given this zero-sum matrix game:
 
@@ -1033,7 +1035,7 @@ $$\begin{cases} d_{12} = v_1 + v_2 - c_{12} = 0 + 10 - 12 = -2 \\ d_{13} = u_1 +
 - It turns out that the solution of this game is **row 2, col 1**, and this is **the optimal** solution.
 - The game is **worth** £8 to the row player. A rational person would be willing to pay £8 to play it, but not more.
 
-#### Example 2
+##### Example 2
 
 - Given this zero-sum matrix game:
 
@@ -1043,7 +1045,7 @@ $$\begin{cases} d_{12} = v_1 + v_2 - c_{12} = 0 + 10 - 12 = -2 \\ d_{13} = u_1 +
 - This turns out to be the optimal strategy.
 - The game is **worth** £0.5 to the row player.
 
-### Strategy Dominance
+#### Strategy Dominance
 
 - Given a pay-off matrix $\textbf{A} \in \mathbb{R}^{m \times n}$:
 - ***Def***. Pure strategy $i$ is *strictly dominated* for the **maximiser** if there exists a pure strategy $i'$ such that 
@@ -1060,7 +1062,7 @@ $$\begin{cases} d_{12} = v_1 + v_2 - c_{12} = 0 + 10 - 12 = -2 \\ d_{13} = u_1 +
     * In general, a value is **better** for the maximiser if it is larger, and **better** for the minimiser if it is smaller
     * $i$ dominates $i'$ simply means that $i$ is better than $i'$ for all values.
 
-### Game Reduction
+#### Game Reduction
 
 - We can use **strategy dominance** to reduce a zero sum game to a simpler version to solve.
 - Iterative procedure:
@@ -1068,7 +1070,7 @@ $$\begin{cases} d_{12} = v_1 + v_2 - c_{12} = 0 + 10 - 12 = -2 \\ d_{13} = u_1 +
     2. shrink the matrix and repeat. this may reveal strategies that were previously not dominated.
 - **NOTE**: in these examples, $\le$, $\ge$ are used to denote **dominance** not value comparisons.
 
-#### Example 1
+##### Example 1
 
 | A \ B | 1 | 2 | 3 | 4 |
 |:------|---|---|----|---|
@@ -1099,7 +1101,7 @@ $$\begin{cases} d_{12} = v_1 + v_2 - c_{12} = 0 + 10 - 12 = -2 \\ d_{13} = u_1 +
 
 - The resulting matrix game is not reducible, so we stop.
 
-#### Example 2
+##### Example 2
 
 | A \ B | 1 | 2 | 3 |
 |:------|---|---|---|
@@ -1137,7 +1139,7 @@ $$\begin{cases} d_{12} = v_1 + v_2 - c_{12} = 0 + 10 - 12 = -2 \\ d_{13} = u_1 +
 - ***Def***. The optimal pure strategy is the **saddle point**.
 - In this example, the saddle point is $(1,1)$ and the value of the game is $1$.
 
-### Minimax Pure Strategies, Saddle Points
+#### Minimax Pure Strategies, Saddle Points
 
 - **Basic Assumption**
     * Each player plays optimally.
@@ -1149,7 +1151,7 @@ $$\begin{cases} d_{12} = v_1 + v_2 - c_{12} = 0 + 10 - 12 = -2 \\ d_{13} = u_1 +
 
    $$\max_{i = 1,...,m} \min_{k=1,...,n} a_{ik} = a_{\bar{i}\bar{j}} = \min_{j=1,...,n} \max_{k=1,...,m} a_{kj}$$
 
-#### Example 1
+##### Example 1
 
 | A \ B | 1 | 2 | 3 | row min |
 |:------|---|---|---|---------|
@@ -1159,7 +1161,7 @@ $$\begin{cases} d_{12} = v_1 + v_2 - c_{12} = 0 + 10 - 12 = -2 \\ d_{13} = u_1 +
 
 - In this case, the two values are the same and equal $-1$, which is the value of the game.
 
-#### Example 2
+##### Example 2
 
 | A \ B | 1 | 2 | 3 | row min |
 |:------|---|---|---|---------|
@@ -1169,7 +1171,7 @@ $$\begin{cases} d_{12} = v_1 + v_2 - c_{12} = 0 + 10 - 12 = -2 \\ d_{13} = u_1 +
 
 - In this case, the two values are not the same, so there is **no saddle point**.
 
-### Mixed Strategies
+#### Mixed Strategies
 
 - **Fundamental Theorem of Game Theory**
     * Any matrix game has an optimal mixed strategy profile.
@@ -1190,7 +1192,7 @@ $$\begin{cases} d_{12} = v_1 + v_2 - c_{12} = 0 + 10 - 12 = -2 \\ d_{13} = u_1 +
     * $\textbf{p} = (p_1, ..., p_m)$ for player A
     * $\textbf{q} = (q_1, ..., q_n)$ for player B
 
-### Solution Approach
+#### Solution Approach
 
 1. Test for saddle points
 2. Eliminate dominated strategies for both players
@@ -1201,9 +1203,9 @@ $$\begin{cases} d_{12} = v_1 + v_2 - c_{12} = 0 + 10 - 12 = -2 \\ d_{13} = u_1 +
     * Otherwise we have to use the *linear programming approach*
         * not in the module!
 
-## 3.3 Graphical Minimax Method
+### 3.3 Graphical Minimax Method
 
-### Methodology
+#### Methodology
 
 - **NB**: the graphical method only works for a matrix of $m \times 2$ or $2 \times n$.
 
@@ -1225,7 +1227,7 @@ $$\begin{cases} d_{12} = v_1 + v_2 - c_{12} = 0 + 10 - 12 = -2 \\ d_{13} = u_1 +
     6. Find the two row lines $i$ and $j$ that intersect at the solution. Let $p$, $1-p$ be probability of choosing rows $i$ and $j$ respectively.
     7. Solve $c_1(p) = c_2(p)$ to find $p^*$.
 
-### Example - $2 \times 3$ matrix
+#### Example - $2 \times 3$ matrix
 
 - Suppose we have the following matrix game
 
@@ -1257,9 +1259,9 @@ $$\begin{cases} d_{12} = v_1 + v_2 - c_{12} = 0 + 10 - 12 = -2 \\ d_{13} = u_1 +
 - This yeilds the solution $(q^*, v^*) = (\frac{2}{11}, \frac{-15}{11})$.
 - Notice that the value of the game is the same in both cases - this shows that the mixed strategy is optimal.
 
-### Special Cases in the Graphical Method
+#### Special Cases in the Graphical Method
 
-#### Normal Case
+##### Normal Case
 
 - Most cases will have a **unique optimal solution** which use both strategies
 
@@ -1267,42 +1269,42 @@ $$\begin{cases} d_{12} = v_1 + v_2 - c_{12} = 0 + 10 - 12 = -2 \\ d_{13} = u_1 +
 
 - Red line is the minimum of the two columns, i.e. the worst case for the row player
 
-#### Pure Strategy
+##### Pure Strategy
 
 ![Screenshot](../../Images/img_20250602_113237.png)
 
 - If the highest point occurs at the two lines $p = 0$ or $p = 1$, then we have a pure strategy.
 - In this case, row 1 dominates row 2 and the solution is $(r_1, c_1)$.
 
-#### Total Domination
+##### Total Domination
 
 ![Screenshot](../../Images/img_20250602_113335.png)
 
 - There can be cases where one column always dominates the other column
 - In this case, $c_1$ dominates $c_2$. The solution is $(r_2, c_1)$.
 
-#### Full Range
+##### Full Range
 
 ![Screenshot](../../Images/img_20250602_113438.png)
 
 - There can be cases where all the probability values are optimal.
 - The minimum line is equal to $c_1$, so all $p$ values are optimal.
 
-#### Partial Range
+##### Partial Range
 
 ![Screenshot](../../Images/img_20250602_113519.png)
 
 - There can be a line segment of optimal $p$ values
 - i.e. there is a sub-interval of $p$ values of $[0,1]$ that produce the optimal result.
 
-#### Triple Intersection
+##### Triple Intersection
 
 ![Screenshot](../../Images/img_20250602_113639.png)
 
 - There can be cases where there is a triple intersection at the maximum point.
 - In this case, you can take away the green/blue lines and the maximum point will stay the same. But taking away the red line will result in the maximum point changing.
 
-### Visual Proof of the Minimax Theorem
+#### Visual Proof of the Minimax Theorem
 
 - Consider a $2 \times 2$ matrix game, and we plot the graph to find the mixed strategy.
 
@@ -1318,9 +1320,9 @@ $$\begin{cases} d_{12} = v_1 + v_2 - c_{12} = 0 + 10 - 12 = -2 \\ d_{13} = u_1 +
 
 ![Screenshot](../../Images/img_20250602_114126.png)
 
-## 3.4 Converting a Game to an LP
+### 3.4 Converting a Game to an LP
 
-### Linearisation
+#### Linearisation
 
 - In LP we minimise / maxkmise a linear function, not something like $\min$.
 - We can replace $\min$ by a linear program:
@@ -1339,7 +1341,7 @@ $$\begin{cases} d_{12} = v_1 + v_2 - c_{12} = 0 + 10 - 12 = -2 \\ d_{13} = u_1 +
 - This means we find the **largest $c$ value for all $\textbf{x}$** such that $c \le a(\textbf{x})$ and $c \le b(\textbf{x})$. For each $x$, $c$ is the smaller of the two, $a(\textbf{x}), b(\textbf{x})$.
 - **NB**: $x$ is a vector, $c$ is a number.
 
-### Writing a Matrix Game as an LP
+#### Writing a Matrix Game as an LP
 
 - Consider the matrix game:
 
@@ -1359,7 +1361,7 @@ $$\begin{cases} d_{12} = v_1 + v_2 - c_{12} = 0 + 10 - 12 = -2 \\ d_{13} = u_1 +
 - **Connection to Graphical Method**:
     * the three constraints correspond to picking the **highest point** on the minimum line.
 
-### Dual of the Matrix Game
+#### Dual of the Matrix Game
 
 - We can find the dual of the matrix game considered above:
 

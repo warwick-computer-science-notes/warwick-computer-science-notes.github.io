@@ -1,4 +1,6 @@
-# 1. Fundamentals
+# CS140 Revision Notes
+
+## 1. Fundamentals
 
 #### Features of Computer Security
 
@@ -193,7 +195,7 @@
 5. Detection
 6. Reaction
 
-# 2. Secret Key Encryption
+## 2. Secret Key Encryption
 
 ### Overview
 
@@ -544,7 +546,7 @@
 
 - Note that **PGP** used to use **IDEA** as an encryption algorithm but now uses more common algorithms such as **AES** and **3DES**
 
-# 3. Public Key Encryption
+## 3. Public Key Encryption
 
 #### Public Key Encryption
 
@@ -659,7 +661,7 @@
 | **Faster** to perform operations on a shorter key                                                            | The longer the key, the **slower** the operation                                  |
 | Key distribution is **complicated**                                                                          | Key distribution is **easy**                                                      |
 
-# 4. Digital Signature & Certificates
+## 4. Digital Signature & Certificates
 
 ### Digital Signatures
 
@@ -873,7 +875,7 @@ CN=Ligang He
 
 - MD5 is declared cryptographically broken and unsuitable for further use in 2010
 
-# 5. Password Authentication
+## 5. Password Authentication
 
 #### Authentication
 
@@ -999,7 +1001,7 @@ $$\text{Time} = \text{(Total Combinations)}/\text{Speed}$$
 | Keystrokes | `7%` | `0.1%` |
 | Voices | `2%` | `10%` |
 
-# 6. Secure Email
+## 6. Secure Email
 
 #### Terminology
 
@@ -1088,9 +1090,9 @@ $$\text{Time} = \text{(Total Combinations)}/\text{Speed}$$
 
 ![Diagram of PGP Encryption Scheme](../../Images/img_20250524_190118.png)
 
-# 7. Password Cracking
+## 7. Password Cracking
 
-## Methods
+### Methods
 
 There are a few methods of cracking a password hash:
 - **Brute force attack**- not the most efficient approach
@@ -1099,7 +1101,7 @@ There are a few methods of cracking a password hash:
 - **Reverse Look-up tables** - uses hash chains to reduce the storage space
 - **Rainbow tables** - an improvement on look-up tables as it reduces chain collisions.
 
-### Brute Force and Dictionary Attacks
+#### Brute Force and Dictionary Attacks
 
 - The simplest way to crack a hash uses this outline:
     1. **Guess** password
@@ -1111,23 +1113,23 @@ There are a few methods of cracking a password hash:
 - This is the slowest method but easiest to implement.
 - **Brute force** attacks and **dictionary** attacks are two most common ways of guessing passwords
 
-#### Brute Force Attacks
+##### Brute Force Attacks
 - try every possible combination of characters
 - very computationally expensive, the least efficient
 - will eventually find the password after a long time, longer if passwords are more complex and longer
 
-#### Dictionary Attacks
+##### Dictionary Attacks
 - Uses a file containing *words*, *phrases*, *common passwords*, and other strings that are *likely to be used as a password*.
 - These dictionary files are constructed by extracting words from large bodies of text, and even from real databases of passwords.
 - Further processing is often applied to dictionary files, such as replacing words by their equivalent "**leet speak**", e.g. `hello` = `h3110`
 
-### Lookup Tables
+#### Lookup Tables
 
 - In brute force/dictionary cracking, a password is **hashed every single time before being guessed**
 - Lookup tables pre-compute the hashes of passwords, storing the hashes and the corresponding passwords in a lookup table.
 - When given a hash, it looks up the table for the matching password, basically a more efficient dictionary attack.
 
-### Reverse Lookup Tables
+#### Reverse Lookup Tables
 
 **Problem with Dictionary Attack and Lookup Tables**
 - Stores all password possibilities in a large database
@@ -1139,7 +1141,7 @@ There are a few methods of cracking a password hash:
 
 **Uses a technique called a *hash chain***
 
-#### Reduction Functions
+##### Reduction Functions
 
 - We define a **reduction function** $R$, that maps hash values back into **a** password, **not** the original password (it isn't an inverse of the hash function) but just some other password that belongs in the password domain $P$.
 - $P$ is the set of all combinations of length $L$ characters in a character set $W$.
@@ -1150,7 +1152,7 @@ $$\text{The only requirement for the reduction function is to return a value in 
 - E.g. a reduction could be: *obtain the last 5 printable characters in the hash (password length is 5)*
 - So for the hash `2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824`, the result is `^s3b$`
 
-#### Constructing the Hash Chain
+##### Constructing the Hash Chain
 
 - We can construct a hash chain from a starting password $p_1$ by alternating applying the reduction function $R$ and the hash function $H$.
 
@@ -1160,7 +1162,7 @@ $$ p_1 \to h_1 \to p_2 \to h_2 \to p_3 \to h_3 \to p_4 $$
 - We then store the first and last password $p_1$, $p_4$ in each chain as an entry of a table. The resulting table is called the **reverse lookup table**.
 - This method saves space because many passwords and many hashes are generated in the hash chain, but **we only store** the *start* and *end* passwords.
 
-#### Cracking Passwords
+##### Cracking Passwords
 
 - We construct a hash chain starting from a hash $h$.
 
@@ -1171,7 +1173,7 @@ $$ p_1 \to h_1 \to p_2 \to h_2 \to p_3 \to h_3 \to p_4 $$
     2. There is a good chance that the chain will contain the given hash $h$.
     3. If so, the password immediately preceding $h$ in the chain is the **matching password**
 
-#### Example - Cracking Hashes
+##### Example - Cracking Hashes
 
 - Suppose we have the reverse lookup table, using the reduction function $R$ that takes the last 5 printable characters of the hash.
 
@@ -1190,7 +1192,7 @@ $$ p_1 \to h_1 \to p_2 \to h_2 \to p_3 \to h_3 \to p_4 $$
 - This is the matching hash, so the password is `EZG&6`.
 
 
-#### False Alarms
+##### False Alarms
 
 - The **reduction function** we have defined does not represent a 1-1 relation between the hash and the password - 2 different hashes when going through $R$ may give the same output.
 
@@ -1206,7 +1208,7 @@ $$\text{Chain 2:} \hspace{1em} p'_1 \to h'_1 \to p'_p2 \to h'_2 \to p_2 \to h_2 
     - This is because after a certain password, all following passwords in both chains will be the same
     - If this chain was very long, e.g.$k = 10000$, a majority of the chain will be the same (wastes space!)
 
-### Rainbow Table
+#### Rainbow Table
 
 - Rainbow tables are designed to **reduce** chain collisions or false alarms. 
 - It does this by using **different $R$ functions** in different reduction stages when generating the hash chain to reduce the probability of chain collisions.
@@ -1225,12 +1227,12 @@ $$ h (R_k \to) p'_1 (R_1 \to) ... (R_2 \to) ... (R_{k-1} \to) ...$$
 
 ![Screenshot](../../Images/img_20250525_155640.png)
 
-## Defence
+### Defence
 
 - There is no way to prevent brute-force or dictionary attacks.
 - But we can use **password salts** to make loopkup table, reverse lookup table and rainbow table attacks less effective.
 
-### Password Salting
+#### Password Salting
 
 - ***Def***. A salt is a *randomly generated number*.
 - The salt and the password are connected and used by the hash function to generate the hash:
@@ -1238,14 +1240,14 @@ $$h = \text{Hash}(\text{password} + \text{salt})$$
 
 - Both $h$ and the corresponding $\text{salt}$ are stored in the password file.
 
-#### Login Verification
+##### Login Verification
 
 - When a user enteres a password during login:
     * Obtain the **salt** value used to generate the hash for the user in the password file
     * Connect the input password with the **salt**
     * Generate the hash of this input and compare it with the stored hash.
 
-#### Defending against Table Attacks
+##### Defending against Table Attacks
 
 > In order for the lookup table attack to succeed, an attacker **needs to precompute** the tables.
 
@@ -1259,11 +1261,11 @@ $$H(p + s_1), H(p + s_2), ..., H(p + s_n)$$
 
 - In order to **precompute** tables, an attacker needs to generate **many chains** for the same password because it has to consider each possible *salt*.
 
-### Storing Passwords in Linux
+#### Storing Passwords in Linux
 
 > When a user is created, their info is stored in the `/etc/passwd` file and their `hash + salt` is stored in the `/etc/shadow` file. Only the user can read `passwd` and only root can read `shadow`.
 
-#### Password File
+##### Password File
 
 - Linux creates an entry in the `/etc/passwd` file with these details:
     1. Username - used when user logins in
@@ -1276,7 +1278,7 @@ $$H(p + s_1), H(p + s_2), ..., H(p + s_n)$$
 
 ![Screenshot](../../Images/img_20250525_160619.png)
 
-#### Shadow File
+##### Shadow File
 
 - Linux creates an entry in the `/etc/shadow` file with details separated by dollar signs and then colons:
     1. Hash function. E.g. `SHA512` has hash function $6$.
@@ -1291,7 +1293,7 @@ $$H(p + s_1), H(p + s_2), ..., H(p + s_n)$$
 $6$JVGtK2Il$/s.5q4M1WN/ekw2rM26OHId9TPELOcPMmHG.E7zCzSbalzVPgPPGUIB7f7/2mTfj/Lg3RgoKhAkcsBDkJGAN.1:18554:0:99999:7:::
 ```
 
-#### Unix Protection Rules
+##### Unix Protection Rules
 
 - **Unix** may set local rules for setting passwords to help protect passwords:
     - e.g. it can set the length of the password, number of upper/lower case characters or even symbols
@@ -1299,7 +1301,7 @@ $6$JVGtK2Il$/s.5q4M1WN/ekw2rM26OHId9TPELOcPMmHG.E7zCzSbalzVPgPPGUIB7f7/2mTfj/Lg3
     - Salt used (*pseudo-random*)
     - Type of hash can be changed as well
 
-# 8. Access Control
+## 8. Access Control
 
 > Access control specifies what *subject* has what *permission* to access which *object* and enforces the permissions
 
@@ -1505,7 +1507,7 @@ $$(c_1, X_1) \le (c_2, X_2) \space \text{iff} \space c_1 \le c_2 \land X_1 \subs
     * DAC rules are first checked, then the MLS policy rules
     * If the access is rejected by DAC rules, MLS rules will not be checked
 
-# 9. Security & Authentication over Networks
+## 9. Security & Authentication over Networks
 
 - ***Def.*** A protocol is a *fixed pattern of exchanges* betwen two or more parties to achieve a certain task.
 - We can write the protocol in the format below:
@@ -1629,7 +1631,7 @@ A->B : R
 - $A$ and $B$ **will arrive at the same value** which is their secret key: $$s = (v_A)^b \bmod p = (v_B)^a \bmod p$$
 - This works because of **Property 6** of Modular Exponentiation.
 
-# 10. Web Server Security Issues
+## 10. Web Server Security Issues
 
 ### Background
 
@@ -1756,7 +1758,7 @@ Disallow:/private/
 ```
 - When there is sensitive data, we should exclude robots from crawling those files.
 
-# 11. Security with Cookies
+## 11. Security with Cookies
 
 ### Overview of Cookies
 
@@ -1886,7 +1888,7 @@ GMT; Path=/docs; Domain=.example.com; Secure; HttpOnly; HostOnly`.
     * When Bob's browser loads the cookie, the request will be sent along the cookie
     * Bob does not have to click the image
 
-# 12. Security with Virtualisation
+## 12. Security with Virtualisation
 
 ### Virtualisation
 
@@ -2078,7 +2080,7 @@ GMT; Path=/docs; Domain=.example.com; Secure; HttpOnly; HostOnly`.
 
 - The solution is **simple** - hypervisors should prevent any VM from gaining `100%` usage of any resources
 
-# 13. Security with Firewalls
+## 13. Security with Firewalls
 
 ### Network Structure Basics
 

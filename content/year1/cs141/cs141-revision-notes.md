@@ -1,4 +1,6 @@
-# 1. Introduction to Haskell
+# CS141 Revision Notes
+
+## 1. Introduction to Haskell
 
 ### Lambda Calculus
 
@@ -52,7 +54,7 @@ $$ \lambda f . \lambda x . f x$$
 - **Haskell is lazily evaluated**
     * Allows us to write **infinite** objects, such as `[1, 2, ..]` corresponding to **all the natural numbers** starting from $1$.
 
-# 2. Lambdas and Guards
+## 2. Lambdas and Guards
 
 ### Modules
 
@@ -192,7 +194,7 @@ plusFive = (+ 5)
     ```
 - The `otherwise` keyword always evaluates to `True`.
 
-# 3. Introduction to Types
+## 3. Introduction to Types
 
 ### Compilation Steps
 
@@ -254,7 +256,7 @@ id x = x
 
 - *By convention*, all type variables are a **single lowercase letter**.
 
-# 4. Tuples and Lists
+## 4. Tuples and Lists
 
 ### Tuples
 
@@ -409,7 +411,7 @@ splitAt 3 [2,4,6,8,10] === ([2,4,6], [8,10])
 - There is **no function** to change the $n$th element of a list.
 - Indexing is done using the `!!` operator and is also $O(n)$ time complexity.
 
-# 5. Currying
+## 5. Currying
 
 ### Currying
 
@@ -445,7 +447,7 @@ uncurry f = \(x, y) -> f x y
 
 - Normally, the **uncurry** function is used since haskell functions are **curried by default**. 
 
-# 6. Map and Filter
+## 6. Map and Filter
 
 ### List Comprehensions
 
@@ -558,7 +560,7 @@ squares = map (^2) [1..]
 
 - Due to **haskell's laziness**, we can omit the ending position as well to create infinite lists, e.g. *all the natural numbers* as `[0 ..]`
 
-# 7. Type Classes
+## 7. Type Classes
 
 ### Type Classes
 
@@ -701,7 +703,7 @@ instance (Show a, Show b) => Show (a,b) where
 
 - This will be discussed further with **subtypes**.
 
-# 8. Evaluation, Let & Where
+## 8. Evaluation, Let & Where
 
 ### Substitution based Evaluation
 
@@ -812,7 +814,7 @@ sphereDiameterToVol d = 4/3 * pi * r * r * r
         r = d / 2
 ```
 
-# 9. Data Types
+## 9. Data Types
 
 ### Data Oriented Programming
 
@@ -952,7 +954,7 @@ data RPSThrow = Rock | Paper | Scissors
 
 - **NOTE**: *there is no way to derive our own custom type classes automatically*
 
-# 10. Higher Order Functions, Folding
+## 10. Higher Order Functions, Folding
 
 ### Higher Order Functions
 
@@ -1077,7 +1079,7 @@ and = foldr (&&) True
 - `map` and `filter` can be both implemented using `foldr`
 - The `r` in `foldr` signifies that we are **folding rightwards** - this is discussed in the next section
 
-# 11. Fold in Depth, Associativity
+## 11. Fold in Depth, Associativity
 
 ### Associativity
 
@@ -1285,7 +1287,7 @@ times32 x = double $ double $ double $ double $ double x
 times32 = double . double . double . double . double
 ```
 
-# 12. Algebraic Data Types, Type, Newtype
+## 12. Algebraic Data Types, Type, Newtype
 
 ### Algebraic Data Types (revisited)
 
@@ -1415,7 +1417,7 @@ type String = [Char]
 
 - this means that `String` is just a list of characters, hence you can use list operations on Strings.
 
-# 13. Recursive Data Types, Functor, Foldable
+## 13. Recursive Data Types, Functor, Foldable
 
 ### Recursive Data Types
 
@@ -1607,7 +1609,7 @@ type String = [Char]
 - If it is `Nothing`, then there is nothing to do - we return the base case.
 - If it is a `Just`, we apply `f` to the base case and the inner value, and return the result.
 
-# 14. Purely Functional Data Structures
+## 14. Purely Functional Data Structures
 
 ### Binary Trees
 
@@ -1750,7 +1752,7 @@ type String = [Char]
 - Assuming the tree is always well balanced, `OrdTree` gives us $O(\log n)$ access and membership checking.
 - `Data.Set` is implemented similar to `OrdTree`.
 
-# 15. Record Syntax
+## 15. Record Syntax
 
 ### Motivation
 
@@ -1887,7 +1889,7 @@ type String = [Char]
 - Data types are **immutable**, so "updating" a field in a data value is really making a new one with most of the fields copies
 - Accessors can't be used like member accessors: we can't write `s.firstName` because `firstName` is a function
 
-# 16. Kinds and Subtypes
+## 16. Kinds and Subtypes
 
 ### Types
 
@@ -1983,7 +1985,7 @@ type String = [Char]
 
 ![Screenshot](../../Images/img_20250608_214953.png)
 
-# 17. Semigroup and Monoid 
+## 17. Semigroup and Monoid
 
 ### Semigroups
 
@@ -2169,7 +2171,7 @@ type String = [Char]
 
 - There is *one* variant called `foldMap'`, which accumulates strictly as it goes along, similar to `foldl'`.
 
-# 18. Typeclass instances for Functions
+## 18. Typeclass instances for Functions
 
 ### Functions as Values
 
@@ -2280,7 +2282,7 @@ type String = [Char]
 
 - This is the only reasonable `Show` implementation, which is useless.
 
-# 19. Applicative
+## 19. Applicative
 
 ### Lifted Values
 
@@ -2445,7 +2447,7 @@ type String = [Char]
     * So the result is the **pair** of the *minimum* and *maximum*.
 - This can also be thought of as **applying pair** to the *minimum* **and** the *maximum*.
 
-# 20. Monad
+## 20. Monad
 
 ### Motivation
 
@@ -2551,7 +2553,7 @@ m >>= pure === m
 - The motivation for these implementations is that if `Left e` is encountered, we fail the whole computation (i.e. we propagate the error)
 - But if `Right a` is encountered, we continue by applying the function
 
-# 21. State and IO Monads
+## 21. State and IO Monads
 
 ### Recap - Computational Contexts
 
@@ -2684,7 +2686,7 @@ m >>= pure === m
     putStrLn :: String -> IO ()
     ```
 
-# 22. Do Notation
+## 22. Do Notation
 
 ### Do Notation
 
@@ -2789,7 +2791,7 @@ m >>= pure === m
     main = putStrLn "Hello World!"
     ```
 
-# 23. Parsing
+## 23. Parsing
 
 ### Basics of Megaparsec
 
@@ -2920,7 +2922,7 @@ m >>= pure === m
           -> Either ParseErrorBundle a
     ```
 
-# 24. Functional Programming best Practices
+## 24. Functional Programming best Practices
 
 ### 1. Separation of Concerns
 
