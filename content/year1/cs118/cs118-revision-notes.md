@@ -1,5 +1,6 @@
+# CS118 Revision Notes
 
-## Topic 2 - Variables
+## 2. Variables
 
 - **Refinement** - Process of conversion from the specification to high-level program code
 
@@ -88,7 +89,7 @@ Note that two symbols means *LAZY*, one symbol is *STRICT*
 
 Note - **API** = Application Programming Interface
 
-## Topic 4 - Conditional Statements
+## 4. Conditional Statements
 
 - `if`, `else` keywords
 
@@ -201,7 +202,7 @@ switch (var) {
 - Safety critical code
 - When your programs fail
 
-## Topic 5 - Iteration
+## 5. Iteration
 
 - **Bounded Repetition** - We repeat something a *fixed* number of times
 	- *When we know where to **start**, where to **end**, what **iterative step** to take each repetition*
@@ -229,7 +230,7 @@ while (booleanExpression | !doneOnce) {
 
 `continue` - it goes to the **next** iteration
 
-## Topic 6 - Arrays, Methods, Scope & Recursion
+## 6. Arrays, Methods, Scope & Recursion
 
 **Declaring an Array**
 ```java
@@ -292,7 +293,7 @@ public static void main(String[] args) {}
 - A function calls itself
 - Must have a termination condition (base case) to prevent an infinite loop
 
-## Topic 7 - Object Oriented Programming
+## 7. Object Oriented Programming
 
 - Data and operations on data are bundled together in a structure called an Object
 	- Properties - store state
@@ -324,7 +325,7 @@ public static void main(String[] args) {}
 - All objects have an `equals` method
 - Using `==` with objects is asking if the two objects have the same reference
 
-## Topic 8 - Modifiers and Encapsulation
+## 8. Modifiers and Encapsulation
 
 - `public` - can be accessed outside the class
 - `private` - can be accessed only inside the class
@@ -370,7 +371,7 @@ switch (d) {
 }
 ```
 
-## Topic 10 - Inheritance and Polymorphism
+## 10. Inheritance and Polymorphism
 
 - **Classes can inherit from a parent class**
 	- Base class - Superclass
@@ -406,7 +407,7 @@ if (c instanceof Tiger) { /* c is a Tiger */}
 ```
 - Casting objects when they you can't causes a `ClassCastException`, e.g. casting an `Object` to a `Cat` when it's not a `Cat`
 
-## Topic 11 - Abstract Classes and Inheritance
+## 11. Abstract Classes and Inheritance
 
 - An `abstract` class is a special class that cannot be instantiated
 - Allows us to capture common properties and behaviours at an abstract level
@@ -440,7 +441,7 @@ public class TestImpl implements Test {...}
 - **NOTE: multiple interfaces can be implemented**
 	- This kind of allows for *"multiple inheritance"* but there is no confusion, as the interface contains no implementation
 
-## Topic 12 - Exceptions
+## 12. Exceptions
 
 - `try` ... `catch` blocks catch Exceptions
 - Ordering of `catch` blocks is important
@@ -492,7 +493,7 @@ try {
 	- `getCause()`
 	- `initCause(Throwable cause)`
 
-## Topic 13 - Generics
+## 13. Generics
 
 - **Two kinds of error**
 	- Syntactic error - usually picked up at compile-time
