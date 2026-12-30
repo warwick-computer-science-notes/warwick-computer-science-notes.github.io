@@ -87,8 +87,8 @@ The normal build still renders its HTML.
 To paginate a module, give each topic its own Markdown file and render-list entry.
 Add a [pages.json](content/year1/sample/pages.json) array in the same directory.
 Each entry needs a `title` and a local Markdown filename in `file`. List every rendered
-page in the folder exactly once. Array order controls both the module listing and the
-Next link. The last page shows only the page count. Folders without a manifest retain
+page in the folder exactly once. Array order controls the module listing and the Back and Next
+links. Back is omitted on the first page and Next on the last. Folders without a manifest retain
 their existing sorting and have no pagination.
 
 #### Migration plan

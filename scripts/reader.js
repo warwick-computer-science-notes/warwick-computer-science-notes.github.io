@@ -93,18 +93,25 @@ export function renderReader(main, index, trail, signal) {
     if (folder.paginated) {
       const pages = folder.children;
       const position = pages.indexOf(path);
+      const previous = pages[position - 1];
       const next = pages[position + 1];
       const footer = doc.createElement('footer');
       footer.className = 'pagination';
-      footer.textContent = 'Page ' + (position + 1) + ' of ' + pages.length;
-      if (next) {
+
+      function pageLink(key, rel) {
         const link = doc.createElement('a');
-        link.href = new URL('?note=' + encodeURIComponent(next), location.href).href;
+        link.href = new URL('?note=' + encodeURIComponent(key), location.href).href;
         link.target = '_top';
-        link.rel = 'next';
-        link.textContent = 'Next: ' + index[next].title + ' →';
-        footer.append(link);
+        link.rel = rel;
+        link.textContent = rel === 'prev'
+          ? '← Back: ' + index[key].title
+          : 'Next: ' + index[key].title + ' →';
+        return link;
       }
+
+      if (previous) footer.append(pageLink(previous, 'prev'));
+      footer.append('Page ' + (position + 1) + ' of ' + pages.length);
+      if (next) footer.append(pageLink(next, 'next'));
       doc.querySelector('#content').append(footer);
     }
     buildSections(doc, sections, () => {
