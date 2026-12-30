@@ -22,6 +22,7 @@ export function folderLink(path) {
 }
 
 export function sortedChildren(index, path) {
+  if (index[path].paginated) return index[path].children;
   return [...index[path].children].sort((a, b) =>
     Number(index[a].isFile) - Number(index[b].isFile) ||
     folderName(a).localeCompare(folderName(b), 'en', { numeric: true }));
@@ -53,6 +54,7 @@ export function renderLanding(main, index, years, signal) {
 function countLabel(index, path) {
   const children = index[path].children;
   const count = children.length;
+  if (index[path].paginated) return count + (count === 1 ? ' page' : ' pages');
   let unit = 'item';
   if (children.every(child => !index[child].isFile)) {
     if (path === '/') unit = 'year';
@@ -101,7 +103,7 @@ export function renderDirectory(main, index, trail, years) {
     const link = folderLink(key);
     if (index[key].isFile) {
       link.className = 'note';
-      link.textContent = noteLabel(key);
+      link.textContent = index[key].title ?? noteLabel(key);
     } else {
       if (path === '/') link.style.setProperty('--accent', yearAccent(years.indexOf(key)));
       const detail = document.createElement('small');

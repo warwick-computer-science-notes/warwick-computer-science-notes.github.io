@@ -7,10 +7,10 @@ try {
   // The reader also works when browser storage is disabled.
 }
 
-export function renderReader(main, trail, signal) {
+export function renderReader(main, index, trail, signal) {
   const path = trail.at(-1);
   const moduleName = folderLabel(trail.at(-2));
-  const title = noteLabel(path);
+  const title = index[path].title ?? noteLabel(path);
   document.title = title + ' · ' + moduleName + ' · Warwick CS Notes';
   document.body.classList.add('reading');
   const reader = document.querySelector('#reader').content.cloneNode(true);
@@ -88,6 +88,24 @@ export function renderReader(main, trail, signal) {
       wrapper.className = 'table-scroll';
       table.replaceWith(wrapper);
       wrapper.append(table);
+    }
+    const folder = index[trail.at(-2)];
+    if (folder.paginated) {
+      const pages = folder.children;
+      const position = pages.indexOf(path);
+      const next = pages[position + 1];
+      const footer = doc.createElement('footer');
+      footer.className = 'pagination';
+      footer.textContent = 'Page ' + (position + 1) + ' of ' + pages.length;
+      if (next) {
+        const link = doc.createElement('a');
+        link.href = new URL('?note=' + encodeURIComponent(next), location.href).href;
+        link.target = '_top';
+        link.rel = 'next';
+        link.textContent = 'Next: ' + index[next].title + ' →';
+        footer.append(link);
+      }
+      doc.querySelector('#content').append(footer);
     }
     buildSections(doc, sections, () => {
       if (mobile.matches) setContents(false);

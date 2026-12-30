@@ -47,7 +47,7 @@ function renderRoute() {
   const trail = [];
   for (let key = path; key !== null; key = index[key].parent) trail.unshift(key);
   document.body.style.setProperty('--accent', yearAccent(years.indexOf(trail[1])));
-  if (index[path].isFile) renderReader(main, trail, view.signal);
+  if (index[path].isFile) renderReader(main, index, trail, view.signal);
   else renderDirectory(main, index, trail, years);
 }
 

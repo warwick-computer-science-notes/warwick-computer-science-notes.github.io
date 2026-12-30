@@ -76,3 +76,34 @@ To render a new markdown file, add a line to `.tatum/render-list.json` in the fo
 ```json
 "content/year2/cs275/notes.md": "notes/year2/cs275/cs275-revision-notes.html"
 ```
+
+### Paginated modules
+
+Run `make clean`, then `make build`, then `node scripts/update-dir-structure.js --demo`.
+Start the preview server and open [Year 1 / Sample](http://localhost:3000/?note=/year1/sample).
+Run `node scripts/update-dir-structure.js` again to hide the sample from navigation.
+The normal build still renders its HTML.
+
+To paginate a module, give each topic its own Markdown file and render-list entry.
+Add a [pages.json](content/year1/sample/pages.json) array in the same directory.
+Each entry needs a `title` and a local Markdown filename in `file`. List every rendered
+page in the folder exactly once. Array order controls both the module listing and the
+Next link. The last page shows only the page count. Folders without a manifest retain
+their existing sorting and have no pagination.
+
+#### Migration plan
+
+1. Pilot CS131. Start with Number Systems, Linear Algebra and Matrices, Sequences and
+   Series, and Calculus. Split long topics further at subsection boundaries, for
+   example vectors and bases (2.1-2.4), matrix operations (2.5-2.8), and linear
+   transformations and eigenvalues (2.9-2.11).
+2. Keep the existing HTML URL for the opening page. Preserve the original wording,
+   numbering, examples, proofs and equations. Promote topic and subsection headings
+   to H1 and H2 for the reader. Keep each proof, list and maths block together.
+3. Compare the concatenated sources in manifest order with the original, allowing
+   only heading depth and boundary whitespace changes. Check links, images and
+   anchors across splits. Remove obsolete generated files before changing mappings.
+4. Clean-build and test direct links, the section list, Next and browser Back on
+   desktop and mobile. Compare initial HTML size and load time with the original.
+   Repeat module by module. Keep independent sets of notes in separate folders
+   when they need different reading orders.
