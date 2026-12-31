@@ -1,0 +1,25 @@
+{
+    "title": "Fast Notes",
+    "pages": [
+        {
+            "title": "1. Numeric Representation & Digital Logic",
+            "file": "numeric-representation-and-digital-logic.md"
+        },
+        {
+            "title": "2. Computational & Sequential Logic",
+            "file": "computational-and-sequential-logic.md"
+        },
+        {
+            "title": "3. Memory Systems",
+            "file": "memory-systems.md"
+        },
+        {
+            "title": "4. I/O",
+            "file": "io.md"
+        },
+        {
+            "title": "5. Processor Architecture",
+            "file": "processor-architecture.md"
+        }
+    ]
+}

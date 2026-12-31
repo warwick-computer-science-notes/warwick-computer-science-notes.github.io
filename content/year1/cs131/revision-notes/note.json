@@ -1,0 +1,21 @@
+{
+    "title": "Revision Notes",
+    "pages": [
+        {
+            "title": "1. Number Systems",
+            "file": "number-systems.md"
+        },
+        {
+            "title": "2. Linear Algebra and Matrices",
+            "file": "linear-algebra-and-matrices.md"
+        },
+        {
+            "title": "3. Sequences and Series",
+            "file": "sequences-and-series.md"
+        },
+        {
+            "title": "4. Calculus",
+            "file": "calculus.md"
+        }
+    ]
+}

@@ -4,7 +4,7 @@
 
 **Computer architecture** is the science and art of designing computing platforms (hardware, interface, system software, and programming model) to achieve a set of specific goals.
 
-![overview of computer architecture](../../Images/img_20260520_195259.png)
+![overview of computer architecture](../../../Images/img_20260520_195259.png)
 
 ### History of Computer Architecture
 
@@ -42,7 +42,7 @@ New models for performance are required, e.g.
     * tightly-coupled MIMD
     * loosely-coupled MIMD
 
-![flynn's taxonomy](../../Images/img_20260520_195851.png)
+![flynn's taxonomy](../../../Images/img_20260520_195851.png)
 
 ### Measuring performance
 
@@ -85,7 +85,7 @@ $$\text{speedup} = \frac{\text{old time}}{\text{new time}}$$
 
 To solve the problem, we choose both by organising memory into a hierarchy
 
-![memory hierarchy](../../Images/img_20260520_201226.png)
+![memory hierarchy](../../../Images/img_20260520_201226.png)
 
 As we go down the memory hierarchy,
 * decreasing cost per bit
@@ -259,7 +259,7 @@ Limited to block-level erasure. Uses one transistor per bit. Density is superior
 
 If we have a memory hierarchy $M_1, M_2, \cdots, M_N$ like this:
 
-![memory hierarchy](../../Images/img_20260520_213428.png)
+![memory hierarchy](../../../Images/img_20260520_213428.png)
 
 Three essential properties are:
 * **cost per bit**: $C_i > C_{i+1}$
@@ -364,7 +364,7 @@ The process of determining if the VPN exists is called a *probe*.
 3. search the linked list, and if a tag matches the page number, return the frame number.
 4. if no tag matches, there is a *page fault* -> call the page fault handler.
 
-![inverted page table](../../Images/img_20260521_142709.png)
+![inverted page table](../../../Images/img_20260521_142709.png)
 
 Experimental evidence suggests that the average number of probes for access is 1.5 with a well-designed hashing algorithm.
 
@@ -431,7 +431,7 @@ Page size also has an impact on the hit ratio, $H$.
 
 Hence, hit ratio is optimised for some optimum page size. In Linux, a page is usually chosen to be $4\text{KB}$.
 
-![page size vs hit ratio](../../Images/img_20260521_145702.png)
+![page size vs hit ratio](../../../Images/img_20260521_145702.png)
 
 ### Page Replacement Algorithms
 
@@ -499,7 +499,7 @@ Cache memory contains a copy of sections in main memory, and relies on the 'loca
 * **Def**. A **line** is a portion of cache memory capable of holding one block.
 * **Def**. The **tag** is a portion of a cache line used for addressing purposes
 
-![cache lines and main memory blocks](../../Images/img_20260521_154254.png)
+![cache lines and main memory blocks](../../../Images/img_20260521_154254.png)
 
 A **cache hit** occurs when the line exists in cache. A **cache miss** occurs when the line isn't present.
 * A *read miss* is when the processor requests a line in cache that isn't present
@@ -787,7 +787,7 @@ There is one caveat, which is the **read after write** hazard. If a write buffer
 
 This is a common optimisation in most modern processors, as the cost of doing so is almost non-existent.
 
-![write buffer](../../Images/img_20260523_112821.png)
+![write buffer](../../../Images/img_20260523_112821.png)
 
 ##### (6) Avoiding address translation during cache indexing
 
@@ -809,7 +809,7 @@ This reduces the **hit time** as we are overlapping cache access and address tra
 
 **Solution**. Increase the associativity of the cache instead.
 
-![virtually indexed, physically tagged caches](../../Images/img_20260523_114641.png)
+![virtually indexed, physically tagged caches](../../../Images/img_20260523_114641.png)
 
 ### Advanced Cache Optimisations
 
@@ -859,7 +859,7 @@ The primary aim is to increase cache bandwidth, and is ideal if cache access nat
 
 This increases bandwidth and reduces power consumption, as an access can only activate only the required bank.
 
-![multi bank caches](../../Images/img_20260523_142033.png)
+![multi bank caches](../../../Images/img_20260523_142033.png)
 
 #### (5) Non-blocking caches
 
@@ -1456,7 +1456,7 @@ If we are performing an unaligned load, load traverses **two separate cache line
 
 Ideally, we should use *aligned* load and stores, which requires the memory alignment to be at least the size of the vector register (16 byte aligned for a 16 byte register)
 
-![vector alignment](../../Images/img_2026-05-24-19-35.png)
+![vector alignment](../../../Images/img_2026-05-24-19-35.png)
 
 **Common vector register sizes**:
 * Intel SSE vector registers are $128$-bit ($16$-byte), which fit $4$ floats.
@@ -1682,7 +1682,7 @@ An instruction can use different **addressing modes**, including:
 * **program counter relative** - memory value at address $[\text{PC} + \text{value}]$
 * **scaled** - program counter relative, but with multiplicative value
 
-![addressing modes](../../Images/img_2026_05_24_23_09.png)
+![addressing modes](../../../Images/img_2026_05_24_23_09.png)
 
 #### Data Types and Sizes
 
@@ -1722,7 +1722,7 @@ There are also **very long instruction words** (VLIW) where you have *multiple i
 * possible handling of interrupts
 * fetch next instruction
 
-![fetch decode exeute cycle](../../Images/img_2026_05_25_08_52.png)
+![fetch decode exeute cycle](../../../Images/img_2026_05_25_08_52.png)
 
 #### Indirect Cycle
 
@@ -1730,7 +1730,7 @@ The execution of an instruction may involve one or more operands, each of which 
 
 This is known as the **indirect cycle**.
 
-![indirect cycle](../../Images/img_2026_05_25_09_01.png)
+![indirect cycle](../../../Images/img_2026_05_25_09_01.png)
 
 #### Interrupts
 
@@ -1828,7 +1828,7 @@ $$\text{time per instruction} = \frac{\text{time per instruction on unipipelined
 
 The simplest model of instruction pipelining is the **five stage pipeline**.
 
-![five stage pipeline](../../Images/img_2026_05_25_22_38.png)
+![five stage pipeline](../../../Images/img_2026_05_25_22_38.png)
 
 The pipeline consists of these stages:
 
@@ -1870,7 +1870,7 @@ However, there are some performance issues related to pipelining:
 
 **Def**. The *depth* of a pipeline is the number of pipeline stages.
 
-![pipeline registers](../../Images/img_2026_05_26_09_51.png)
+![pipeline registers](../../../Images/img_2026_05_26_09_51.png)
 
 #### Time Calculations
 
@@ -1913,7 +1913,7 @@ Approaches to resolving structural hazards:
 	* add more hardware to design so each instruction can access independent resources at the same time
 	* e.g. use separate instruction and data cache, use an instruction buffer, use multiple ports for memory structures
 
-![structural hazard - memory contention](../../Images/img_2026_05_26_10_13.png)
+![structural hazard - memory contention](../../../Images/img_2026_05_26_10_13.png)
 
 #### Control Hazard
 
@@ -2068,7 +2068,7 @@ $$\text{speedup}_\text{overall} = \frac{\text{old execution time}}{\text{new exe
 
 We typically forward to the execute stage from either the memory stage, or writeback stage.
 
-![data forwarding / bypassing](../../Images/img_2026_05_26_12_06.png)
+![data forwarding / bypassing](../../../Images/img_2026_05_26_12_06.png)
 
 #### Separating Caches
 
@@ -2088,7 +2088,7 @@ This creates a bottleneck at the **Operand Fetch** stage, as it can't receive a 
 
 The **reservation station** is a buffer that stores instructions waiting to enter the execute stage, allowing the pipeline to keep moving and stay full. This enables *out-of-order execution* and prevents *pipeline stalls*.
 
-![reservation station](../../Images/img_2026_05_26_12_12.png)
+![reservation station](../../../Images/img_2026_05_26_12_12.png)
 
 ## 10. Pipeline Design 
 
@@ -2099,7 +2099,7 @@ A central problem in pipeline design is ensuring the pipeline maximises its thro
 
 The **reservation table** is a table where the *rows correspond to pipeline stages*, and the *columns correspond to time units*, and a $\times$ in that cell indicates that the pipeline stage is busy at that time.
 
-![reservation table](../../Images/img_2026_05_26_15_19.png)
+![reservation table](../../../Images/img_2026_05_26_15_19.png)
 
 Pipelines can be more complex than the *simple five stage pipeline*, where
 * **stages operate for more than one time period** (X's in adjacent columns of same row indicate this)
@@ -2184,7 +2184,7 @@ So we go back to the original state.
 
 Therefore, the state diagram looks like this:
 
-![state diagram](../../Images/img_2026_05_26_15_47.png)
+![state diagram](../../../Images/img_2026_05_26_15_47.png)
 
 #### Cycles
 
@@ -2225,7 +2225,7 @@ Superscalars can either be uniform or non-uniform:
 
 In practice, **modern CPUs are non-uniform superscalar processors**.
 
-![superscalar design](../../Images/img_2026_05_26_20_34.png)
+![superscalar design](../../../Images/img_2026_05_26_20_34.png)
 
 ### Superscalar Performance Model
 
@@ -2276,7 +2276,7 @@ This limits the speedup of a program no matter the degree of the superscalar. Fo
 
 ILP can be maximised by compiler-based optimisations and hardware techniques, though parallelism is limited by dependencies.
 
-![instruction level parallelism](../../Images/img_2026_05_26_21_53.png)
+![instruction level parallelism](../../../Images/img_2026_05_26_21_53.png)
 
 **Common limitations to instruction level parallelism include:**
 * true data dependency (read after write)
@@ -2345,7 +2345,7 @@ Out-of-order issuing and completion is most common in modern computer systems - 
 
 In this example, I3 is only issued once I1 and I2 are both done with the execute stage. Similarly, I5 and I6 only complete once they've both completed the execute stages.
 
-![in order issue, in order completion](../../Images/img_2026_05_26_22_54.png)
+![in order issue, in order completion](../../../Images/img_2026_05_26_22_54.png)
 
 #### In-order issue, out-of-order completion
 
@@ -2353,7 +2353,7 @@ In this example, I3 is only issued once I1 and I2 are both done with the execute
 
 This improves performance where instructions require multiple cycles, as faster instructions can complete first without stalling the pipeline.
 
-![in order issue, out of order completion](../../Images/img_2026_05_26_23_00.png)
+![in order issue, out of order completion](../../../Images/img_2026_05_26_23_00.png)
 
 This also introduces the need to solve **output dependencies** (*write after write*), as writes can now be re-ordered. This could lead to incorrect outputs. E.g. if we have
 
@@ -2380,7 +2380,7 @@ To achieve this, the decode and execute stages must be further decoupled:
 	1. requires the available unit, 
 	2. and there are no prohibiting dependencies or conflicts
 
-![out of order issue, out of order completion](../../Images/img_2026_05_26_23_05.png)
+![out of order issue, out of order completion](../../../Images/img_2026_05_26_23_05.png)
 
 However, this introduces the **anti-dependency** (*write after read*) which must be solved. For example,
 
@@ -2410,7 +2410,7 @@ These dependencies are **storage conflicts**, i.e. they depend on the **register
 
 For example,
 
-![register renaming](../../Images/img_2026_05_27_10_56.png)
+![register renaming](../../../Images/img_2026_05_27_10_56.png)
 
 Here, the processor gives each new version of `r3` its own physical register. This eliminates the output dependencies *write after read* and *write after write*, as both versions of the architectural register exist in separate hardware registers.
 
@@ -2446,13 +2446,13 @@ The superscalar starts off with a program consisting of a linear sequence of ins
 
 **Note**. With *branch prediction* and *speculative execution*, some instructions may complete execution and be abandoned. This is handled together with instruction-reordering at the **re-order buffer**.
 
-![superscalar execution](../../Images/img_2026_05_27_11_11.png)
+![superscalar execution](../../../Images/img_2026_05_27_11_11.png)
 
 
 Below is the design of the Intel Core microarchitecture, which is designed as a superscalar processor. In the Intel architecture, there is the *pre-decode* stage, which is required as instructions have varying lengths so the instruction has to be partially decoded to know how long it is.
 
 
-![intel core microarchitecture - superscalar](../../Images/img_2026_05_27_11_19.png)
+![intel core microarchitecture - superscalar](../../../Images/img_2026_05_27_11_19.png)
 
 
 ## 12. Parallel Computer Organisation
@@ -2476,7 +2476,7 @@ SIMD processing can either occur in *time* or in *space*, and this classifies SI
 
 **Note**. Array vs vector processor definition is a purist's distinction.
 
-![vector vs array processor](../../Images/img_2026_05_27_14_00.png)
+![vector vs array processor](../../../Images/img_2026_05_27_14_00.png)
 
 #### Vector Processor
 
@@ -2492,7 +2492,7 @@ VADD VZ, VX, VY
 
 we would start work on each element every clock cycle, and due to pipelining, the vector add would complete in $9$ cycles (if the add pipeline had a depth of $6$).
 
-![pipelined add functional unit](../../Images/img_2026_05_27_14_35.png)
+![pipelined add functional unit](../../../Images/img_2026_05_27_14_35.png)
 
 Vector functional units typically have a **deep pipeline** to execute element operations, which enables a fast clock cycle. This is because:
 
@@ -2508,7 +2508,7 @@ Vector functional units typically have a **deep pipeline** to execute element op
 
 This overlaps the execution of multiple vector instructions, which is commonly known as **vector instruction level parallelism**.
 
-![vector instruction level parallelism](../../Images/img_2026_05_27_14_55.png)
+![vector instruction level parallelism](../../../Images/img_2026_05_27_14_55.png)
 
 #### Array Processor
 
@@ -2525,7 +2525,7 @@ ST A[3:0], VR
 
 Then we would perform the LOAD for all elements in one stage, then the ADD, so on and so forth.
 
-![array processor](../../Images/img_2026_05_27_14_49.png)
+![array processor](../../../Images/img_2026_05_27_14_49.png)
 
 **Comparison to VLIW**. 
 * In a *very long instruction word* (VLIW) processor, we have multiple instructions packed together, and one instruction is given to one processing unit -> each processing unit may receive different instructions.
@@ -2543,7 +2543,7 @@ For example, if the vector register contained $64$ elements and there were only 
 Lane 0 would contain vector elements $0$, $4$, $8$, Lane 1 would contain elements $1, 5, 9$, and so on and so forth.
 
 
-![vector unit containing four lanes](../../Images/img_2026_05_27_14_57.png)
+![vector unit containing four lanes](../../../Images/img_2026_05_27_14_57.png)
 
 #### Advantages and Disadvantages of SIMD Processors
 
@@ -2685,7 +2685,7 @@ Due to the active thread mask, a portion of the threads are **inactive** during 
 
 **Note**. divergence only matters within a warp as warps are executed independently.
 
-![branch divergence](../../Images/img_2026_05_27_17_16.png)
+![branch divergence](../../../Images/img_2026_05_27_17_16.png)
 
 #### GPU Terminology
 
@@ -2713,7 +2713,7 @@ A **multiprocessor** is a computer system that involves *multiple processors*. A
 * **uniform memory access** - memory access time is approximately the same for each processor
 * system is controlled by integrated operating system
 
-![smp vs numa](../../Images/img_2026_05_27_18_21.png)
+![smp vs numa](../../../Images/img_2026_05_27_18_21.png)
 
 #### Tightly Coupled Multiprocessors
 
@@ -2741,7 +2741,7 @@ A symmetric multiprocessor is often organised around a **shared bus**, with proc
 * **time sharing** - when one module is controlling the bus, other modules are locked out
 
 
-![symmetric multiprocessor organisation](../../Images/img_2026_05_27_19_00.png)
+![symmetric multiprocessor organisation](../../../Images/img_2026_05_27_19_00.png)
 
 The *advantages* of the bus organisation are as follows:
 * **simplicity** - simplest approach to multiprocessor organisation
@@ -2846,7 +2846,7 @@ Initially, all cache entries are marked as invalid. On the first read of a block
 
 This is best summarised as a table:
 
-![MESI cache line states](../../Images/img_2026_05_27_22_12.png)
+![MESI cache line states](../../../Images/img_2026_05_27_22_12.png)
 
 #### MESIF
 
@@ -2948,7 +2948,7 @@ The choice of target granularity involves an inherent trade-off:
 
 This makes it so every instruction from the same thread are far apart. For example, if we have $4$ threads $A, B, C, D$, the pipeline would look like:
 
-![fine grained multithreading](../../Images/img_2026_05_28_15_18.png)
+![fine grained multithreading](../../../Images/img_2026_05_28_15_18.png)
 
 **Advantages**:
 * no need for dependency checking between instructions
@@ -3004,7 +3004,7 @@ Possible stall events include cache misses, synchronisation events, or floating 
 * physical register file must be bigger to accommodate further register renaming between threads.
 
 
-![simultaneous multithreading pipeline](../../Images/img_2026_05_28_15_32.png)
+![simultaneous multithreading pipeline](../../../Images/img_2026_05_28_15_32.png)
 
 ### Functional Unit Utilisation
 
@@ -3018,7 +3018,7 @@ A **vertical loss** is a complete idle cycle
 A **horizontal loss** is a partially filled cycle
 * arises from data dependencies preventing us from finding enough independent instructions to execute in parallel
 
-![functional unit utilisation in superscalar](../../Images/img_2026_05_28_15_34.png)
+![functional unit utilisation in superscalar](../../../Images/img_2026_05_28_15_34.png)
 
 #### Predicated execution
 
@@ -3026,7 +3026,7 @@ A **horizontal loss** is a partially filled cycle
 
 This converts control dependencies into data dependencies (as we wait for the branch condition to evaluate). This improves functional unit utilisation, but some results are thrown away.
 
-![predicated execution](../../Images/img_2026_05_28_15_37.png)
+![predicated execution](../../../Images/img_2026_05_28_15_37.png)
 
 #### Chip Multiprocessors
 
@@ -3036,7 +3036,7 @@ This converts control dependencies into data dependencies (as we wait for the br
 * still limited functional unit utilisation within a single thread
 * limited single thread performance
 
-![chip multiprocessor](../../Images/img_2026_05_28_15_38.png)
+![chip multiprocessor](../../../Images/img_2026_05_28_15_38.png)
 
 
 #### Coarse grained multithreading
@@ -3045,21 +3045,21 @@ This converts control dependencies into data dependencies (as we wait for the br
 
 **Disadvantages** - it does not fill empty slots within a partly used cycle.
 
-![coarse grained multithreading](../../Images/img_2026_05_28_15_41.png)
+![coarse grained multithreading](../../../Images/img_2026_05_28_15_41.png)
 
 
 #### Fine-Grained Multithreading
 
 **Fine-grained multithreading** improves this further by switching threads every cycle, which prevents short stalls due to dependencies or latencies. However, this still does not solve the issue of **horizontal loss**, as a thread may not have enough independent instructions to be executed in parallel.
 
-![fine grained multithreading](../../Images/img_2026_05_28_15_43.png)
+![fine grained multithreading](../../../Images/img_2026_05_28_15_43.png)
 
 
 #### Simultaneous Multithreading
 
 **Simultaneous multithreading** solves the issue of horizontal loss by executing instructions from different threads in the same cycle. Hence, this is the most widely used implementation of multithreading.
 
-![simultaneous multithreading](../../Images/img_2026_05_28_15_45.png)
+![simultaneous multithreading](../../../Images/img_2026_05_28_15_45.png)
 
 
 ### Multicore Architecture
@@ -3095,9 +3095,9 @@ In general, we have four levels of multicore organisations:
 * **shared L3 cache**
 
 
-![multicore organisations (i)](../../Images/img_2026_05_28_15_54.png)
+![multicore organisations (i)](../../../Images/img_2026_05_28_15_54.png)
 
-![multicore organisations (ii)](../../Images/img_2026_05_28_15_55.png)
+![multicore organisations (ii)](../../../Images/img_2026_05_28_15_55.png)
 
 
 **The use of shared higher-level cache on the chip has several advantages over exclusive reliance on dedicated caches**:
@@ -3132,7 +3132,7 @@ Often, speedup does not increase with the number of processors due to overhead, 
 * memory bandwidth contention
 * load imbalance
 
-![multicore performance overhead](../../Images/img_2026_05_28_16_02.png)
+![multicore performance overhead](../../../Images/img_2026_05_28_16_02.png)
 
 #### Effective applications for multicore processors
 
@@ -3164,7 +3164,7 @@ This type of multiprocessor is called a **Distributed Shared Memory** (DSM) mult
 
 **Defining Feature**: local memories are faster to access than remote memories.
 
-![non uniform memory access](../../Images/img_2026_05_28_16_16.png)
+![non uniform memory access](../../../Images/img_2026_05_28_16_16.png)
 
 #### Motivation
 
@@ -3245,7 +3245,7 @@ These two ideals conflict each other, as:
 
 Large cores are power inefficient: e.g. 2x performance for 4x area (power)
 
-![asymmetric chip multiprocessor](../../Images/img_2026_05_28_16_32.png)
+![asymmetric chip multiprocessor](../../../Images/img_2026_05_28_16_32.png)
 
 
 ### Clusters
@@ -3358,7 +3358,7 @@ Two variants:
 * polling when interleaved with other tasks can lead to significantly delayed response to device
 	* can be a serious issue if working in a hard real-time context
 
-![polled i/o](../../Images/img_2026_05_28_21_43.png)
+![polled i/o](../../../Images/img_2026_05_28_21_43.png)
 
 #### Interrupt-driven I/O
 
@@ -3402,7 +3402,7 @@ An alternative is to use **bus arbitration**
 
 **Bus arbitration** is the technique of resolving conflicts when multiple devices simultaneously try to access the bus. It makes one of them the *bus master* to prevent data collisions.
 
-![daisy chaining](../../Images/img_2026_05_28_21_55.png)
+![daisy chaining](../../../Images/img_2026_05_28_21_55.png)
 
 ##### Advantages and Disadvantages
 
@@ -3449,21 +3449,21 @@ There are three main ways to connect the DMAC to the system bus:
 	* DMA module uses programmed I/O to exchange data between memory and I/O module
 	* straightforward to implement for most bus-based systems, but is inefficient
 
-![single bus, detached DMA](../../Images/img_2026_05_28_22_08.png)
+![single bus, detached DMA](../../../Images/img_2026_05_28_22_08.png)
 
 * **single bus, integrated DMA - IO**
 	* connect I/O devices to the DMA modules, rather than the system bus
 	* bus cycles can be reduced by integrating DMA and I/O functions
 	* DMA logic can sometimes be part of the I/O module
 
-![single bus, integrated DMA-IO](../../Images/img_2026_05_28_22_09.png)
+![single bus, integrated DMA-IO](../../../Images/img_2026_05_28_22_09.png)
 
 * **I/O bus**
 	* I/O controllers are connected to a separate I/O bus, which is only accessed by the DMAC
 	* this reduces the number of I/O interfaces in the DMA module to one
 	* system bus is only used to transfer data to and from memory
 
-![i/o bus](../../Images/img_2026_05_28_22_10.png)
+![i/o bus](../../../Images/img_2026_05_28_22_10.png)
 
 
 ### I/O Technologies

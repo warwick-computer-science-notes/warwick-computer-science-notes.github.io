@@ -116,20 +116,20 @@ $$O(g(n)) = \{f(n) : \exists c > 0, n_0 \ge 0 ,\text{ s.t.} f(n) \le cg(n), \for
 - This means there is a point $n_0$ where beyond it,  $g(n)$ is greater than $f(n)$ subject to a constant
 - We can say $f(n)$ is bounded *from above* by $g(n)$
 
-![Screenshot](../../Images/Pasted_image_20250508161405.png)
+![Screenshot](../../../Images/Pasted_image_20250508161405.png)
 
 **Big-Omega Notation**
 $$f(n) = \Omega(g(n)) \space \text{iff} \space \exists c, n_0 > 0 {s.t.} \forall n \ge n_0, 0 \le cg(n) \le f(n)$$
 - We can say $f(n)$ is bounded *from below* by $g(n)$
 
-![Screenshot](../../Images/Pasted_image_20250508161351.png)
+![Screenshot](../../../Images/Pasted_image_20250508161351.png)
 
 **Big-Theta Notation**
 $$f(n) = \Theta(g(n)) \space \text{iff} \space \exists c_1, c_2, n_0 > 0 \space \text{s.t.} \space 0 \le c_1g(n) \le f(n) \le c_2g(n), \forall n \ge n_0$$
 - $f(n)$ and $g(n)$ have the same asymptotic growth rate
 - This is when we have that $f(n) = O(g(n))$ and $f(n) = \Omega(g(n))$
 
-![Screenshot](../../Images/Pasted_image_20250508165524.png)
+![Screenshot](../../../Images/Pasted_image_20250508165524.png)
 
 **Example**
 - Let $f(n) = 3n^2 + 17$
@@ -154,7 +154,7 @@ $$O(f \times g) = O(f) \times O(g)$$
 
 **Typical Growth Rates**
 
-![Screenshot](../../Images/Pasted_image_20250508162520.png)
+![Screenshot](../../../Images/Pasted_image_20250508162520.png)
 
 #### Proof, Relative Growth Rates, Complexity Classes
 
@@ -199,7 +199,7 @@ while (left <= right):
 - The **Big-O** notation gives an upper bound on the growth rate of a function
 - $f(n) = O(g(n))$ means the growth rate of $f(n)$ is no more than the growth rate of $g(n)$
 
-![Screenshot](../../Images/Pasted_image_20250508163427.png)
+![Screenshot](../../../Images/Pasted_image_20250508163427.png)
 
 ## 3. Arrays
 
@@ -220,7 +220,7 @@ while (left <= right):
 - To add an entry $e$ into array $A$ at index $i$, we need to make room for it by shifting forward the $n-i$ entries `A[i]`, ..., `A[n-1]`
 - Cost of insertion of a single element: $T(n) = O(n-i)$
 
-![Screenshot](../../Images/Pasted_image_20250508163923.png)
+![Screenshot](../../../Images/Pasted_image_20250508163923.png)
 
 **Deletion**
 - To remove an entry $e$ from array $A$ at index $i$, we need to fill the hole left by $e$ by shifting backward the $n-i-1$ entries `A[i+1]`, ..., `A[n-1]`
@@ -269,11 +269,11 @@ while (i < length(A)):
 $$A[i] = \frac{X[0] + X[1] + ... + X[i]}{i+1}$$
 - A simple algorithm would be to iterate through indices $0$ to $i$ as $i$ ranges from $0$ to $n-1$ and sum them up in the inner loop
 	- This has time complexity $O(n^2)$
-	![Screenshot](../../Images/Pasted_image_20250508165323.png)
+	![Screenshot](../../../Images/Pasted_image_20250508165323.png)
 
 - A better algorithm would be to calculate a prefix sum during one iteration of the loop, and set $A[j] = \text{prefix total} / (j+1)$
 	- This has time complexity $O(n)$
-	![Screenshot](../../Images/Pasted_image_20250508165429.png)
+	![Screenshot](../../../Images/Pasted_image_20250508165429.png)
 
 ## 4. Lists
 
@@ -297,13 +297,13 @@ $$A[i] = \frac{X[0] + X[1] + ... + X[i]}{i+1}$$
 - Shift forward the $n-i$ elements $A[i], ..., A[n-1]$
 - In the worst case, this takes $O(n)$ time
 
-![Screenshot](../../Images/Pasted_image_20250508170620.png)
+![Screenshot](../../../Images/Pasted_image_20250508170620.png)
 
 **Removal**
 - Fill the hole left by shifting backward the $n-i-1$ elements $A[i+1], ..., A[n-1]$
 - In the worst case, this takes $O(n)$ time
 
-![Screenshot](../../Images/Pasted_image_20250508170656.png)
+![Screenshot](../../../Images/Pasted_image_20250508170656.png)
 
 **Space Performance**
 - The list uses $O(N)$ space where the size is $N$ and there are $n$ elements
@@ -344,7 +344,7 @@ $$n + 1 + 2 + 4 + ... + 2^k = n + 2^{k+1}-1 = n + 2(2^{\log{n}})-1 = 3n - 1$$
 
 **Operations**
 
-![Screenshot](../../Images/Pasted_image_20250508171627.png)
+![Screenshot](../../../Images/Pasted_image_20250508171627.png)
 
 **Storing a Set**
 - A *set* can be stored in an array or in a list.
@@ -430,7 +430,7 @@ function genericMerge(A, B):
 
 **Operations**
 
-![Screenshot](../../Images/Pasted_image_20250508173041.png)
+![Screenshot](../../../Images/Pasted_image_20250508173041.png)
 
 ## 6. Linked Lists
 
@@ -451,13 +451,13 @@ function genericMerge(A, B):
 - **Beginning of List**
 	- Make an new node, and point to the old head. Then set the head to the new node
 
-![Screenshot](../../Images/Pasted_image_20250508173359.png)
+![Screenshot](../../../Images/Pasted_image_20250508173359.png)
 
 - **End of List**
 	- We will need to store the **tail** pointer for efficiency
 	- Make a new node, make the old tail pointer point to it. Then make the new tail the new node
 
-![Screenshot](../../Images/Pasted_image_20250508173446.png)
+![Screenshot](../../../Images/Pasted_image_20250508173446.png)
 
 - Time complexity: $O(1)$ for both insertion at beginning and end of list
 
@@ -472,7 +472,7 @@ function genericMerge(A, B):
 	- If **next** pointer points to the value you want, you skip over the element by doing `temp.next = temp.next.next`
 	- Make sure to update **temp** and **next** on each iteration
 
-![Screenshot](../../Images/Pasted_image_20250508173658.png)
+![Screenshot](../../../Images/Pasted_image_20250508173658.png)
 
 - Time Complexity: $O(n)$, even for the last element. This is because we do not have access to the link **to** the last element, so we have to traverse the whole linked list
 
@@ -486,7 +486,7 @@ function genericMerge(A, B):
 	- *link to next node*
 - There are **special trailer and header nodes**
 
-![Screenshot](../../Images/Pasted_image_20250508173911.png)
+![Screenshot](../../../Images/Pasted_image_20250508173911.png)
 
 **Insertion between $p$ and its successor**
 - Assuming we have access to node *p*:
@@ -529,9 +529,9 @@ function drawInterval(length):
 		drawInterval(length - 1)
 ```
 
-![Screenshot](../../Images/Pasted_image_20250508175216.png)
+![Screenshot](../../../Images/Pasted_image_20250508175216.png)
 
-![Screenshot](../../Images/Pasted_image_20250508175229.png)
+![Screenshot](../../../Images/Pasted_image_20250508175229.png)
 
 #### Binary Search - Recursive
 
@@ -543,7 +543,7 @@ function drawInterval(length):
 	- `target > data[mid]`, we recur on the second half of the sequence
 - The time complexity is $O(\log{n})$ from Lecture 3
 
-![Screenshot](../../Images/Pasted_image_20250508175340.png)
+![Screenshot](../../../Images/Pasted_image_20250508175340.png)
 
 #### Reversing an Array
 
@@ -615,7 +615,7 @@ function BinaryFib(k):
 
 - This results in a tree of recursive calls, which is exponential runtime $O(2^n)$
 
-![Screenshot](../../Images/Pasted_image_20250508200211.png)
+![Screenshot](../../../Images/Pasted_image_20250508200211.png)
 
 **Linear Algorithm**
 - Linear recursion can be used instead, which makes $n-1$ recursive calls
@@ -666,7 +666,7 @@ function LinearFibonacci(n):
 - Add elements from left to right
 - A **top pointer** keeps track of the index of the top element
 
-![Screenshot](../../Images/Pasted_image_20250508201008.png)
+![Screenshot](../../../Images/Pasted_image_20250508201008.png)
 
 **Limitation**
 - The array storing the stack elements may become full
@@ -712,7 +712,7 @@ function LinearFibonacci(n):
 - When a method ends, its frame is popped from the stack and control is passed to the method on top of the stack
 - Allows for **recursion**
 
-![Screenshot](../../Images/Pasted_image_20250508201851.png)
+![Screenshot](../../../Images/Pasted_image_20250508201851.png)
 
 **Evaluating Arithmetic Expressions**
 - Push each operator on the stack, but first pop and perform higher and equal precedence operations
@@ -761,7 +761,7 @@ function LinearFibonacci(n):
 - When a queue is empty, the `remove()` and `element()` methods throw a `NoSuchElementException`, while the corresponding methods `poll()` and `peek()` return null
 - For implementations with a bounded capacity, the `add()` method will throw an `IlleaglStateException` when full
 
-![Screenshot](../../Images/Pasted_image_20250508204608.png)
+![Screenshot](../../../Images/Pasted_image_20250508204608.png)
 
 #### Array-Based Queue
 
@@ -779,7 +779,7 @@ function LinearFibonacci(n):
 - Can be done using the modulo operator
 - `rear = (rear + 1) % N` where $N$ is the size of the array
 - Note that $f$ and `rear` move to the right
-![Screenshot](../../Images/Pasted_image_20250508205149.png)
+![Screenshot](../../../Images/Pasted_image_20250508205149.png)
 - Same logic applies when calling `dequeue()`
 	- `f = (f + 1) % N`
 
@@ -787,7 +787,7 @@ function LinearFibonacci(n):
 - Rear index is actually unnecessary, because we have the method `size()` which returns the number of elements in the queue
 - Insertion takes place at position `pos = (f + sz) % N` where `sz` is the size of the queue
 
-![Screenshot](../../Images/Pasted_image_20250508205307.png)
+![Screenshot](../../../Images/Pasted_image_20250508205307.png)
 
 **Performance**
 - Cost of all basic operations is $O(1)$ assuming we use Method 2 for an array-based implementation
@@ -800,11 +800,11 @@ function LinearFibonacci(n):
 - Use a Singly-Linked list to implement, all queue operations are done at the front and end of the queue
 - Method 1: `tail` is at the head of the linked list
 	- Inefficient as `dequeue` from the front now requires $O(n)$ time as we need to access the item before the front node
-	![Screenshot](../../Images/Pasted_image_20250508205807.png)
+	![Screenshot](../../../Images/Pasted_image_20250508205807.png)
 - Method 2: `tail` is the last node of the linked list
 	- Efficient as `front` is at the head of the queue, so dequeuing is trivial.
 	- Time complexity: $O(1)$
-	![Screenshot](../../Images/Pasted_image_20250508205758.png)
+	![Screenshot](../../../Images/Pasted_image_20250508205758.png)
 - Hence, if using Method 2, the cost of all basic operations is $O(1)$
 
 ## 10. Sorting
@@ -824,7 +824,7 @@ function LinearFibonacci(n):
 
 **Example - Sort $4, 15, 7, 22, 3$**
 
-![Screenshot](../../Images/Pasted_image_20250508211938.png)
+![Screenshot](../../../Images/Pasted_image_20250508211938.png)
 
 - Note: after iteration $k$, the first $k$ elements are sorted
 - Worst-case time complexity: $O(n^2)$
@@ -878,8 +878,8 @@ function mergeSort(S):
 	return S
 ```
 
-![Screenshot](../../Images/Pasted_image_20250508212951.png)
-![Screenshot](../../Images/Pasted_image_20250508213000.png)
+![Screenshot](../../../Images/Pasted_image_20250508212951.png)
+![Screenshot](../../../Images/Pasted_image_20250508213000.png)
 
 **Running Time**
 - The height $h$ of the merge-sort tree is $O(\log n)$, as at each recursive call, we divide the sequence in 2
@@ -895,7 +895,7 @@ function mergeSort(S):
 $$T(n) = \begin{cases} b & \text{if} \space n < 2 \\ 2T(n/2) + bn & \text{if} \space n \ge 2\end{cases}$$
 - Using the iterative substitution technique we can try to find a pattern
 
-	![Screenshot](../../Images/Pasted_image_20250508213448.png)
+	![Screenshot](../../../Images/Pasted_image_20250508213448.png)
 
 - Note that $2^i = n$, so $i = \log n$
 - Hence $T(n) = bn + bn\log n = O(n \log n )$
@@ -963,27 +963,27 @@ function PARTITION():
 
 **Example - Partitioning Algorithm**
 
-![Screenshot](../../Images/Pasted_image_20250509093806.png)
-![Screenshot](../../Images/Pasted_image_20250509093813.png)
-![Screenshot](../../Images/Pasted_image_20250509093825.png)
-![Screenshot](../../Images/Pasted_image_20250509093834.png)
-![Screenshot](../../Images/Pasted_image_20250509093843.png)
-![Screenshot](../../Images/Pasted_image_20250509093850.png)
-![Screenshot](../../Images/Pasted_image_20250509093859.png)
-![Screenshot](../../Images/Pasted_image_20250509093908.png)
-![Screenshot](../../Images/Pasted_image_20250509093915.png)
-![Screenshot](../../Images/Pasted_image_20250509093923.png)
-![Screenshot](../../Images/Pasted_image_20250509093932.png)
-![Screenshot](../../Images/Pasted_image_20250509093938.png)
-![Screenshot](../../Images/Pasted_image_20250509093946.png)
-![Screenshot](../../Images/Pasted_image_20250509094000.png)
-![Screenshot](../../Images/Pasted_image_20250509094008.png)
-![Screenshot](../../Images/Pasted_image_20250509094015.png)
-![Screenshot](../../Images/Pasted_image_20250509094025.png)
-![Screenshot](../../Images/Pasted_image_20250509094033.png)
-![Screenshot](../../Images/Pasted_image_20250509094042.png)
-![Screenshot](../../Images/Pasted_image_20250509094050.png)
-![Screenshot](../../Images/Pasted_image_20250509094057.png)
+![Screenshot](../../../Images/Pasted_image_20250509093806.png)
+![Screenshot](../../../Images/Pasted_image_20250509093813.png)
+![Screenshot](../../../Images/Pasted_image_20250509093825.png)
+![Screenshot](../../../Images/Pasted_image_20250509093834.png)
+![Screenshot](../../../Images/Pasted_image_20250509093843.png)
+![Screenshot](../../../Images/Pasted_image_20250509093850.png)
+![Screenshot](../../../Images/Pasted_image_20250509093859.png)
+![Screenshot](../../../Images/Pasted_image_20250509093908.png)
+![Screenshot](../../../Images/Pasted_image_20250509093915.png)
+![Screenshot](../../../Images/Pasted_image_20250509093923.png)
+![Screenshot](../../../Images/Pasted_image_20250509093932.png)
+![Screenshot](../../../Images/Pasted_image_20250509093938.png)
+![Screenshot](../../../Images/Pasted_image_20250509093946.png)
+![Screenshot](../../../Images/Pasted_image_20250509094000.png)
+![Screenshot](../../../Images/Pasted_image_20250509094008.png)
+![Screenshot](../../../Images/Pasted_image_20250509094015.png)
+![Screenshot](../../../Images/Pasted_image_20250509094025.png)
+![Screenshot](../../../Images/Pasted_image_20250509094033.png)
+![Screenshot](../../../Images/Pasted_image_20250509094042.png)
+![Screenshot](../../../Images/Pasted_image_20250509094050.png)
+![Screenshot](../../../Images/Pasted_image_20250509094057.png)
 
 **Running Time Analysis**
 - **Best Case:**
@@ -1069,7 +1069,7 @@ public class QuickSort {
 
 #### Summary of Sorting Algorithms
 
-![Screenshot](../../Images/Pasted_image_20250509094555.png)
+![Screenshot](../../../Images/Pasted_image_20250509094555.png)
 
 #### Bucket Sort
 
@@ -1127,7 +1127,7 @@ function bucketSort(S)
 - Start by assigning records to bins based on *right most digit* of key
 - Then we reassign these records to the bins on the basis of their *leftmost digit*
 
-![Screenshot](../../Images/Pasted_image_20250509172918.png)
+![Screenshot](../../../Images/Pasted_image_20250509172918.png)
 
 **Running Time**
 - depends on the number of digits of the keys
@@ -1237,14 +1237,14 @@ function PQ-Sort(S, C):
 	- Since there are $2^i$ keys at depth $i = 0, \cdots, h-1$ and at least one key at depth $h$, we have $n \ge 1 + 2 + 4 + ... + 2^h-1 + 1$
 	- Thus, $n \ge 2^h$, i.e. $h \le \log n$
 
-![Screenshot](../../Images/Pasted_image_20250509211810.png)
+![Screenshot](../../../Images/Pasted_image_20250509211810.png)
 
 **Relation to Priority Queues**
 - We can use a *heap* to implement a **priority queue**
 - Store `(key, element)` item at each internal node
 - Notice that the two heap properties are satisfied
 
-![Screenshot](../../Images/Pasted_image_20250509212012.png)
+![Screenshot](../../../Images/Pasted_image_20250509212012.png)
 
 #### Insertion into a Heap
 
@@ -1261,11 +1261,11 @@ function PQ-Sort(S, C):
 - Since a heap has height $O(\log n)$, upheap runs in $O(\log n)$ time
 - Note that this is ***NOT*** $\Theta(\log n)$ as the insertion could be immediately valid (we can find last spot in $O(1)$ time with array-implementation)
 
-![Screenshot](../../Images/Pasted_image_20250509212248.png)
+![Screenshot](../../../Images/Pasted_image_20250509212248.png)
 
 **Example**
 
-![Screenshot](../../Images/Pasted_image_20250509212703.png)
+![Screenshot](../../../Images/Pasted_image_20250509212703.png)
 
 **Algorithm - Node based Binary Tree**
 
@@ -1286,7 +1286,7 @@ function upHeap(curr):
 	- Remove $w$
 	- Restore the ***heap-order property*** with `downheap`
 	
-![Screenshot](../../Images/Pasted_image_20250509213858.png)
+![Screenshot](../../../Images/Pasted_image_20250509213858.png)
 
 **Down-heap**
 - Restores the heap-order property by swapping key $k$ along a downward path from the root
@@ -1294,11 +1294,11 @@ function upHeap(curr):
 - Similarly *down-heap* runs in $O(\log n)$ time
 - **Note** that *down-heap* is also $\Theta(\log n)$, because the **last** node is greater than most elements in the tree, so asymptotically speaking the **new root** will get swapped deep into the tree.
 
-![Screenshot](../../Images/Pasted_image_20250509214021.png)
+![Screenshot](../../../Images/Pasted_image_20250509214021.png)
 
 **Example**
 
-![Screenshot](../../Images/Pasted_image_20250509214520.png)
+![Screenshot](../../../Images/Pasted_image_20250509214520.png)
 
 **Algorithm - Node based Binary Tree**
 
@@ -1333,7 +1333,7 @@ function downHeap(curr):
 	- The parent node is at index $(i-1) / 2$
 - ***This allows us to get access to the last element in constant time***
 
-![Screenshot](../../Images/Pasted_image_20250510100753.png)
+![Screenshot](../../../Images/Pasted_image_20250510100753.png)
 
 #### Heap-Sort
 
@@ -1373,7 +1373,7 @@ void heapify(int arr[], int n, int i) {
 
 **Example**
 
-![Screenshot](../../Images/Pasted_image_20250510103332.png)
+![Screenshot](../../../Images/Pasted_image_20250510103332.png)
 
 **Heapify - Running Time**
 - ***Theorem*** - for a perfect binary tree containing $2{h+1} - 1$ nodes, the sum of the heights of the nodes is $2^{h+1} -1 - (h+1)$
@@ -1414,7 +1414,7 @@ $$S = 2^{h+1} - 1 -(h + 1)$$
 - Implement a map using an *unsorted list*
 - Store items of the map in a list $S$ based on a doubly linked list
 
-![Screenshot](../../Images/Pasted_image_20250510110555.png)
+![Screenshot](../../../Images/Pasted_image_20250510110555.png)
 
 **`get(k)` Algorithm**:
 
@@ -1528,7 +1528,7 @@ $$h_2(y) = (ay + b) \bmod N$$
 - Let each cell in the table point to a *linked list* of entries that map there
 - Simple but requires additional memory outside the table
 
-![Screenshot](../../Images/Pasted_image_20250510113354.png)
+![Screenshot](../../../Images/Pasted_image_20250510113354.png)
 
 - **Analysis:**
 	- Given a hash table $T$ with $N$ slots that stores $n$ elements, we define the ***load factor*** $\alpha = \frac{n}{N}$
@@ -1553,21 +1553,21 @@ $$h_2(y) = (ay + b) \bmod N$$
 - Simply go to the next slot in the table (circularly)
 - Suffers from ***primary clustering*** - records tend to cluster in the table under linear probing since the probabilities for which slot to use next are not the same for all slots
 
-![Screenshot](../../Images/Pasted_image_20250510114439.png)
+![Screenshot](../../../Images/Pasted_image_20250510114439.png)
 
 **Quadratic Probing**
 - Use the probe function $f(i) = i^2$
 - Same idea as linear probing, but follow a square rule for the next slot
 - Suffers from ***secondary clustering***
 
-![Screenshot](../../Images/Pasted_image_20250510114548.png)
+![Screenshot](../../../Images/Pasted_image_20250510114548.png)
 
 **Double Hashing**
 - Use the probe function $f(i) = i \times h''(k)$
 	- Choose $h''(k) = q - k \bmod q$ where $q < N$ is a prime
 - The possible values of $h''(k)$ are $1,2, \cdots, q$, so $h_2(k)$ cannot have zero values
 
-![Screenshot](../../Images/Pasted_image_20250510114719.png)
+![Screenshot](../../../Images/Pasted_image_20250510114719.png)
 
 **Analysis**
 - For open addressing, the load factor $\alpha = \frac{n}{N}$ should remain below $0.5$, or $N \ge 2n$
@@ -1664,7 +1664,7 @@ function preOrder(v):
 		preOrder(w)
 ```
 
-![Screenshot](../../Images/Pasted_image_20250510120634.png)
+![Screenshot](../../../Images/Pasted_image_20250510120634.png)
 
 **Post-Order Traversal**
 - In a *post-order traversal*, a node is visited after its descendants
@@ -1677,7 +1677,7 @@ function postOrder(v):
 	visit(v)
 ```
 
-![Screenshot](../../Images/Pasted_image_20250510120748.png)
+![Screenshot](../../../Images/Pasted_image_20250510120748.png)
 
 #### Binary Trees
 
@@ -1726,7 +1726,7 @@ function inOrder(v):
 		inOrder(right(v))
 ```
 
-![Screenshot](../../Images/Pasted_image_20250510121655.png)
+![Screenshot](../../../Images/Pasted_image_20250510121655.png)
 
 **Application - Arithmetic Expressions**
 - ***Proper Binary Tree*** associated with an arithmetic expression
@@ -1734,14 +1734,14 @@ function inOrder(v):
 	- external nodes - operands
 - We can use ***in-order*** traversal to print the arithmetic expression with a binary tree
 
-![Screenshot](../../Images/Pasted_image_20250510121752.png)
+![Screenshot](../../../Images/Pasted_image_20250510121752.png)
 
 **Application - Decision Tree**
 - Binary tree associated with a decision process
 	- internal nodes - questions with yes/no answer
 	- external nodes - decisions
 
-![Screenshot](../../Images/Pasted_image_20250510121844.png)
+![Screenshot](../../../Images/Pasted_image_20250510121844.png)
 
 #### Running Time Analysis
 
@@ -1856,9 +1856,9 @@ function insertBST(k, v):
 		parent.setRight(new Node(k, v))
 ```
 
-![Screenshot](../../Images/Pasted_image_20250510161350.png)
+![Screenshot](../../../Images/Pasted_image_20250510161350.png)
 
-![Screenshot](../../Images/Pasted_image_20250510161826.png)
+![Screenshot](../../../Images/Pasted_image_20250510161826.png)
 
 #### BST Delete
 
@@ -1905,8 +1905,8 @@ function deleteBST(curr, key):
 	return curr
 ```
 
-![Screenshot](../../Images/Pasted_image_20250510162719.png)
-![Screenshot](../../Images/Pasted_image_20250510162730.png)
+![Screenshot](../../../Images/Pasted_image_20250510162719.png)
+![Screenshot](../../../Images/Pasted_image_20250510162730.png)
 
 #### Performance
 
@@ -1959,8 +1959,8 @@ $$|h_L - h_R| \le 1$$
 
 **Single Rotation - Example**
 
-![Screenshot](../../Images/Pasted_image_20250510172405.png)
-![Screenshot](../../Images/Pasted_image_20250510172420.png)
+![Screenshot](../../../Images/Pasted_image_20250510172405.png)
+![Screenshot](../../../Images/Pasted_image_20250510172420.png)
 
 **Trinode Restructuring**
 - Rebalancing an AVL tree involves performing a single or double rotation
@@ -1969,17 +1969,17 @@ $$|h_L - h_R| \le 1$$
 	1. Replace subtree rooted at $z$ with subtree rooted at $b$
 	2. $a$ becomes left child of $b$ and T2 becomes a subtree of $a$
 
-![Screenshot](../../Images/Pasted_image_20250510172641.png)
+![Screenshot](../../../Images/Pasted_image_20250510172641.png)
 
 - **NOTE**: Cost of restructuring is $O(1)$
 
 **More Examples**
 
-![Screenshot](../../Images/Pasted_image_20250510172758.png)
-![Screenshot](../../Images/Pasted_image_20250510172822.png)
-![Screenshot](../../Images/Pasted_image_20250510172832.png)
-![Screenshot](../../Images/Pasted_image_20250510172840.png)
-![Screenshot](../../Images/Pasted_image_20250510172846.png)
+![Screenshot](../../../Images/Pasted_image_20250510172758.png)
+![Screenshot](../../../Images/Pasted_image_20250510172822.png)
+![Screenshot](../../../Images/Pasted_image_20250510172832.png)
+![Screenshot](../../../Images/Pasted_image_20250510172840.png)
+![Screenshot](../../../Images/Pasted_image_20250510172846.png)
 
 #### Deletion
 
@@ -1995,7 +1995,7 @@ $$|h_L - h_R| \le 1$$
 	2. If yes, proceed to `parent(x)`
 	3. If no, perform an appropriate rotation at $x$
 
-![Screenshot](../../Images/Pasted_image_20250510173146.png)
+![Screenshot](../../../Images/Pasted_image_20250510173146.png)
 
 #### Time Complexities
 
@@ -2030,7 +2030,7 @@ $$|h_L - h_R| \le 1$$
 	$$S_0 \supseteq S_1 \supseteq\cdots\supseteq S_h$$
 	- List $S_h$ contains only the *two special keys*
 
-![Screenshot](../../Images/Pasted_image_20250510174654.png)
+![Screenshot](../../../Images/Pasted_image_20250510174654.png)
 
 #### Search
 
@@ -2044,7 +2044,7 @@ $$|h_L - h_R| \le 1$$
 
 **Example**
 
-![Screenshot](../../Images/Pasted_image_20250510175112.png)
+![Screenshot](../../../Images/Pasted_image_20250510175112.png)
 
 #### Insertion
 
@@ -2063,7 +2063,7 @@ $$|h_L - h_R| \le 1$$
 
 **Example**
 
-![Screenshot](../../Images/Pasted_image_20250510175454.png)
+![Screenshot](../../../Images/Pasted_image_20250510175454.png)
 
 #### Deletion
 
@@ -2073,7 +2073,7 @@ $$|h_L - h_R| \le 1$$
 
 **Example**
 
-![Screenshot](../../Images/Pasted_image_20250510175608.png)
+![Screenshot](../../../Images/Pasted_image_20250510175608.png)
 
 #### Implementation
 
@@ -2195,7 +2195,7 @@ $$\sum_{i=0}^h\frac{n}{2^i} = n\sum_{i=0}^h\frac{1}{2^i}<2n$$
 	- Destination vertex object
 	- Reference to position in edge sequence
 
-![Screenshot](../../Images/Pasted_image_20250510211916.png)
+![Screenshot](../../../Images/Pasted_image_20250510211916.png)
 
 **Performance**
 
@@ -2217,7 +2217,7 @@ $$\sum_{i=0}^h\frac{n}{2^i} = n\sum_{i=0}^h\frac{1}{2^i}<2n$$
 - **Case of a digraph:**
 	- We maintain two separate collections for outgoing and incoming edges $I_{out}(v)$ and $I_{in}(v)$
 
-![Screenshot](../../Images/Pasted_image_20250510213216.png)
+![Screenshot](../../../Images/Pasted_image_20250510213216.png)
 
 **Performance**
 
@@ -2238,14 +2238,14 @@ $$\sum_{i=0}^h\frac{n}{2^i} = n\sum_{i=0}^h\frac{1}{2^i}<2n$$
 	- Weight
 - Edge $e$: $(u,0,v,0)$
 
-![Screenshot](../../Images/Pasted_image_20250510213555.png)
+![Screenshot](../../../Images/Pasted_image_20250510213555.png)
 
 **Alternative Method**:
 - Mapping a vertex to its list of adjacent vertices
 - Note that the cost of some operations may change
 - `removeEdge(e)` now takes $O(\deg(u) + \deg(v))$
 
-![Screenshot](../../Images/Pasted_image_20250510215348.png)
+![Screenshot](../../../Images/Pasted_image_20250510215348.png)
 
 #### Adjacency Map
 
@@ -2277,7 +2277,7 @@ $$\sum_{i=0}^h\frac{n}{2^i} = n\sum_{i=0}^h\frac{1}{2^i}<2n$$
 - Inefficient for sparse matrices
 - Main advantage: Any edge can be accessed in $O(1)$
 
-![Screenshot](../../Images/Pasted_image_20250510220119.png)
+![Screenshot](../../../Images/Pasted_image_20250510220119.png)
 
 **Performance**
 
@@ -2293,7 +2293,7 @@ $$\sum_{i=0}^h\frac{n}{2^i} = n\sum_{i=0}^h\frac{1}{2^i}<2n$$
 
 #### Performance Summary
 
-![Screenshot](../../Images/Pasted_image_20250510220817.png)
+![Screenshot](../../../Images/Pasted_image_20250510220817.png)
 
 ## 20. Depth First Search
 
@@ -2320,7 +2320,7 @@ $$\sum_{i=0}^h\frac{n}{2^i} = n\sum_{i=0}^h\frac{1}{2^i}<2n$$
 - A graph is **connected** if there is a path between every pair of vertices
 - A connected component of a graph $G$ is a maximal connected subgraph of $G$
 
-![Screenshot](../../Images/Pasted_image_20250510221439.png)
+![Screenshot](../../../Images/Pasted_image_20250510221439.png)
 
 **Trees and Forests**
 - A **tree** is an undirected graph $T$ such that $T$ is connected and it has no cycles.
@@ -2408,7 +2408,7 @@ function pathDFS(G, v, z):
 	- *Backtrack* - Retreat along the path to find an unvisited neighbour
 - Outcome - If there is a path from **start** to **goal**, DFS finds one such path
 
-![Screenshot](../../Images/Pasted_image_20250511111840.png)
+![Screenshot](../../../Images/Pasted_image_20250511111840.png)
 
 **Cycle Finding**
 - Use a stack $S$ to keep track of the path between start vertex and current vertex
@@ -2438,7 +2438,7 @@ function cycleDFS(G, v, z):
 **All Connected Components**
 - If the graph is not connected, loop over all vertices, doing a **DFS** from each unvisited one to find all connected components
 
-![Screenshot](../../Images/Pasted_image_20250511112551.png)
+![Screenshot](../../../Images/Pasted_image_20250511112551.png)
 
 ## 21. Breadth First Search
 
@@ -2494,7 +2494,7 @@ function BFS(v, Q):
 - A **back edge** $(v,w)$ is where $w$ is an ancestor of $v$ in the tree of discovery edges
 - A **cross edge** $(v,w)$ is where $w$ is in the same level as $v$ or in the next level
 
-![Screenshot](../../Images/Pasted_image_20250511114804.png)
+![Screenshot](../../../Images/Pasted_image_20250511114804.png)
 
 **Properties**
 - Notation: $G_s$ = connected component of $s$
@@ -2507,7 +2507,7 @@ function BFS(v, Q):
 		- *The path of $T_s$ from $s$ to $v$ has $i$ edges*
 		- *Every path from $s$ to $v$ in $G_s$ has at least $i$ edges*
 
-![Screenshot](../../Images/Pasted_image_20250511114738.png)
+![Screenshot](../../../Images/Pasted_image_20250511114738.png)
 
 **Running time**
 - Setting/getting a vertex/edge label takes $O(1)$ time
@@ -2521,7 +2521,7 @@ function BFS(v, Q):
 - Find a simple cycle in $G$
 - Find path in $G$ between two vertices of $G$ with minimum number of edges
 
-![Screenshot](../../Images/Pasted_image_20250511114726.png)
+![Screenshot](../../../Images/Pasted_image_20250511114726.png)
 
 ## 22. Directed Graphs
 
@@ -2547,7 +2547,7 @@ function BFS(v, Q):
 **Application - Scheduling**
 - Edge $(a,b)$ means task $a$ must be completed before task $b$ can start
 
-![Screenshot](../../Images/Pasted_image_20250511115756.png)
+![Screenshot](../../../Images/Pasted_image_20250511115756.png)
 
 **Traversals**
 - We can specialise the traversal algorithms (`DFS` and `BFS`) to digraphs by traversing edges only along their direction
@@ -2558,7 +2558,7 @@ function BFS(v, Q):
 	- **forward edges**
 - A directed DFS starting at vertex $s$ determines the vertices **reachable** from $s$
 
-![Screenshot](../../Images/Pasted_image_20250511120348.png)
+![Screenshot](../../../Images/Pasted_image_20250511120348.png)
 
 #### DAGs and Topological Ordering
 
@@ -2574,13 +2574,13 @@ function BFS(v, Q):
 - E.g. in a task scheduling digraph, a topological ordering traverses the vertices in increasing order
 - **Theorem** - *A digraph admits a topological ordering if and only if it is a DAG*
 
-![Screenshot](../../Images/Pasted_image_20250511120746.png)
+![Screenshot](../../../Images/Pasted_image_20250511120746.png)
 
 **Topological Sorting**
 - A **topological sorting** algorithm is an algorithm that computes a *topological ordering* of a DAG
 	- i.e. Number vertices, so that $(u,v) \in E \implies u < v$
 
-![Screenshot](../../Images/Pasted_image_20250511120913.png)
+![Screenshot](../../../Images/Pasted_image_20250511120913.png)
 
 **Algorithm - DFS**
 
@@ -2604,8 +2604,8 @@ function topologicalDFS(G, v):
 
 **Example**
 
-![Screenshot](../../Images/Pasted_image_20250511121559.png)
-![Screenshot](../../Images/Pasted_image_20250511121542.png)
+![Screenshot](../../../Images/Pasted_image_20250511121559.png)
+![Screenshot](../../../Images/Pasted_image_20250511121542.png)
 
 **Algorithm - using a Map**
 - An alternative approach uses a map `inCount` to map a vertex $v$ to the number of incoming edges that are **not** in the topological order `topo`
@@ -2617,8 +2617,8 @@ function topologicalDFS(G, v):
 	- Terminates without ordering all vertices of $G$
 - Running time is also $O(n+m)$, where $G$ is represented using an adjacency list
 
-![Screenshot](../../Images/Pasted_image_20250511122011.png)
-![Screenshot](../../Images/Pasted_image_20250511122020.png)
+![Screenshot](../../../Images/Pasted_image_20250511122011.png)
+![Screenshot](../../../Images/Pasted_image_20250511122020.png)
 
 ## 23. Reachability
 
@@ -2638,13 +2638,13 @@ function topologicalDFS(G, v):
 	5. Return True
 - Running time is $O(|V| + |E|)$ as we do two depth first searches
 
-![Screenshot](../../Images/Pasted_image_20250511160329.png)
+![Screenshot](../../../Images/Pasted_image_20250511160329.png)
 
 **Strongly Connected Components**
 - SCCs are *maximal subgraphs* such that the subgraph is strongly connected, i.e. each vertex can reach all other vertices in the subgraph
 - The previous algorithm is not efficient for finding all SCCs in a digraph
 
-![Screenshot](../../Images/Pasted_image_20250511160427.png)
+![Screenshot](../../../Images/Pasted_image_20250511160427.png)
 
 **Finding SCCs of a Graph**
 - **Kosoraju's Algorithm**
@@ -2664,7 +2664,7 @@ function topologicalDFS(G, v):
 	- If $G$ has a directed path from $u \to v$ ($u \ne v$), $G*$ has a **directed edge** from $u$ to $v$
 	- The transitive closure provides reachability information about a digraph
 
-![Screenshot](../../Images/Pasted_image_20250511163411.png)
+![Screenshot](../../../Images/Pasted_image_20250511163411.png)
 
 **Computing the Transitive Closure**
 - We can perform DFS starting at each vertex
@@ -2688,7 +2688,7 @@ function topologicalDFS(G, v):
 		- This is the same as saying there exists a path of length $k+1$ from $i$ to $j$
 		- Inductive step complete
 
-![Screenshot](../../Images/Pasted_image_20250511163400.png)
+![Screenshot](../../../Images/Pasted_image_20250511163400.png)
 
 - Note that if we expand $A^n[i,j]$ to contain natural numbers, we have that $A^n[i,j]$ contains the number of paths from $i \to j$ of length $n$. The proof is similar, by induction
 

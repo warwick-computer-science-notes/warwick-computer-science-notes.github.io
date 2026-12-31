@@ -29,6 +29,9 @@ jobs:
         with:
           node-version: 24
 
+      - name: Run regression tests
+        run: make test
+
       - name: Set up Rust
         run: |
           rustup update stable

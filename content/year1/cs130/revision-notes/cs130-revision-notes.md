@@ -1627,7 +1627,7 @@ In the sum $\sum_{v \in V} \deg(v)$, each edge is counted twice, once for each o
 
 #### Graph Isomorphisms
 
-![isomorphism](../../Images/Pasted_image_20250415173138.png)
+![isomorphism](../../../Images/Pasted_image_20250415173138.png)
 
 **Def**. An _isomorphism_ between graphs $(V, E)$ and $(V', E')$ is a bijection $f : V \to V'$ such that $\forall u, v \in V : (u, v) \in E \iff (f(u), f(v)) \in E'$.
 
@@ -1638,7 +1638,7 @@ Up to _isomorphism_, for any $n \ge 1$, there is a unique _simple_ undirected gr
 This is $K_n$, the _complete_ simple undirected graph on $n$ vertices
 (the word _the_ means "up the isomorphism")
 
-![not isomorphic](../../Images/Pasted_image_20250415173354.png)
+![not isomorphic](../../../Images/Pasted_image_20250415173354.png)
 
 **Example:** *the two graphs above are not isomorphic.*
 

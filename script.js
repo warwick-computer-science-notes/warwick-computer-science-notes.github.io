@@ -22,6 +22,11 @@ function normalize(path) {
   return path.replaceAll('\\', '/');
 }
 
+function isSinglePageNote(path) {
+  const item = index[path];
+  return item.type === 'note' && item.children.length === 1;
+}
+
 function renderRoute() {
   if (view) {
     view.abort();
@@ -39,15 +44,18 @@ function renderRoute() {
     renderLanding(main, index, years, view.signal);
     return;
   }
-  const path = normalize(query);
+  let path = normalize(query);
   if (!Object.hasOwn(index, path)) {
     showError('This page could not be found in the notes library.');
     return;
   }
+  if (isSinglePageNote(path)) path = index[path].children[0];
   const trail = [];
-  for (let key = path; key !== null; key = index[key].parent) trail.unshift(key);
+  for (let key = path; key !== null; key = index[key].parent) {
+    if (!isSinglePageNote(key)) trail.unshift(key);
+  }
   document.body.style.setProperty('--accent', yearAccent(years.indexOf(trail[1])));
-  if (index[path].isFile) renderReader(main, trail, view.signal);
+  if (index[path].isFile) renderReader(main, index, trail, view.signal);
   else renderDirectory(main, index, trail, years);
 }
 

@@ -21,7 +21,7 @@
 	- 1 Byte = 8 Bits
 	- **Word** - Number of bits that can be processed simultaneously
 
-![Screenshot](../../Images/Pasted_image_20250504175847.png)
+![Screenshot](../../../Images/Pasted_image_20250504175847.png)
 
 **Busses**
 - Two ways of sending bits to different components
@@ -36,7 +36,7 @@
 - *Word size is usually limited to the size of the bus*
 - *All required components connected to the bus, switch on components when required*
 
-![Screenshot](../../Images/Pasted_image_20250504180232.png)
+![Screenshot](../../../Images/Pasted_image_20250504180232.png)
 
 ## 2. Numeric Representation (1)
 
@@ -107,7 +107,7 @@ $$(\sum_{i=0}^{N-1}{\text{symbol}_i\times2^i})-B$$
 	- Sum up the results
 	- All the same, except that the binary multiplication table looks different to the decimal one.
 
-![Screenshot](../../Images/Pasted_image_20250504224927.png)
+![Screenshot](../../../Images/Pasted_image_20250504224927.png)
 
 **Unsigned Binary Multiplication Algorithm**
 
@@ -131,7 +131,7 @@ for (int i = 0; i < n; i++) {
 
 
 - **Trace Table Example:**
-![Screenshot](../../Images/Pasted_image_20250504225537.png)
+![Screenshot](../../../Images/Pasted_image_20250504225537.png)
 
 **Multiplication in Signed Binary - Signed Magnitude**
 
@@ -184,7 +184,7 @@ $$\text{value} = (-1)^s \times 2^e \times (1 + 2^{1-p} \times m)$$
 - If exponent is $\max$ and fractional part is $0$, we get $\infty$
 - If exponent is $\min$ and fractional part is not $0$, we get `NaN` (not a number)
 
-![Screenshot](../../Images/Pasted_image_20250504232159.png)
+![Screenshot](../../../Images/Pasted_image_20250504232159.png)
 
 **Arithmetic with Fractional Numbers**
 - **Idea:** Shift mantissa to make both exponents match, then add the mantissas together
@@ -236,7 +236,7 @@ else:
 - Both $A$ and $B$ are required to be true for the output to be true
 - NOTE: *Modelled as a set of switches in series*
 
-![Screenshot](../../Images/Pasted_image_20250504233729.png)
+![Screenshot](../../../Images/Pasted_image_20250504233729.png)
 
 **OR Operator**
 - $f = A + B$ or $f = A \lor B$
@@ -244,14 +244,14 @@ else:
 - At least one of $A$, $B$ has to be true for the output to be true
 - NOTE: *Modelled as a set of switches in parallel*
 
-![Screenshot](../../Images/Pasted_image_20250504233739.png)
+![Screenshot](../../../Images/Pasted_image_20250504233739.png)
 
 **XOR Operator**
 - $f = A \oplus B$
 - Can be referred as `EX-OR` or `Exclusive OR`
 - Only 1 input can be true for the output to be true
 
-![Screenshot](../../Images/Pasted_image_20250504233911.png)
+![Screenshot](../../../Images/Pasted_image_20250504233911.png)
 #### Logic Gate Chips
 
 - Logic gates are more complex in real life - come on chips
@@ -261,7 +261,7 @@ else:
 	- Bottom left pin is often ground / 0V
 	- Top right pin is often VCC / 5V
 
-![Screenshot](../../Images/Pasted_image_20250504234051.png)
+![Screenshot](../../../Images/Pasted_image_20250504234051.png)
 
 #### Translating Boolean Logic
 
@@ -272,7 +272,7 @@ else:
 - Additional complexity -> more costs -> more things to go wrong
 - Hence we need to reduce the complexity of the equations
 
-![Screenshot](../../Images/Pasted_image_20250504234311.png)
+![Screenshot](../../../Images/Pasted_image_20250504234311.png)
 
 **Karnaugh Maps**
 - K-Maps show all the possible combinations of outputs for each combination of input (2D truth table)
@@ -282,11 +282,11 @@ else:
 - Groups can wrap around the edges of the map
 - Not all functions can be represented by a K-Map, e.g. XOR.
 
-![Screenshot](../../Images/Pasted_image_20250504234506.png)
+![Screenshot](../../../Images/Pasted_image_20250504234506.png)
 
 - There are **don't-care** conditions represented by an $X$ that can be included in groups if needed
 
-![Screenshot](../../Images/Pasted_image_20250504234544.png)
+![Screenshot](../../../Images/Pasted_image_20250504234544.png)
 
 ## 5. Computational Logic (1)
 
@@ -302,7 +302,7 @@ else:
 		- Design complexity of building gate in silicon
 		- More complexity $\implies$ more cost
 
-![Screenshot](../../Images/Pasted_image_20250504235050.png)
+![Screenshot](../../../Images/Pasted_image_20250504235050.png)
 
 **1-Bit Half Adder**
 - Notice that the sum is just an **XOR** gate, and the carry is just an **AND** gate
@@ -311,7 +311,7 @@ int sum = a ^ b;
 int carry = a & b;
 ```
 
-![Screenshot](../../Images/Pasted_image_20250504235203.png)
+![Screenshot](../../../Images/Pasted_image_20250504235203.png)
 
 **1-Bit Full Adder**
 ```c
@@ -320,11 +320,11 @@ int sum = inter ^ carry_in;
 int carry_out = (a & b) | (carry_in & inter);
 ```
 
-![Screenshot](../../Images/Pasted_image_20250504235228.png)
+![Screenshot](../../../Images/Pasted_image_20250504235228.png)
 
 **N-Bit Full Adder/Subtractor**
 
-![Screenshot](../../Images/Pasted_image_20250504235442.png)
+![Screenshot](../../../Images/Pasted_image_20250504235442.png)
 
 - To extend this full adder into a full adder/subtractor:
 	- The second value needs to be negative using Two's Complement.
@@ -333,7 +333,7 @@ int carry_out = (a & b) | (carry_in & inter);
 		- *Adding 1*
 		- *Ignoring the overflow*
 
-![Screenshot](../../Images/Pasted_image_20250505000233.png)
+![Screenshot](../../../Images/Pasted_image_20250505000233.png)
 
 - Note the use of **XOR** gates to invert the input, as `x XOR 1 = ¬x`
 - Note the use of $Z$ line fed into carry to add 1 automatically on subtraction mode, so we do not have to add 1 manually
@@ -346,7 +346,7 @@ int carry_out = (a & b) | (carry_in & inter);
 - Written in the form $n\times m$ decoder
 - Can be used to request unique memory location based on an address bus
 
-![Screenshot](../../Images/Pasted_image_20250505101308.png)
+![Screenshot](../../../Images/Pasted_image_20250505101308.png)
 
 **Encoders**
 - Performs the exact opposite to a Decoder
@@ -359,9 +359,9 @@ int carry_out = (a & b) | (carry_in & inter);
 **Active Low** - Selected output is a 0, other values are 1
 **Active High** - Selected output is a 1, other values are 0
 
-![Screenshot](../../Images/Pasted_image_20250505101059.png)
+![Screenshot](../../../Images/Pasted_image_20250505101059.png)
 
-![Screenshot](../../Images/Pasted_image_20250505101533.png)
+![Screenshot](../../../Images/Pasted_image_20250505101533.png)
 
 #### Multiplexers and De-Multiplexers
 
@@ -372,7 +372,7 @@ int carry_out = (a & b) | (carry_in & inter);
 	- Source selection control -> HDMI splitter
 	- Parallel to Serial converters
 
-![Screenshot](../../Images/Pasted_image_20250505102027.png)
+![Screenshot](../../../Images/Pasted_image_20250505102027.png)
 
 **De-Multiplexer (DE-MUX)**
 - Select which line an output can appear on, based on a signal and input line
@@ -382,9 +382,9 @@ int carry_out = (a & b) | (carry_in & inter);
 	- Serial to Parallel converter
 - Can be active high or active low (image shown below is active low - use 1's for remaining values)
 
-![Screenshot](../../Images/Pasted_image_20250505102019.png)
+![Screenshot](../../../Images/Pasted_image_20250505102019.png)
 
-![Screenshot](../../Images/Pasted_image_20250505101936.png)
+![Screenshot](../../../Images/Pasted_image_20250505101936.png)
 #### 3-State Logic
 
 **Three-State Logic**
@@ -392,31 +392,31 @@ int carry_out = (a & b) | (carry_in & inter);
 - When $\overline{\text{Enable}}$ = 1, Input $\ne$ Output.
 - When $\overline{\text{Enable}}$ = 0, Input = Output. (active low)
 
-![Screenshot](../../Images/Pasted_image_20250505102931.png)
+![Screenshot](../../../Images/Pasted_image_20250505102931.png)
 
 **Busses**
 - 3-State logic can be used to connect and disconnect different components to a bus
 - This can be extended to a multi-bit bus that moves $N$ bits
 
-![Screenshot](../../Images/Pasted_image_20250505103124.png)
+![Screenshot](../../../Images/Pasted_image_20250505103124.png)
 
 **NOTE:** *We can also use 3-state logic to redesign the multiplexer, by connecting the output of the normal MUX circuit to three-state-logic to enable signals to go onto the output line*
 
-![Screenshot](../../Images/Pasted_image_20250505103217.png)
+![Screenshot](../../../Images/Pasted_image_20250505103217.png)
 #### Integrated Circuits
 
 **Propagation and Delay**
 - Two or more outputs should not be connected together, as current can go into the output of the other logic gate and short circuit the chip.
 - In real life, it takes 2ns to 20ns for 74 series chips for a logic gate to work.
 
-![Screenshot](../../Images/Pasted_image_20250505103403.png)![Screenshot](../../Images/Pasted_image_20250505103415.png)
+![Screenshot](../../../Images/Pasted_image_20250505103403.png)![Screenshot](../../../Images/Pasted_image_20250505103415.png)
 
 **Logic Integrated Circuits**
 - Programmable Array Logic (PAL) - first popular programable device, can only be programmed once
 - Programmable Logic Array (PLA) - contains a collection of AND gates, which feeds into OR gates
 - Field Programmable Gate Array (FPGA) - contains a large collection (millions) of gates, enough to replicate an entire chip
 
-![Screenshot](../../Images/Pasted_image_20250505103552.png)
+![Screenshot](../../../Images/Pasted_image_20250505103552.png)
 
 ## 7. Sequential Logic
 
@@ -439,15 +439,15 @@ int carry_out = (a & b) | (carry_in & inter);
 - $P$ is always the inverse of $Q$
 - *Are commonly made using two NOR gates or two NAND gates*
 
-![Screenshot](../../Images/Pasted_image_20250505104024.png)
+![Screenshot](../../../Images/Pasted_image_20250505104024.png)
 
-![Screenshot](../../Images/Pasted_image_20250505104224.png)
+![Screenshot](../../../Images/Pasted_image_20250505104224.png)
 
 **SR Latch with Enable**
 - We can use an enable line to extend the SR latch, so inputs can only pass through if the enable is activated
 - Enable is sometimes called **Clock** or **Control**
 
-![Screenshot](../../Images/Pasted_image_20250505104345.png)
+![Screenshot](../../../Images/Pasted_image_20250505104345.png)
 
 **D (Delay) Latch**
 - Having two inputs on an SR can be difficult to manage:
@@ -455,27 +455,27 @@ int carry_out = (a & b) | (carry_in & inter);
 	- Have to make sure only one is ever active
 - D Latch - only has one input
 
-![Screenshot](../../Images/Pasted_image_20250505104507.png)
+![Screenshot](../../../Images/Pasted_image_20250505104507.png)
 
 **D Latch with Enable**
 - Most common version of D Latch
 - Allows us to enable and disable the latch
 - When the enable is active, the input $D$ is copied to the output $Q$.
 
-![Screenshot](../../Images/Pasted_image_20250505104606.png)
+![Screenshot](../../../Images/Pasted_image_20250505104606.png)
 
 **D Flip Flop**
 - Version of flip flop that is dependant on only the rising or falling edge of clock
 - Means it only changes at a very specific point in time
 - Enable called a **clock** for flip flops
 
-![Screenshot](../../Images/Pasted_image_20250505104829.png)
+![Screenshot](../../../Images/Pasted_image_20250505104829.png)
 
 **More Types of Flip Flops**
 - T-Flip-Flop - toggles the output on rising/falling edge of clock
 - JK-type - Combines the D-type and T-type flip flops
 
-![Screenshot](../../Images/Pasted_image_20250505104944.png)
+![Screenshot](../../../Images/Pasted_image_20250505104944.png)
 #### Registers and Counters
 
 **N-Bit Register**
@@ -483,20 +483,20 @@ int carry_out = (a & b) | (carry_in & inter);
 - Stored numbers appear on the outputs $Q_{N-1}, \cdots, Q_0$
 - This is done by connecting each bit to a D-flip-flop, and the clock to every clock input. Hence when the clock is active, every bit is transferred to the output.
 
-![Screenshot](../../Images/Pasted_image_20250505105148.png)
+![Screenshot](../../../Images/Pasted_image_20250505105148.png)
 
 **N-Bit Shift Register**
 - A serial version of the N-bit register, where we store $N$ bits by sending $N$ clock pulses and changing $D$.
 - Stored numbers appear on the outputs $Q_{N-1}, \cdots, Q_0$
 
-![Screenshot](../../Images/Pasted_image_20250505105324.png)
+![Screenshot](../../../Images/Pasted_image_20250505105324.png)
 
 **N-Bit Counter**
 - Interconnect D-type flip-flops to count
 - Each clock pulse makes the circuit count up
 - Connect the output $\neg Q$ to the input $D$, and negate the output $Q$ before feeding into the next **Clock** input of D-Flip-Flop
 
-![Screenshot](../../Images/Pasted_image_20250505105517.png)
+![Screenshot](../../../Images/Pasted_image_20250505105517.png)
 
 ## 8. Introduction to Memory Systems
 
@@ -511,8 +511,8 @@ int carry_out = (a & b) | (carry_in & inter);
 
 **Memory Hierarchy**
 
-![Screenshot](../../Images/Pasted_image_20250505110136.png)
-![Screenshot](../../Images/Pasted_image_20250505110241.png)
+![Screenshot](../../../Images/Pasted_image_20250505110136.png)
+![Screenshot](../../../Images/Pasted_image_20250505110241.png)
 
 #### Registers
 
@@ -529,7 +529,7 @@ int carry_out = (a & b) | (carry_in & inter);
 	- Stores KB's (L1), or MB's (L2 and L3) of data
 - Transparent to the programmer
 
-![Screenshot](../../Images/Pasted_image_20250505110442.png)
+![Screenshot](../../../Images/Pasted_image_20250505110442.png)
 
 - **Reading:**
 	- No changes, so don't have to update main memory
@@ -570,7 +570,7 @@ $$\text{hit rate} (h) = \frac{\text{No. times words are in cache}}{\text{Total n
 - Storing Logical 0 - direct opposite of storing logical 1
 - Address line controls T5, T6 where both transistors being on permits read and write
 	
-	![Screenshot](../../Images/Pasted_image_20250505165928.png)
+	![Screenshot](../../../Images/Pasted_image_20250505165928.png)
 
 **Dynamic RAM:**
 - Stores data as charge in a capacitor, which discharges over time so it needs to be refreshed periodically
@@ -578,7 +578,7 @@ $$\text{hit rate} (h) = \frac{\text{No. times words are in cache}}{\text{Total n
 - **Write** - voltage applied to bit line
 - **Read** - Sense amplifier detects 1 or 0, which discharges capacitor. Capacitor is restored and refreshed to original state
 
-	![Screenshot](../../Images/Pasted_image_20250505170051.png)
+	![Screenshot](../../../Images/Pasted_image_20250505170051.png)
 
 **Advantages of SRAM:**
 - Better read/write times
@@ -591,7 +591,7 @@ $$\text{hit rate} (h) = \frac{\text{No. times words are in cache}}{\text{Total n
 	- DDR SDRAM
 	- Cache DRAM (CDRAM)
 
-![Screenshot](../../Images/Pasted_image_20250505170515.png)
+![Screenshot](../../../Images/Pasted_image_20250505170515.png)
 
 **Chip Organisation**
 - *Early implementations of RAM stored data through magnetic fields in tiny metal rings, requires a structured approach*
@@ -603,20 +603,20 @@ $$\text{hit rate} (h) = \frac{\text{No. times words are in cache}}{\text{Total n
 	- Could either organise as 128x8 (7 address pins + 8 data pins = 15 I/O pins), or 1024x1 array(10 address pins + 1 data pin = 11 I/O pins)
 	- *Contrast use of space vs number of pins*
 
-![Screenshot](../../Images/Pasted_image_20250505171200.png)
+![Screenshot](../../../Images/Pasted_image_20250505171200.png)
 
 - **It is often more effective to split address into two equal parts:**
 	- 1 part for row address, and 1 part for column address
 	- Minimises space required for address decoding, and maximises space used for memory cells
 
-![Screenshot](../../Images/Pasted_image_20250505171216.png)
+![Screenshot](../../../Images/Pasted_image_20250505171216.png)
 
 - We can extend this to use multiple **Memory Integrated Circuits**
 	- Each Memory IC is 4Mb (22 address pins, 1 data pin), as 4Mb = $2^2*2^{20} = 2^{22}$ bits, so split into 22 address pins
 	- We can use $2$ bits to select a particular row of 8 chips
 	- Hence we have 128Mb (4Mb x 4 x 8) from 24 address pins
 
-![Screenshot](../../Images/Pasted_image_20250505171233.png)
+![Screenshot](../../../Images/Pasted_image_20250505171233.png)
 
 ## 9. Long Term Memory
 
@@ -663,8 +663,8 @@ $$\text{hit rate} (h) = \frac{\text{No. times words are in cache}}{\text{Total n
 - Each sector contains a preamble, block of data, then an ECC (Error Correction Code)
 - Preamble allows for synchronisation
 
-![Screenshot](../../Images/Pasted_image_20250505174340.png)
-![Screenshot](../../Images/Pasted_image_20250505174332.png)
+![Screenshot](../../../Images/Pasted_image_20250505174340.png)
+![Screenshot](../../../Images/Pasted_image_20250505174332.png)
 
 **Performance**
 $$t_{\text{access}} = t_{\text{seek}} + t_{\text{latency}} + t_{\text{settle}} + t_{\text{read}}$$
@@ -690,7 +690,7 @@ $$t_{\text{access}} = t_{\text{seek}} + t_{\text{latency}} + t_{\text{settle}} +
 - Reads difference between land and pit by comparing 2 laser signals
 - Laser wavelength = 500nmm
 
-![Screenshot](../../Images/Pasted_image_20250505174432.png)
+![Screenshot](../../../Images/Pasted_image_20250505174432.png)
 
 **Data Encoding**
 - Change from pit to land or vice versa is a logical $1$
@@ -703,7 +703,7 @@ $$t_{\text{access}} = t_{\text{seek}} + t_{\text{latency}} + t_{\text{settle}} +
 - $42$ symbols to a frame (24 bytes) -> can deal with short burst erors
 - $98$ frames to a sector (2048 bytes) -> deals with any residual errors
 
-![Screenshot](../../Images/Pasted_image_20250505174628.png)
+![Screenshot](../../../Images/Pasted_image_20250505174628.png)
 
 **Performance**
 - Can handle up to 2mm scratches worth of burst erorrs
@@ -722,7 +722,7 @@ $$t_{\text{access}} = t_{\text{seek}} + t_{\text{latency}} + t_{\text{settle}} +
 **Better Optical Disks**
 - DVD's use same principles as CD's, just with a laser using a smaller wavelength, can fit more data onto the same surface area
 
-![Screenshot](../../Images/Pasted_image_20250505174952.png)
+![Screenshot](../../../Images/Pasted_image_20250505174952.png)
 
 ## 10. Errors in Memory
 
@@ -736,7 +736,7 @@ $$t_{\text{access}} = t_{\text{seek}} + t_{\text{latency}} + t_{\text{settle}} +
 	- Random alignment of magnetic fields - magnetic media noise
 - Bits can change given enough noise
 
-![Screenshot](../../Images/Pasted_image_20250506092815.png)
+![Screenshot](../../../Images/Pasted_image_20250506092815.png)
 
 #### Single Errors
 
@@ -761,13 +761,13 @@ $$t_{\text{access}} = t_{\text{seek}} + t_{\text{latency}} + t_{\text{settle}} +
 	- When we see a 1, move to the other state
 	- Final state represents what parity bit we should include
 
-	![Screenshot](../../Images/Pasted_image_20250506093249.png)
+	![Screenshot](../../../Images/Pasted_image_20250506093249.png)
 
 - **Hardware**
 	- Need an initial dummy bit, 0 in even parity systems, 1 in odd parity systems
 	- Do an XOR over all the bits, and the results will be the parity result (because XOR is addition modulo 2)
 
-	![Screenshot](../../Images/Pasted_image_20250506093412.png)
+	![Screenshot](../../../Images/Pasted_image_20250506093412.png)
 	
 #### Burst Errors
 
@@ -783,15 +783,15 @@ $$t_{\text{access}} = t_{\text{seek}} + t_{\text{latency}} + t_{\text{settle}} +
 	- More than 14 bits error
 	- Even number of errors in a bit-column
 
-![Screenshot](../../Images/Pasted_image_20250506093947.png)
+![Screenshot](../../../Images/Pasted_image_20250506093947.png)
 
 **Block Level ECC**
 - Combining parity bits with a checksum column yields **Block Level ECC**
 - Capable of detecting and correcting single errors
 - Cannot correct certain combinations of errors, but we can detect them
 
-![Screenshot](../../Images/Pasted_image_20250506094212.png)
-![Screenshot](../../Images/Pasted_image_20250506094228.png)
+![Screenshot](../../../Images/Pasted_image_20250506094212.png)
+![Screenshot](../../../Images/Pasted_image_20250506094228.png)
 
 **In-Word Correction Codes**
 - *Block level ECC works well when handling packets of data*
@@ -825,8 +825,8 @@ $$t_{\text{access}} = t_{\text{seek}} + t_{\text{latency}} + t_{\text{settle}} +
 	- Check bits are positioned where the position is a power of 2 (starting from 1)
 	- Source bits fill the gaps
 	
-![Screenshot](../../Images/Pasted_image_20250506173103.png)
-![Screenshot](../../Images/Pasted_image_20250506173131.png)
+![Screenshot](../../../Images/Pasted_image_20250506173103.png)
+![Screenshot](../../../Images/Pasted_image_20250506173131.png)
 
 **Checking**
 - Compute new check bits
@@ -835,7 +835,7 @@ $$t_{\text{access}} = t_{\text{seek}} + t_{\text{latency}} + t_{\text{settle}} +
 - Only works with single errors
 - Can only detect and correct 1 error
 
-![Screenshot](../../Images/Pasted_image_20250506173354.png)
+![Screenshot](../../../Images/Pasted_image_20250506173354.png)
 
 #### Hadamard Codes
 
@@ -852,7 +852,7 @@ $$t_{\text{access}} = t_{\text{seek}} + t_{\text{latency}} + t_{\text{settle}} +
 - Hence we can create the $[H]_4$ matrix and so on and so forth:
 $$[H]_4 = \begin{bmatrix}1&1&1&1\\1&-1&1&-1\\1&1&-1&-1\\1&-1&-1&1\end{bmatrix}$$
 
-![Screenshot](../../Images/Pasted_image_20250506175317.png)
+![Screenshot](../../../Images/Pasted_image_20250506175317.png)
 
 **Efficiency**
 - The efficiency of this is rather low (16 bits required to store 4 bits), the general efficiency is:
@@ -879,7 +879,7 @@ $$\frac{k}{2^k}$$
 - Repeat these steps - This is the **fetch-decode-execute** cycle
 - **Assembly** is dependant on the architecture (e.g. 68008, x86, x86_64, Arm)
 
-![Screenshot](../../Images/Pasted_image_20250506180157.png)
+![Screenshot](../../../Images/Pasted_image_20250506180157.png)
 #### Register Transfer Language
 
 **Overview**
@@ -920,8 +920,8 @@ $$\frac{k}{2^k}$$
 
 **Instruction Set Format**
 
-![Screenshot](../../Images/Pasted_image_20250506180813.png)
-![Screenshot](../../Images/Pasted_image_20250506180825.png)
+![Screenshot](../../../Images/Pasted_image_20250506180813.png)
+![Screenshot](../../../Images/Pasted_image_20250506180825.png)
 
 **Assembly Syntax**
 - Microprocessors interpret specific binary sequences as instructions (machine code)
@@ -929,7 +929,7 @@ $$\frac{k}{2^k}$$
 	- **Cumbersome** and very hard to read/write
 - Assembly makes this more human readable
 - *Architecture specific, but often has this format:*
-![Screenshot](../../Images/Pasted_image_20250506180927.png)
+![Screenshot](../../../Images/Pasted_image_20250506180927.png)
 
 **RISC-V Instruction Set**
 - Always uses *relative addresses* -> minimises risk of clashes with other programs
@@ -1092,8 +1092,8 @@ $$\frac{k}{2^k}$$
 - CPU can read/write to the component like any other piece of memory
 
 
-![Screenshot](../../Images/Pasted_image_20250506211057.png)
-![Screenshot](../../Images/Pasted_image_20250506211131.png)
+![Screenshot](../../../Images/Pasted_image_20250506211057.png)
+![Screenshot](../../../Images/Pasted_image_20250506211131.png)
 
 **Advantages**
 - Very simple to implement
@@ -1128,7 +1128,7 @@ $$\frac{k}{2^k}$$
 5. CPU sends DMA Acknowledge when read to surrender busses
 6. DMAC sends Acknowledge to transfer data
 
-![Screenshot](../../Images/Pasted_image_20250506211812.png)
+![Screenshot](../../../Images/Pasted_image_20250506211812.png)
 
 **DMA Organisation**
 - ***Detached DMA***
@@ -1136,19 +1136,19 @@ $$\frac{k}{2^k}$$
 	- DMAC acts as a CPU, exchanging data between I/O and Memory via the DMAC
 	- Straightforward to implement
 	- Can be inefficient (2 bus cycles per word)
-	![Screenshot](../../Images/Pasted_image_20250506211924.png)
+	![Screenshot](../../../Images/Pasted_image_20250506211924.png)
 - ***Integrated DMA***
 	- Multiple DMACs -> Each controls one or more I/O devices
 	- Straightforward to implement
 	- More communication required between CPU and DMACs
 	- Can still be inefficient
-	![Screenshot](../../Images/Pasted_image_20250506211934.png)
+	![Screenshot](../../../Images/Pasted_image_20250506211934.png)
 - **I/O Bus**
 	- All I/O devices have a common bus (separate from system bus)
 	- DMAC only has to transfer data to and from Main Memory (faster and easier transfers)
 	- More complex to design
 	- Requires more hardware
-	![Screenshot](../../Images/Pasted_image_20250506212022.png)
+	![Screenshot](../../../Images/Pasted_image_20250506212022.png)
 
 **Operation Modes**
 - ***Cycle Stealing Mode***
@@ -1181,7 +1181,7 @@ $$\frac{k}{2^k}$$
 - ***Busy Wait polling*** - constantly read status until ready
 - ***Interleaved polling*** - do something else for a while whilst waiting, and then check status again until ready
 
-![Screenshot](../../Images/Pasted_image_20250506212645.png)
+![Screenshot](../../../Images/Pasted_image_20250506212645.png)
 
 **Advantages**
 - Very simple
@@ -1205,19 +1205,19 @@ $$\frac{k}{2^k}$$
 	- I/O device says when it is ready
 	- Processor says when it is sending valid data
 	
-![Screenshot](../../Images/Pasted_image_20250506212956.png)
+![Screenshot](../../../Images/Pasted_image_20250506212956.png)
 
 **Timing Diagram**
 - Processor responds to printers ready signal by placing a new character on the data bus, and signals that the data is valid
 
-![Screenshot](../../Images/Pasted_image_20250506213051.png)
+![Screenshot](../../../Images/Pasted_image_20250506213051.png)
 
 **6522 VIA**
 - Stands for 6522 Versatile Interface Adapter (VIA)
 	- Fairly old I/O integrated circuit
 	- Fairly easy to use
 
-![Screenshot](../../Images/Pasted_image_20250506213131.png)
+![Screenshot](../../../Images/Pasted_image_20250506213131.png)
 
 - 6522 VIA has two parts, Port A and Port B
 	- Port B is used as output port
@@ -1225,7 +1225,7 @@ $$\frac{k}{2^k}$$
 	- CB1 is used as *ready control line*
 	- CB2 is used as the *valid control line*
 
-![Screenshot](../../Images/Pasted_image_20250506213357.png)
+![Screenshot](../../../Images/Pasted_image_20250506213357.png)
 
 - PCR is set to `1000xxxx`
 	- CB2 handshake is in output mode
@@ -1257,13 +1257,13 @@ $$\frac{k}{2^k}$$
 	- Load PC with popped return address
 - Main code continues
 
-![Screenshot](../../Images/Pasted_image_20250506214145.png)
+![Screenshot](../../../Images/Pasted_image_20250506214145.png)
 
 **Nesting**
 - Interrupts can be nested many times
 - Sometimes we need to make sure that the interrupt cannot be interrupted (IRQ vs NMI, some interrupts are important)
 
-![Screenshot](../../Images/Pasted_image_20250506214136.png)
+![Screenshot](../../../Images/Pasted_image_20250506214136.png)
 
 **Examples**
 - Switches can be connected to `IRQ`
@@ -1311,13 +1311,13 @@ $$\frac{k}{2^k}$$
 - ***2006*** - 10Gb/s Ethernet over unshielded twisted pairs
 - ***2024*** - 802.3 df is latest approved standard
 
-![Screenshot](../../Images/Pasted_image_20250507092652.png)
+![Screenshot](../../../Images/Pasted_image_20250507092652.png)
 
 **Base Notation**
 - Used to distinguish between different versions of 802.3
 - `<transmission speed in Mbps> BASE - TX`
 
-![Screenshot](../../Images/Pasted_image_20250507092900.png)
+![Screenshot](../../../Images/Pasted_image_20250507092900.png)
 
 #### CSMA/CD
 
@@ -1340,7 +1340,7 @@ $$\frac{k}{2^k}$$
 4. If there have been too many attempts, stop attempting transmission
 5. Backoff for a period of time, then go to $1$
 
-![Screenshot](../../Images/Pasted_image_20250507093053.png)
+![Screenshot](../../../Images/Pasted_image_20250507093053.png)
 
 #### Wires, Categories
 
@@ -1348,7 +1348,7 @@ $$\frac{k}{2^k}$$
 - Originally, Ethernet used coaxial cables to transmit data
 - Now we use copper or fibre cables
 
-![Screenshot](../../Images/Pasted_image_20250507093346.png)
+![Screenshot](../../../Images/Pasted_image_20250507093346.png)
 
 **Categories**
 - `Cat` stands for Category, defines the maximum data rate and bandwidth
@@ -1357,7 +1357,7 @@ $$\frac{k}{2^k}$$
 	- `Cat2` extended to include data communication, primarily used for `IBM Token Ring` networks in the 1980s, became standardised in 1989 as IEEE 802.5
 - Remaining categories are given by their maximum data rate, bandwidth and maximum distance
 
-![Screenshot](../../Images/Pasted_image_20250507093510.png)
+![Screenshot](../../../Images/Pasted_image_20250507093510.png)
 
 #### Twisted Pairs
 
@@ -1379,7 +1379,7 @@ $$\frac{k}{2^k}$$
 - **Hence, the difference in the voltage will remain the same**
 - You can then normalise the voltages back to their intended range
 
-![Screenshot](../../Images/Pasted_image_20250507093911.png)
+![Screenshot](../../../Images/Pasted_image_20250507093911.png)
 
 #### Shielding, Connectors
 
@@ -1388,8 +1388,8 @@ $$\frac{k}{2^k}$$
 - Sometimes you need more shielding to prevent noise, so there is a standard for shielding the cables
 - `F / F TP`
 
-![Screenshot](../../Images/Pasted_image_20250507094045.png)
-![Screenshot](../../Images/Pasted_image_20250507094100.png)
+![Screenshot](../../../Images/Pasted_image_20250507094045.png)
+![Screenshot](../../../Images/Pasted_image_20250507094100.png)
 
 **Connectors**
 - Basically all Ethernet cables are terminated with an `RJ45` connector
@@ -1399,7 +1399,7 @@ $$\frac{k}{2^k}$$
 	- Has a 12mm locking thread
 	- Comes in 3, 4, 5, 8 and 12 pin layouts
 
-![Screenshot](../../Images/Pasted_image_20250507094257.png)![Screenshot](../../Images/Pasted_image_20250507094339.png)
+![Screenshot](../../../Images/Pasted_image_20250507094257.png)![Screenshot](../../../Images/Pasted_image_20250507094339.png)
 
 #### Straight Through and Crossover
 
@@ -1419,7 +1419,7 @@ $$\frac{k}{2^k}$$
 	- Twisted pairs were connected in the opposite order at each end (one end would be `T568A`, other would be `T568B`)
 	- Used for PC to PC, or Switch/Hub to Switch/Hub
 
-![Screenshot](../../Images/Pasted_image_20250507094647.png)
+![Screenshot](../../../Images/Pasted_image_20250507094647.png)
 
 #### Auto MDI-X
 
@@ -1428,7 +1428,7 @@ $$\frac{k}{2^k}$$
 - `MDI` stands for Medium-Dependant Interface
 - Needed as transmission and receive need to be paired together down the same line
 
-![Screenshot](../../Images/Pasted_image_20250507094831.png)
+![Screenshot](../../../Images/Pasted_image_20250507094831.png)
 
 **Algorithm**
 1. Both stations pick a number between 1 and 2048 ($2^{11}$
@@ -1467,7 +1467,7 @@ $$\frac{k}{2^k}$$
 	- *opcode* - the instruction
 	- *operand* - the parameter
 
-![Screenshot](../../Images/Pasted_image_20250507151900.png)
+![Screenshot](../../../Images/Pasted_image_20250507151900.png)
 
 **Arithmetic and Logic Unit**
 - Performs both mathematical and logical calculations
@@ -1478,7 +1478,7 @@ $$\frac{k}{2^k}$$
 	- 1 connection to the bus to transfer result
 	- At least a carry line (for overflow) to the *CCR*
 
-![Screenshot](../../Images/Pasted_image_20250507151951.png)
+![Screenshot](../../../Images/Pasted_image_20250507151951.png)
 
 **Turing Completeness**
 - *Turing complete* is when a computer can solve any computational problem
@@ -1536,9 +1536,9 @@ $$\frac{k}{2^k}$$
 - A *sequencer* activates a line per clock cycle in a round robin fashion
 - Allows us to determine how far through a particular instruction we are
 
-![Screenshot](../../Images/Pasted_image_20250507215250.png)
+![Screenshot](../../../Images/Pasted_image_20250507215250.png)
 
-![Screenshot](../../Images/Pasted_image_20250507215330.png)
+![Screenshot](../../../Images/Pasted_image_20250507215330.png)
 
 **Advantages**
 - Very fast
@@ -1564,7 +1564,7 @@ $$\frac{k}{2^k}$$
 - MicroIR - CU's internal $\mu$instruction register
 - Microprogram Routine - Describes how to generate *CU* outputs for a *macro* instruction, made out of $\mu$instructions and stored in $\mu$program memory
 
-![Screenshot](../../Images/Pasted_image_20250507215330.png)
+![Screenshot](../../../Images/Pasted_image_20250507215330.png)
 
 **Advantages**
 - Easier to design and implement
@@ -1605,7 +1605,7 @@ $$\frac{k}{2^k}$$
 	- 25x32 bit registers
 	- No cache built-in
 
-![Screenshot](../../Images/Pasted_image_20250508111532.png)![Screenshot](../../Images/Pasted_image_20250508111543.png)
+![Screenshot](../../../Images/Pasted_image_20250508111532.png)![Screenshot](../../../Images/Pasted_image_20250508111543.png)
 
 **Advantages**
 - Everything is built in hardware
@@ -1676,11 +1676,11 @@ $$\frac{k}{2^k}$$
 - ***Race Conditions***
 	- Threads update the same data at the same time
 	- To fix -> utilise a lock
-![Screenshot](../../Images/Pasted_image_20250508112331.png)
+![Screenshot](../../../Images/Pasted_image_20250508112331.png)
 - ***Deadlock***
 	- Threads lock each other out
 	- To fix -> Need to be careful so threads don't take all the locks
-![Screenshot](../../Images/Pasted_image_20250508112354.png)
+![Screenshot](../../../Images/Pasted_image_20250508112354.png)
 - ***Starvation***
 	- Low priority threads are not scheduled
 	- Therefore, low priority threads are never ran
@@ -1734,7 +1734,7 @@ $$\frac{k}{2^k}$$
 	- Often incremented once the current instruction has been read
 
 
-![Screenshot](../../Images/Pasted_image_20250508113323.png)
+![Screenshot](../../../Images/Pasted_image_20250508113323.png)
 
 **Internal Architecture**
 - ***Instruction Register (IR)***
@@ -1761,7 +1761,7 @@ $$\frac{k}{2^k}$$
 	- Used to store large amounts of data
 	- Limited by address size
 
-![Screenshot](../../Images/Pasted_image_20250508113712.png)
+![Screenshot](../../../Images/Pasted_image_20250508113712.png)
 
 #### 68K Assembly
 
@@ -1827,7 +1827,7 @@ $$\frac{k}{2^k}$$
 
 #### FDE Final Form
 
-![Screenshot](../../Images/Pasted_image_20250508115109.png)
+![Screenshot](../../../Images/Pasted_image_20250508115109.png)
 
 ## 19. Achieving Performance
 
@@ -1880,9 +1880,9 @@ $$\text{MB} = \frac{\text{Memory}}{T}$$
 - ***Execute (E)*** - Execute the instruction
 - ***Operand Store*** - Store the result of the instruction to destination as specified by operand
 
-![Screenshot](../../Images/Pasted_image_20250508122738.png)
+![Screenshot](../../../Images/Pasted_image_20250508122738.png)
 
-![Screenshot](../../Images/Pasted_image_20250508122749.png)
+![Screenshot](../../../Images/Pasted_image_20250508122749.png)
 
 **Hazards**
 - Works well when all instructions are the same length and independent
@@ -1890,15 +1890,15 @@ $$\text{MB} = \frac{\text{Memory}}{T}$$
 	- E.g. *branch* or *jump* instructions
 - Where instructions need to be delayed, we can use a **NOP** (No-Operation)
 
-![Screenshot](../../Images/Pasted_image_20250508122957.png)
+![Screenshot](../../../Images/Pasted_image_20250508122957.png)
 
 **Data Dependency**
 - When an instruction requires a piece of data that is calculated using an instruction somewhere else in the pipeline
 - We have a data dependency that needs to be resolved, otherwise later instructions will operate with incorrect data
 
-![Screenshot](../../Images/Pasted_image_20250508123051.png)
+![Screenshot](../../../Images/Pasted_image_20250508123051.png)
 
-![Screenshot](../../Images/Pasted_image_20250508123114.png)
+![Screenshot](../../../Images/Pasted_image_20250508123114.png)
 
 **Branches**
 - Branches cause issues with pipelining:
@@ -1921,16 +1921,16 @@ $$\text{MB} = \frac{\text{Memory}}{T}$$
 	- Alongside each cache line we store a tag, which stores the set number so we know which set is in each line
 	- We know when to pull data from main memory
 
-![Screenshot](../../Images/Pasted_image_20250508123608.png)
+![Screenshot](../../../Images/Pasted_image_20250508123608.png)
 
-![Screenshot](../../Images/Pasted_image_20250508123621.png)
+![Screenshot](../../../Images/Pasted_image_20250508123621.png)
 
 **Associative-Mapped Cache**
 - An issue with Direct Mapped Cache is when 2 of the same line is needed at the same time
 - *Associative-Mapped Cache* is where each line in memory has a unique tag that can be looked up
 - Have to go through each tag in memory to see if it is in cache
 
-![Screenshot](../../Images/Pasted_image_20250508124248.png)
+![Screenshot](../../../Images/Pasted_image_20250508124248.png)
 
 **Set Associative Mapped Cache**
 - *Direct Mapped Cache* - fast but might need to evacuate often
@@ -1940,7 +1940,7 @@ $$\text{MB} = \frac{\text{Memory}}{T}$$
 	- Cache is split into multiple blocks, each using Direct Mapped Cache
 	- Allows you to store multiple of the same line from different sets
 
-![Screenshot](../../Images/Pasted_image_20250508124230.png)
+![Screenshot](../../../Images/Pasted_image_20250508124230.png)
 
 ## 20. Considerations of Processor Design
 
@@ -1973,7 +1973,7 @@ Manufacturing
 **Clock Speeds**
 - Clock speed is limited, not likely to increase much
 
-![Screenshot](../../Images/Pasted_image_20250508125021.png)
+![Screenshot](../../../Images/Pasted_image_20250508125021.png)
 
 **Cooling**
 - At high temperatures, transistors can stop working
@@ -2000,7 +2000,7 @@ $$S_\text{latency}(s) = \frac{1}{(1-p) + \frac{p}{s}}$$
 - This may only lead to a theoretically mild improvement
 - E.g. if an algorithm is $O(n^2)$ in 1D, and $O(n)$ in 2D, it is roughly $O(n^\frac{3}{4})$ in 3D
 
-![Screenshot](../../Images/Pasted_image_20250508125506.png)
+![Screenshot](../../../Images/Pasted_image_20250508125506.png)
 
 **Other Considerations**
 - Need to improve other factors to gain more benefit from 3D cores
@@ -2010,7 +2010,7 @@ $$S_\text{latency}(s) = \frac{1}{(1-p) + \frac{p}{s}}$$
 	- Cardon Nanotube FETs
 	- Silicon Photonics
 
-![Screenshot](../../Images/Pasted_image_20250508140300.png)
+![Screenshot](../../../Images/Pasted_image_20250508140300.png)
 
 #### Quantum
 
@@ -2039,7 +2039,7 @@ $$S_\text{latency}(s) = \frac{1}{(1-p) + \frac{p}{s}}$$
 	- DDR DRAM connection up to 90GB/s
 	- Because it is close to the chip, it can act like L4 cache
 
-![Screenshot](../../Images/Pasted_image_20250508140643.png)
+![Screenshot](../../../Images/Pasted_image_20250508140643.png)
 
 **HBM2**
 - Memory is placed onto the chip as a series of "stacks"
@@ -2048,7 +2048,7 @@ $$S_\text{latency}(s) = \frac{1}{(1-p) + \frac{p}{s}}$$
 - Successor to HBM2 (called HBM2e) is being used for Nvidia's next GPUs
 	- NVidia H100 offers 80GB and 3.35TB/s
 
-![Screenshot](../../Images/Pasted_image_20250508141634.png)#
+![Screenshot](../../../Images/Pasted_image_20250508141634.png)#
 
 **ARM Marvell ThunderX2**
 - Memory bandwidth for CPUs are a big issue
@@ -2074,7 +2074,7 @@ $$S_\text{latency}(s) = \frac{1}{(1-p) + \frac{p}{s}}$$
 - We will need powerful (big) processors for apps / games / general use
 - Different configurations required for different cases, all using ARM v8-A cores
 
-![Screenshot](../../Images/Pasted_image_20250508142013.png)
+![Screenshot](../../../Images/Pasted_image_20250508142013.png)
 
 **Apple M Series chips**
 - Designed as a System-on-Chip (SoC)
@@ -2092,7 +2092,7 @@ $$S_\text{latency}(s) = \frac{1}{(1-p) + \frac{p}{s}}$$
 - Usually consumes less power than a CPU
 - E.g. Nvidia P/V/A100
 
-![Screenshot](../../Images/Pasted_image_20250508142246.png)
+![Screenshot](../../../Images/Pasted_image_20250508142246.png)
 
 **FPGAs**
 - ***Field Programmable Gate Arrays*** - a collection of components that can be turned on and off using transistors

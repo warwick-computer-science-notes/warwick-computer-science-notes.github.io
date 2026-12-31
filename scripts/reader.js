@@ -7,10 +7,13 @@ try {
   // The reader also works when browser storage is disabled.
 }
 
-export function renderReader(main, trail, signal) {
+export function renderReader(main, index, trail, signal) {
   const path = trail.at(-1);
-  const moduleName = folderLabel(trail.at(-2));
-  const title = noteLabel(path);
+  const folder = index[index[path].parent];
+  const isNote = folder.type === 'note';
+  const modulePath = isNote ? folder.parent : trail.at(-2);
+  const moduleName = folderLabel(modulePath);
+  const title = index[path].title ?? noteLabel(path);
   document.title = title + ' · ' + moduleName + ' · Warwick CS Notes';
   document.body.classList.add('reading');
   const reader = document.querySelector('#reader').content.cloneNode(true);
@@ -22,13 +25,27 @@ export function renderReader(main, trail, signal) {
   current.textContent = title;
   current.title = title;
   current.setAttribute('aria-current', 'page');
-  crumbs.append(...trail.slice(1, -1).map(folderLink), current);
+  crumbs.append(...trail.slice(1, -1).map(key => folderLink(key, index[key].title)), current);
 
   const panel = reader.querySelector('#contents');
-  const back = folderLink(trail.at(-2));
-  back.textContent = '← ' + moduleName;
+  const back = folderLink(modulePath);
+  back.textContent = '← ' + back.textContent;
   panel.prepend(back);
   const sections = panel.querySelector('#sections');
+  if (isNote) {
+    const heading = panel.querySelector('h2');
+    heading.textContent = folder.title;
+    heading.className = 'book';
+  }
+  const pages = folder.paginated ? folder.children : null;
+  const position = pages?.indexOf(path);
+  const previous = pages?.[position - 1];
+  const next = pages?.[position + 1];
+  if (pages) {
+    bar.append(pageControls(index, previous, next, position, pages.length));
+    if (!isNote) panel.querySelector('h2').textContent = 'Module contents';
+    buildModuleContents(panel, sections, index, pages, path);
+  }
   const frame = reader.querySelector('iframe');
   frame.title = moduleName + ' · ' + title;
   const toggle = bar.querySelector('#toggle');
@@ -41,7 +58,9 @@ export function renderReader(main, trail, signal) {
     frame.inert = !shade.hidden;
     toggle.setAttribute('aria-expanded', String(open));
     if (open) {
-      panel.querySelector('[aria-current]')?.scrollIntoView({block:'nearest'});
+      const active = panel.querySelector('[aria-current="location"]');
+      const target = active?.getClientRects().length ? active : panel.querySelector('[aria-current="page"]');
+      target?.scrollIntoView({block:'nearest'});
     }
   }
   function resetLayout() {
@@ -51,7 +70,7 @@ export function renderReader(main, trail, signal) {
   toggle.onclick = () => {
     setContents(panel.hidden);
     if (mobile.matches) {
-      if (!panel.hidden) back.focus();
+      if (!panel.hidden) back.focus({preventScroll:true});
       return;
     }
     desktopOpen = !panel.hidden;
@@ -89,7 +108,27 @@ export function renderReader(main, trail, signal) {
       table.replaceWith(wrapper);
       wrapper.append(table);
     }
-    buildSections(doc, sections, () => {
+    if (pages) {
+      const footer = doc.createElement('footer');
+      footer.className = 'pagination';
+
+      function pageLink(key, rel) {
+        const link = doc.createElement('a');
+        link.href = new URL('?note=' + encodeURIComponent(key), location.href).href;
+        link.target = '_top';
+        link.rel = rel;
+        link.textContent = rel === 'prev'
+          ? '← Back: ' + index[key].title
+          : 'Next: ' + index[key].title + ' →';
+        return link;
+      }
+
+      if (previous) footer.append(pageLink(previous, 'prev'));
+      footer.append('Page ' + (position + 1) + ' of ' + pages.length);
+      if (next) footer.append(pageLink(next, 'next'));
+      doc.querySelector('#content').append(footer);
+    }
+    buildSections(doc, sections, index[path].title, () => {
       if (mobile.matches) setContents(false);
       frame.focus();
     });
@@ -99,12 +138,56 @@ export function renderReader(main, trail, signal) {
   resetLayout();
 }
 
-function buildSections(doc, sections, onSelect) {
+function pageControls(index, previous, next, position, count) {
+  const nav = document.createElement('nav');
+  nav.className = 'page-controls';
+  nav.setAttribute('aria-label', 'Page ' + (position + 1) + ' of ' + count);
+
+  function arrow(key, rel, glyph) {
+    const item = key ? folderLink(key) : document.createElement('span');
+    item.textContent = glyph;
+    if (key) {
+      item.rel = rel;
+      item.title = (rel === 'prev' ? 'Previous: ' : 'Next: ') + index[key].title;
+      item.setAttribute('aria-label', item.title);
+    } else {
+      item.setAttribute('aria-hidden', 'true');
+    }
+    return item;
+  }
+
+  nav.append(arrow(previous, 'prev', '‹'), (position + 1) + ' / ' + count, arrow(next, 'next', '›'));
+  return nav;
+}
+
+function buildModuleContents(panel, sections, index, pages, path) {
+  const list = document.createElement('div');
+  list.className = 'module-pages';
+  for (const key of pages) {
+    if (key === path) {
+      const details = document.createElement('details');
+      details.open = true;
+      const summary = document.createElement('summary');
+      summary.textContent = index[key].title;
+      summary.setAttribute('aria-current', 'page');
+      details.append(summary, sections);
+      list.append(details);
+    } else {
+      const link = folderLink(key);
+      link.textContent = index[key].title;
+      list.append(link);
+    }
+  }
+  panel.append(list);
+}
+
+function buildSections(doc, sections, pageTitle, onSelect) {
   const headings = [...doc.querySelectorAll('#content h1, #content h2')];
   const nested = headings.some(node => node.tagName === 'H1');
   const links = headings.map(heading => {
     const button = document.createElement('button');
-    button.textContent = heading.innerText.trim();
+    const text = heading.innerText.trim();
+    button.textContent = heading === headings[0] && text === pageTitle ? 'Top of page' : text;
     if (nested && heading.tagName === 'H2') button.className = 'subsection';
     button.onclick = () => {
       heading.scrollIntoView({block:'start'});
