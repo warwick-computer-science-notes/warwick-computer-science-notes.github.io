@@ -77,6 +77,31 @@ To render a new markdown file, add a line to `.tatum/render-list.json` in the fo
 "content/year2/cs275/notes.md": "notes/year2/cs275/cs275-revision-notes.html"
 ```
 
+### Note folders in CS118 and CS132
+
+These two modules use one folder per note, even for a single page. Each folder
+contains its Markdown files and a `note.json` manifest. For example,
+[CS118 Revision Notes](content/year1/cs118/revision-notes/note.json) uses
+
+```json
+{
+    "title": "Revision Notes",
+    "pages": [
+        { "title": "Revision Notes", "file": "revision-notes.md" }
+    ]
+}
+```
+
+The viewer shows each note as an open book and uses the array order for its
+pages. Modules always list their notes, even when there is only one.
+Selecting a single-page note opens the reader directly. See
+[CS132 Fast Notes](content/year1/cs132/fast-notes/note.json) for a multi-page example.
+
+When migrating a module, move all of its notes together and update relative
+image paths. Update the source keys in `.tatum/render-list.json` and keep the
+existing HTML paths within the module so bookmarks still work. Each rendered
+page must belong to exactly one note. Other modules still use the format below.
+
 ### Paginated modules
 
 Run `make clean`, then `make build`, then `node scripts/update-dir-structure.js --demo`.

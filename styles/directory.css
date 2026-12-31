@@ -48,6 +48,25 @@ main.browser {
   clip-path:polygon(0 0,62.5% 0,62.5% 30%,100% 30%,100% 100%,0 100%);
 }
 .entries .note::after { margin-left:auto }
+.entries a.book, .entries a.page { color:#cdd6f4 }
+.entries .book::before, .entries .page::before, h1.book::before, h2.book::before {
+  content:"";
+  display:inline-block;
+  width:22px;
+  height:22px;
+  background:var(--accent);
+  clip-path:none;
+  mask:url("../assets/open-book.svg") center / contain no-repeat;
+}
+.entries .page::before { mask-image:url("../assets/page.svg") }
+h1.book::before, h2.book::before {
+  vertical-align:middle;
+  margin-right:.5em;
+  width:1.25em;
+  height:1.25em;
+}
+h1.book::before { width:.85em; height:.85em; vertical-align:baseline }
+.entries a:is(.book,.page):is(:hover,:focus-visible)::before { background:white }
 .entries a:is(:hover,:focus-visible) { color:white; background:#1e1e2e }
 @media(min-width:641px) and (max-height:840px) {
   main.browser { margin-top:0; padding-top:.5rem }

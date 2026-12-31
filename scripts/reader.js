@@ -9,7 +9,10 @@ try {
 
 export function renderReader(main, index, trail, signal) {
   const path = trail.at(-1);
-  const moduleName = folderLabel(trail.at(-2));
+  const folder = index[index[path].parent];
+  const isNote = folder.type === 'note';
+  const modulePath = isNote ? folder.parent : trail.at(-2);
+  const moduleName = folderLabel(modulePath);
   const title = index[path].title ?? noteLabel(path);
   document.title = title + ' · ' + moduleName + ' · Warwick CS Notes';
   document.body.classList.add('reading');
@@ -22,20 +25,25 @@ export function renderReader(main, index, trail, signal) {
   current.textContent = title;
   current.title = title;
   current.setAttribute('aria-current', 'page');
-  crumbs.append(...trail.slice(1, -1).map(folderLink), current);
+  crumbs.append(...trail.slice(1, -1).map(key => folderLink(key, index[key].title)), current);
 
   const panel = reader.querySelector('#contents');
-  const back = folderLink(trail.at(-2));
-  back.textContent = '← ' + moduleName;
+  const back = folderLink(modulePath);
+  back.textContent = '← ' + back.textContent;
   panel.prepend(back);
   const sections = panel.querySelector('#sections');
-  const folder = index[trail.at(-2)];
+  if (isNote) {
+    const heading = panel.querySelector('h2');
+    heading.textContent = folder.title;
+    heading.className = 'book';
+  }
   const pages = folder.paginated ? folder.children : null;
   const position = pages?.indexOf(path);
   const previous = pages?.[position - 1];
   const next = pages?.[position + 1];
   if (pages) {
     bar.append(pageControls(index, previous, next, position, pages.length));
+    if (!isNote) panel.querySelector('h2').textContent = 'Module contents';
     buildModuleContents(panel, sections, index, pages, path);
   }
   const frame = reader.querySelector('iframe');
@@ -153,7 +161,6 @@ function pageControls(index, previous, next, position, count) {
 }
 
 function buildModuleContents(panel, sections, index, pages, path) {
-  panel.querySelector('h2').textContent = 'Module contents';
   const list = document.createElement('div');
   list.className = 'module-pages';
   for (const key of pages) {

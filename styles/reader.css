@@ -89,6 +89,15 @@
   border-left-color:currentColor;
 }
 .module-pages details[open] summary::before { transform:rotate(90deg); transform-origin:25% 50% }
+.book + .module-pages > a::before {
+  top:.85rem;
+  left:.2rem;
+  width:1.1rem;
+  height:1.1rem;
+  border:0;
+  background:var(--accent);
+  mask:url("../assets/page.svg") center / contain no-repeat;
+}
 .module-pages summary { color:var(--accent); background:#8085bc1c; font-weight:bold }
 .module-pages > a:hover, .module-pages summary:hover { background:#28283b }
 .module-pages #sections { margin:.25rem 0 .5rem .75rem }
