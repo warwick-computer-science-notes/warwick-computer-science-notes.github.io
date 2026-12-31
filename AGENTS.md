@@ -3,12 +3,12 @@
 ## Site structure
 
 - `index.html`, `style.css`, and `script.js` are the viewer entry points. Frontend modules live in `scripts/`, with additional styles in `styles/` and artwork in `assets/`. The viewer reads `structure.json` to build the navigation and opens rendered HTML from `notes/` in an iframe. Keep the Pages artifact assembly in sync with frontend dependencies.
-- Use one folder per note in `content/<year>/<module>/<note>/`, including single-page notes. List each Markdown page once in the folder's `note.json` in reading order. In `.tatum/render-list.json`, change only the leading `content/` to `notes/` and the final `.md` to `.html`. Clean before renaming files and update links to moved pages. See [Notes and pagination](README.md#notes-and-pagination).
+- Use one folder per note in `content/<year>/<module>/<note>/`, including single-page notes. List each Markdown page once in the folder's `note.json` in reading order. In `.tatum/render-list.json`, change only the leading `content/` to `notes/` and the final `.md` to `.html`. Update links to moved pages. See [Notes and pagination](README.md#notes-and-pagination).
 - Tatum renders the notes with the `.tatum/bluetot` template, and `scripts/update-dir-structure.js` generates the navigation index. Git ignores `notes/` and `structure.json`.
 
 ## Build and preview
 
-Install Node.js, GNU Make, and [Tatum](https://github.com/BlueTot/tatum). From the repository root, run `make clean` followed by `make build`. Cleaning first avoids Tatum's overwrite prompts. Once the build succeeds, start the local server with `npx serve -l 3000` and open `http://localhost:3000`.
+Install Node.js, GNU Make, and [Tatum](https://github.com/BlueTot/tatum). From the repository root, run `make clean` followed by `make build`. Cleaning removes the entire `notes/` directory and `structure.json` and avoids Tatum's overwrite prompts. Once the build succeeds, start the local server with `npx serve -l 3000` and open `http://localhost:3000`.
 
 See the [README](README.md#contributing) for the manual build steps and GitHub Pages setup.
 

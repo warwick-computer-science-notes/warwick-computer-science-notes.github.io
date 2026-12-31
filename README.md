@@ -85,9 +85,8 @@ name of the book and puts Operating Systems before Networks.
    }
    ```
 
-3. Before moving, renaming or deleting a page, run `make clean` while the
-   old mapping still exists. Update `note.json`, relative image links and
-   both sides of the render-list entry. Update links to the page because
+3. When moving, renaming or deleting a page, update `note.json`, relative
+   image links and both sides of the render-list entry. Update links to the page because
    moving or renaming it changes its URL.
 4. [Rebuild the site](#rerendering-notes), run `npx serve -l 3000` and open
    [the local viewer](http://localhost:3000). Check the module's note count,
@@ -95,10 +94,10 @@ name of the book and puts Operating Systems before Networks.
    and both sets of navigation controls. For a single page, check the reader
    opens without a page list or pagination controls.
 
-Tatum renders the Markdown using the render list. The index generator then
-reads the note manifests, checks the source files and rendered pages, and
-writes `structure.json`. The build rejects any output path that does not
-mirror its source. If a page is missing or duplicated, compare its
+Before running Tatum, the build checks the manifests and verifies that
+every Markdown source maps to its matching HTML path under `notes/`.
+After rendering, the index generator checks for missing and unexpected
+HTML files before writing `structure.json`. If a page is missing or duplicated, compare its
 filename, render-list mapping and actual output, including letter case.
 Commit the sources, manifests and render list. The generated HTML and
 `structure.json` are ignored by Git.
@@ -119,15 +118,15 @@ From the repository root, rebuild the complete website with:
 make clean && make build
 ```
 
-`make clean` removes the generated HTML files listed in `.tatum/render-list.json` and the generated `structure.json`. `make build` then renders all notes with the `.tatum/bluetot` template and regenerates the directory structure. Cleaning first prevents Tatum from prompting before overwriting each existing page.
+**`make clean` deletes the entire `notes/` directory and `structure.json`.**
+Keep only generated files in `notes/`. Cleanup works independently of the
+render list, so it also removes output from renamed or deleted pages.
 
-To remove the generated files without rebuilding them, run:
+`make build` validates the inputs, renders the notes with the `.tatum/bluetot`
+template and regenerates the navigation index. Cleaning first avoids
+Tatum's overwrite prompts.
 
-```bash
-make clean
-```
-
-The cleanup script validates that every render target is an HTML file under `notes/`; it does not delete unlisted files. To inspect what it would remove without changing anything, run:
+To preview the cleanup without deleting files, run
 
 ```bash
 node scripts/clean-generated.js --dry-run
@@ -137,6 +136,7 @@ Without Make, the equivalent manual workflow is:
 
 ```bash
 node scripts/clean-generated.js
+node scripts/update-dir-structure.js --validate-only
 tatum render-all --template .tatum/bluetot -p
 node scripts/update-dir-structure.js
 ```

@@ -110,7 +110,7 @@ Use `examples/proof.md` as the canonical source of complete proof patterns befor
 
 ## Adding and checking notes
 
-Keep each note in `content/<year>/<module>/<note>/` with a `note.json` containing a title and a non-empty ordered `pages` array. Give each page a title and a local Markdown filename in `file`. List each page exactly once, even for a single-page note. In `.tatum/render-list.json`, mirror each source path exactly, replacing only the leading `content/` with `notes/` and the final `.md` with `.html`. Run `make clean` before changing paths. Update links to moved pages. See the Notes and pagination section of README.md.
+Keep each note in `content/<year>/<module>/<note>/` with a `note.json` containing a title and a non-empty ordered `pages` array. Give each page a title and a local Markdown filename in `file`. List each page exactly once, even for a single-page note. In `.tatum/render-list.json`, mirror each source path exactly, replacing only the leading `content/` with `notes/` and the final `.md` with `.html`. Keep only generated files under `notes/` because `make clean` deletes the entire directory. Update links to moved pages. See the Notes and pagination section of README.md.
 
 After edits that affect rendering, run from the repository root:
 

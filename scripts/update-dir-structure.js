@@ -2,6 +2,17 @@ const fs = require('fs');
 const path = require('path');
 const renderList = require('../.tatum/render-list.json');
 
+function checkOutputPath(output) {
+    // Even a mirrored path can escape notes/ through a symlink or junction.
+    let current = '';
+    for (const part of output.split('/')) {
+        current = path.join(current, part);
+        const entry = fs.lstatSync(current, { throwIfNoEntry: false });
+        if (!entry) break;
+        if (entry.isSymbolicLink()) throw new Error(`Refusing to render through link: ${current}`);
+    }
+}
+
 function filesUnder(root, pattern) {
     return fs.readdirSync(root, { recursive: true, withFileTypes: true })
         .filter(entry => entry.isFile() && pattern.test(entry.name))
@@ -39,7 +50,8 @@ function addNote(table, dir, remainingSources, remainingOutputs) {
         if (renderList[source] !== output) {
             throw new Error(`.tatum/render-list.json: ${source} must map to ${output}`);
         }
-        if (!remainingOutputs.delete(output)) {
+        checkOutputPath(output);
+        if (remainingOutputs && !remainingOutputs.delete(output)) {
             throw new Error(`${manifest}: missing or duplicate HTML ${output}`);
         }
         table[key] = { isFile: true, children: [], parent: dir, title: title.trim() };
@@ -51,7 +63,10 @@ function checkRemaining(files) {
     if (files.size) throw new Error(`Files missing from note manifests: ${[...files].join(', ')}`);
 }
 
-function buildIndex() {
+function buildIndex(outputs) {
+    if (!renderList || typeof renderList !== 'object' || Array.isArray(renderList)) {
+        throw new Error('.tatum/render-list.json: expected a source-to-output mapping');
+    }
     const table = { '/': folder(null) };
     const sources = new Set();
     const modules = new Map();
@@ -61,7 +76,7 @@ function buildIndex() {
             continue;
         }
         const parts = file.split('/');
-        if (parts.length !== 5 || parts[4] !== 'note.json' || /\.html$/i.test(parts[3])) {
+        if (parts.length !== 5 || parts[4] !== 'note.json' || /\.html$/i.test(parts[3]) || file.includes('\\')) {
             throw new Error(`${file}: expected content/<year>/<module>/<note>/note.json`);
         }
         const dir = '/' + parts[1] + '/' + parts[2];
@@ -81,12 +96,16 @@ function buildIndex() {
         }
         table[year].children.push(dir);
         table[dir] = folder(year);
-        const outputs = new Set(filesUnder('notes' + dir, /\.html$/i));
         for (const note of notes) addNote(table, note, sources, outputs);
-        checkRemaining(outputs);
     }
     checkRemaining(sources);
+    if (outputs) checkRemaining(outputs);
     return table;
 }
 
-fs.writeFileSync('structure.json', JSON.stringify(buildIndex(), null, 2));
+if (process.argv.includes('--validate-only')) {
+    buildIndex();
+} else {
+    const outputs = new Set(filesUnder('notes', /\.html$/i));
+    fs.writeFileSync('structure.json', JSON.stringify(buildIndex(outputs), null, 2));
+}
