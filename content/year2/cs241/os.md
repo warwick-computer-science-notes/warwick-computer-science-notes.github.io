@@ -1,4 +1,4 @@
-# CS241 (Operating Systems)
+# Operating Systems
 
 ## 1. Introduction to Operating Systems
 

@@ -1,4 +1,4 @@
-# CS241 (Networks)
+# Networks
 
 ## 1. Introduction to Networking
 
