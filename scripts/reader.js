@@ -29,6 +29,15 @@ export function renderReader(main, index, trail, signal) {
   back.textContent = '← ' + moduleName;
   panel.prepend(back);
   const sections = panel.querySelector('#sections');
+  const folder = index[trail.at(-2)];
+  const pages = folder.paginated ? folder.children : null;
+  const position = pages?.indexOf(path);
+  const previous = pages?.[position - 1];
+  const next = pages?.[position + 1];
+  if (pages) {
+    bar.append(pageControls(index, previous, next, position, pages.length));
+    buildModuleContents(panel, sections, index, pages, path);
+  }
   const frame = reader.querySelector('iframe');
   frame.title = moduleName + ' · ' + title;
   const toggle = bar.querySelector('#toggle');
@@ -41,7 +50,9 @@ export function renderReader(main, index, trail, signal) {
     frame.inert = !shade.hidden;
     toggle.setAttribute('aria-expanded', String(open));
     if (open) {
-      panel.querySelector('[aria-current]')?.scrollIntoView({block:'nearest'});
+      const active = panel.querySelector('[aria-current="location"]');
+      const target = active?.getClientRects().length ? active : panel.querySelector('[aria-current="page"]');
+      target?.scrollIntoView({block:'nearest'});
     }
   }
   function resetLayout() {
@@ -51,7 +62,7 @@ export function renderReader(main, index, trail, signal) {
   toggle.onclick = () => {
     setContents(panel.hidden);
     if (mobile.matches) {
-      if (!panel.hidden) back.focus();
+      if (!panel.hidden) back.focus({preventScroll:true});
       return;
     }
     desktopOpen = !panel.hidden;
@@ -89,12 +100,7 @@ export function renderReader(main, index, trail, signal) {
       table.replaceWith(wrapper);
       wrapper.append(table);
     }
-    const folder = index[trail.at(-2)];
-    if (folder.paginated) {
-      const pages = folder.children;
-      const position = pages.indexOf(path);
-      const previous = pages[position - 1];
-      const next = pages[position + 1];
+    if (pages) {
       const footer = doc.createElement('footer');
       footer.className = 'pagination';
 
@@ -114,7 +120,7 @@ export function renderReader(main, index, trail, signal) {
       if (next) footer.append(pageLink(next, 'next'));
       doc.querySelector('#content').append(footer);
     }
-    buildSections(doc, sections, () => {
+    buildSections(doc, sections, index[path].title, () => {
       if (mobile.matches) setContents(false);
       frame.focus();
     });
@@ -124,12 +130,57 @@ export function renderReader(main, index, trail, signal) {
   resetLayout();
 }
 
-function buildSections(doc, sections, onSelect) {
+function pageControls(index, previous, next, position, count) {
+  const nav = document.createElement('nav');
+  nav.className = 'page-controls';
+  nav.setAttribute('aria-label', 'Page ' + (position + 1) + ' of ' + count);
+
+  function arrow(key, rel, glyph) {
+    const item = key ? folderLink(key) : document.createElement('span');
+    item.textContent = glyph;
+    if (key) {
+      item.rel = rel;
+      item.title = (rel === 'prev' ? 'Previous: ' : 'Next: ') + index[key].title;
+      item.setAttribute('aria-label', item.title);
+    } else {
+      item.setAttribute('aria-hidden', 'true');
+    }
+    return item;
+  }
+
+  nav.append(arrow(previous, 'prev', '‹'), (position + 1) + ' / ' + count, arrow(next, 'next', '›'));
+  return nav;
+}
+
+function buildModuleContents(panel, sections, index, pages, path) {
+  panel.querySelector('h2').textContent = 'Module contents';
+  const list = document.createElement('div');
+  list.className = 'module-pages';
+  for (const key of pages) {
+    if (key === path) {
+      const details = document.createElement('details');
+      details.open = true;
+      const summary = document.createElement('summary');
+      summary.textContent = index[key].title;
+      summary.setAttribute('aria-current', 'page');
+      details.append(summary, sections);
+      list.append(details);
+    } else {
+      const link = folderLink(key);
+      link.textContent = index[key].title;
+      list.append(link);
+    }
+  }
+  panel.append(list);
+}
+
+function buildSections(doc, sections, pageTitle, onSelect) {
   const headings = [...doc.querySelectorAll('#content h1, #content h2')];
   const nested = headings.some(node => node.tagName === 'H1');
   const links = headings.map(heading => {
     const button = document.createElement('button');
-    button.textContent = heading.innerText.trim();
+    const text = heading.innerText.trim();
+    button.textContent = heading === headings[0] && text === pageTitle ? 'Top of page' : text;
     if (nested && heading.tagName === 'H2') button.className = 'subsection';
     button.onclick = () => {
       heading.scrollIntoView({block:'start'});

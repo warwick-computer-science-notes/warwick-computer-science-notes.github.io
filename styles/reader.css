@@ -8,6 +8,26 @@
 .reading .reader-bar { display:flex; align-items:center; min-width:0; flex:1; gap:.75rem }
 .reading .crumbs { min-width:0; flex-wrap:nowrap; white-space:nowrap }
 .reading .crumbs span { text-overflow:ellipsis; overflow:hidden }
+.page-controls {
+  display:flex;
+  align-items:center;
+  margin-left:auto;
+  white-space:nowrap;
+  font-size:.85rem;
+  border:1px solid var(--line);
+  border-radius:6px;
+}
+.page-controls :is(a,span) {
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  font:1.65rem/1 Arial,sans-serif;
+  color:var(--accent);
+  border-radius:5px;
+}
+.page-controls span { color:#63637d }
+.page-controls a:hover { background:#28283b; color:white }
 #toggle {
   font:1.25rem Arial,sans-serif;
   min-width:44px;
@@ -50,6 +70,29 @@
 #contents > a { display:inline-block; padding:.5rem; color:var(--accent) }
 #contents > a:hover { text-decoration:underline }
 #contents h2 { margin:1.25rem .5rem .8rem; font-size:1rem }
+.module-pages { overflow-wrap:anywhere }
+.module-pages > a, .module-pages summary {
+  display:block;
+  position:relative;
+  padding:.7rem .5rem .7rem 1.65rem;
+  cursor:pointer;
+  border-radius:5px;
+}
+.module-pages summary::-webkit-details-marker { display:none }
+.module-pages summary:focus-visible { outline:2px solid var(--mint) }
+.module-pages > a::before, .module-pages summary::before {
+  content:"";
+  position:absolute;
+  top:1.16rem;
+  left:.55rem;
+  border:.3rem solid transparent;
+  border-left-color:currentColor;
+}
+.module-pages details[open] summary::before { transform:rotate(90deg); transform-origin:25% 50% }
+.module-pages summary { color:var(--accent); background:#8085bc1c; font-weight:bold }
+.module-pages > a:hover, .module-pages summary:hover { background:#28283b }
+.module-pages #sections { margin:.25rem 0 .5rem .75rem }
+.module-pages #sections .subsection { padding-left:.65rem }
 #sections { color:var(--muted) }
 #sections button {
   display:block;
@@ -71,4 +114,8 @@
   .reading .crumbs a::after { margin-left:.45rem }
   #contents { position:absolute; inset:0 auto 0 0; z-index:2; width:min(84vw,320px) }
   #sections button { min-height:44px }
+}
+@media(max-width:520px) {
+  .reader-bar:has(.page-controls) .crumbs a:first-child { display:none }
+  .page-controls { font-size:.75rem }
 }
