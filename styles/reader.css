@@ -115,7 +115,12 @@
   #contents { position:absolute; inset:0 auto 0 0; z-index:2; width:min(84vw,320px) }
   #sections button { min-height:44px }
 }
+@media(max-width:520px), (min-width:761px) and (max-width:960px) {
+  .reader-bar:has(.page-controls) .crumbs a:not(:last-of-type) { display:none }
+}
 @media(max-width:520px) {
-  .reader-bar:has(.page-controls) .crumbs a:first-child { display:none }
   .page-controls { font-size:.75rem }
+}
+@media(max-width:400px) {
+  .reader-bar:has(.page-controls) .crumbs a:nth-of-type(n+3) { display:none }
 }

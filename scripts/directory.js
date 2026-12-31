@@ -11,6 +11,7 @@ function folderName(path) {
 }
 
 export function folderLabel(path) {
+  if (/^(cs|ib)\d+[-_]/i.test(folderName(path))) return noteLabel(path);
   return path === '/' ? 'All notes' : folderName(path).toUpperCase().replace(/^YEAR\s*(\d+)$/, 'Year $1');
 }
 
