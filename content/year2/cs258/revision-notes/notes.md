@@ -32,8 +32,8 @@ This provides **data independence**:
 * **Physical data independence** - change internal details without changing conceptual/external layers 
 * **Logical data independence** - change conceptual schema without breaking applications
 
-![3-schema architecture of a DBMS](../../Images/img_20260501_153105.png)
-![components of a database](../../Images/img_20260501_153402.png)
+![3-schema architecture of a DBMS](../../../Images/img_20260501_153105.png)
+![components of a database](../../../Images/img_20260501_153402.png)
 
 
 ### Key facts about data
@@ -690,7 +690,7 @@ This can cause problems:
 * **maintenance**: if db schema changes, many client applications may need updating
 * **scalability**: many clients connected many overload it
 
-![two tier client server architecture](../../Images/img_20260502_153627.png)
+![two tier client server architecture](../../../Images/img_20260502_153627.png)
 
 The **three-tier** client-server architecture for database programming involves an extra application layer:
 * Client - GUI, Web interface
@@ -699,7 +699,7 @@ The **three-tier** client-server architecture for database programming involves 
 
 This is usually preferred as clients don't directly access the database - only the application server requires credentials.
 
-![three tier client-server architecture](../../Images/img_20260502_153236.png)
+![three tier client-server architecture](../../../Images/img_20260502_153236.png)
 
 #### PSMs
 
@@ -867,7 +867,7 @@ In PostgreSQL, there are **constraint triggers**:
 
 **Note**. A functional dependency is a property of the relation schema, NOT of the relation state.
 
-![functional dependencies](../../Images/img_20260503_134450.png)
+![functional dependencies](../../../Images/img_20260503_134450.png)
 
 #### Armstrong's Inference Rules
 
@@ -951,14 +951,14 @@ When decomposing tables, we desire **lossless or non-additive decomposition**:
 * Joining decomposed tables should reconstruct the original data **without spurious tuples** 
 * This is critical as it ensures there are no spurious tuples are created when joining.
 
-![lossless join decomposition](../../Images/img_20260503_135051.png)
+![lossless join decomposition](../../../Images/img_20260503_135051.png)
 
 In general, given $R$ and a set of functional dependencies $F$, $R_1, R_2$ is a lossless decomposition of $R$ in $F$ **if and only if**:
     
 * $R_1 \cap R_2 \to (R_1 \setminus R_2)$, or
 * $R_1 \cap R_2 \to (R_2 \setminus R_1)$ exists in $F^+$
 
-![example for non additive join decomposition](../../Images/img_20260503_142754.png)
+![example for non additive join decomposition](../../../Images/img_20260503_142754.png)
 **Example**
 * $R_1 \cap R_2 = B$ = $\{2, 5, 2\}$
 * $R_1 \setminus R_2 = A$ = $\{1, 4, 7\}$
@@ -1134,7 +1134,7 @@ Takes **relations as input** and outputs **relations** (closure property)
 
 Since RA is procedural, we can decompose nested operators into an *expression tree* that tells us *how* to execute the query.
 
-![expression tree](../../Images/img_20260503_162302.png)
+![expression tree](../../../Images/img_20260503_162302.png)
 
 #### Core Operations
 
@@ -1148,7 +1148,7 @@ Since RA is procedural, we can decompose nested operators into an *expression tr
 * *commutativity*: we can commute selection operations and get the same result.
 * *sequencing*: sequencing selection operations is equivalent to AND'ing the conditions.
 
-![algebraic properties of selection](../../Images/img_20260503_163851.png)
+![algebraic properties of selection](../../../Images/img_20260503_163851.png)
 
 ##### Projection
 
@@ -1228,14 +1228,14 @@ The **Division** operator is used for universal quantification, i.e. **for all**
 
 Division is used for queries like "find students who are enrolled in **all** required modules"
 
-![division operator](../../Images/img_20260503_164527.png)
+![division operator](../../../Images/img_20260503_164527.png)
 
 **Example**
 * $T = R(A,B) \div S(A)$ is a relation that
 * contains values from $R[B]$
 * that are matched with every value in $S[A]$.
 
-![example of division operator](../../Images/img_20260503_164849.png)
+![example of division operator](../../../Images/img_20260503_164849.png)
 
 **Another example**.
 * suppose $R(\text{project}, \text{employee id})$ stores projects employees work on and $S(\text{project})$ stores projects John Smith works on.
@@ -1245,20 +1245,20 @@ Division is used for queries like "find students who are enrolled in **all** req
 
 **Generalised projection** allows use of functions/expressions in the attribute list, similar to SQL.
 
-![generalised projection](../../Images/img_20260503_165321.png)
+![generalised projection](../../../Images/img_20260503_165321.png)
 
 ##### Aggregate Functions
 
 Group tuples by values of attributes and apply functions separately to each group.
 
-![aggregate functions](../../Images/img_20260503_165301.png)
+![aggregate functions](../../../Images/img_20260503_165301.png)
 
 ##### Outer Joins
 
 Same as `LEFT OUTER JOIN`, `RIGHT OUTER JOIN` in SQL.
 * NULL values are used to compensate for missing attribute values.
 
-![outer joins](../../Images/img_20260503_165221.png)
+![outer joins](../../../Images/img_20260503_165221.png)
 
 ### 5.2. Relational Calculus
 
@@ -1323,7 +1323,7 @@ $$\{t.A_1, t.A_2, \cdots, t_n.A_n \space | \space \text{COND}(t_1, \cdots, t_n)\
 * a variable is *bound* if it is quantified.
     * they are internal placeholders, they *do not appear* in the output.
 
-![tuple relational calculus](../../Images/img_20260503_170840.png)
+![tuple relational calculus](../../../Images/img_20260503_170840.png)
 
 ##### Domain Relational Calculus
 
@@ -1463,7 +1463,7 @@ Records are **ordered by some search key**, then split into blocks.
     * a key
     * an index has been built on that key - primary index.
 
-![indexed sequential files](../../Images/img_20260503_174701.png)
+![indexed sequential files](../../../Images/img_20260503_174701.png)
 
 #### Hash Files
 
@@ -1671,7 +1671,7 @@ GRANT SELECT, INSERT ON T1 TO empl;
 * for each row in a table, decide whether the current user is allowed to see or modify that row.
 * implemented using predicates/filters on rows.
 
-![row level security policies](../../Images/img_20260503_215357.png)
+![row level security policies](../../../Images/img_20260503_215357.png)
 
 **Label level security**.
 * users have clearance levels
@@ -1690,13 +1690,13 @@ GRANT SELECT, INSERT ON T1 TO empl;
 * insert additional SQL statements into input
 * for example `... OR 1=1 -- ` or `OR 'x' = 'x' ...`
 
-![code injection](../../Images/img_20260503_220531.png)
+![code injection](../../../Images/img_20260503_220531.png)
 
 **Function call injection**
 * abuse database or OS functions inside SQL
 * e.g. time-based probing / DoS using `pg_sleep` / `SLEEP()`
 
-![functional call injection](../../Images/img_20260503_220548.png)
+![functional call injection](../../../Images/img_20260503_220548.png)
 
 **Defense**: Bind variables and Prepared Statements
 * prepared statements use *bind variables* (question marks) to input parameters.
@@ -1731,7 +1731,7 @@ GRANT SELECT, INSERT ON T1 TO empl;
 * if HEADS, record the truth (Y or N)
 * if TAILS, record Y
 
-![randomised response](../../Images/img_20260503_221232.png)
+![randomised response](../../../Images/img_20260503_221232.png)
 
 ### Flow Control
 

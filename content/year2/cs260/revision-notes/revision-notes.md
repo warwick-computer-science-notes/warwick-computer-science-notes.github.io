@@ -96,7 +96,7 @@ while (some doctor is free and hasn't applied to every hospital) {
     * Once a hospital is matched, they never become unmatched.
 3. Algorithm ends when all doctors are matched.
 
-![](../../Images/img_20251129_155359.png)
+![](../../../Images/img_20251129_155359.png)
 
 
 #### Proof of Correctness
@@ -212,7 +212,7 @@ return A
 * Since job $i_{r+1}$ finishes before $j_{r+1}$, we can replace job $j_{r+1}$ by $i_{r+1}$ and the modified optimal solution is *still* feasible and optimal.
 * But, this contradicts that $r$ is maximal.
 
-![](../../Images/img_20260427_215441.png)
+![](../../../Images/img_20260427_215441.png)
 
 ### 3.2 Interval Partitioning
 
@@ -220,7 +220,7 @@ return A
 
 **Problem**. Given a set of lectures and classrooms, find the **least number of classrooms** to schedule all lectures so that no two occur at the same time in the same room.
 
-![](../../Images/img_20251129_214702.png)
+![](../../../Images/img_20251129_214702.png)
 
 
 **Key Idea**: number of classrooms needed $\ge$ depth. The *optimal schedule* has the number of classrooms **equal** to the depth of the set of intervals. 
@@ -265,7 +265,7 @@ for j = 1 to n {
 Given a set of jobs with $t_j$ units of processing time and deadline $d_j$, schedule all jobs to minimise the **maximum lateness**, $\max L_j$.
 - **Def**. The *lateness* of job $j$ is $L_j = \max(0, f_j - d_j)$.
 
-![](../../Images/img_20251129_220344.png)
+![](../../../Images/img_20251129_220344.png)
 
 **Key Idea**: sort the jobs by the *earliest deadline*, and do jobs in that order without taking breaks.
 
@@ -286,7 +286,7 @@ output intervals [sj, fj]
 **Observation 1**: there exists an optimal schedule with no idle time
 * we can compact all the jobs together
 
-![](../../Images/img_20251129_221611.png)
+![](../../../Images/img_20251129_221611.png)
 
 **Observation 2**: the earliest-deadline first greedy schedule as *no idle time*.
 
@@ -308,7 +308,7 @@ output intervals [sj, fj]
 * Or $j < k$, then $(i, k)$ is a closer inversion since $i < j < k$
 * So either way we find an adjacent inversion, or $(i, j)$ was not the closest.
 
-![](../../Images/img_20251129_221921.png)
+![](../../../Images/img_20251129_221921.png)
 
 **Theorem**. swapping two adjacent, inverted jobs reduces the number of inversions by $1$ and **does not increase** the maximum lateness.
 
@@ -322,7 +322,7 @@ output intervals [sj, fj]
     * $=L_i$ by definition.
 * Hence, $L_j' \le L_i$, so the maximum lateness cannot increase
 
-![](../../Images/img_20251129_222252.png)
+![](../../../Images/img_20251129_222252.png)
 
 #### Proof of Correctness (Exchange Argument)
 
@@ -385,7 +385,7 @@ return S
 
 - The optimal strategy is **furthest-in-the-future**: when an item needs to be brought into the cache, evict the item in the cache that is requested furthest in the future.
 
-![](../../Images/img_20251129_224040.png)
+![](../../../Images/img_20251129_224040.png)
 
 #### Proof of Correctness (Exchange Argument)
 
@@ -404,7 +404,7 @@ The proof is *off the scope* of the test, but the main idea is that:
 * hence we show that $S_{FF}$ is optimal: we never increase the number of cache misses
 * this is done by induction and some tricky case handling
 
-![](../../Images/img_20251130_104023.png)
+![](../../../Images/img_20251130_104023.png)
 
 #### Related Problems
 
@@ -427,7 +427,7 @@ For online caching, we have many different strategies:
 
 **Greedy Idea**: go as far as you can before recharging
 
-![](../../Images/img_20251130_104535.png)
+![](../../../Images/img_20251130_104535.png)
 
 ```
 Sort breakpoints so that: 0 = b0 < b1 < b2 < ... < bn = L
@@ -457,7 +457,7 @@ return S
 * Hence, we can **improve** the solution by driving further, swapping out $f_{r+1}$ for $g_{r+1}$.
 * The modified optimal solution is still valid, which contradicts the maximality of $r$
 
-![](../../Images/img_20251130_105040.png)
+![](../../../Images/img_20251130_105040.png)
 
 ## 4. Graph Algorithms
 
@@ -509,13 +509,13 @@ A graph can be represented in different ways:
 1. No cross edges and BFS is bipartite
 2. There is some cross edge, $G$ contains an odd length cycle, and hence is not bipartite
 
-![](../../Images/img_20251130_113321.png)
+![](../../../Images/img_20251130_113321.png)
 
 **Proof** (case 1)
 * By BFS property, we can colour nodes on even layers **red**, and nodes on odd layers **blue**
 * Hence $G$ is bipartite.
 
-![](../../Images/img_20251130_113255.png)
+![](../../../Images/img_20251130_113255.png)
 
 **Proof** (case 2)
 * Suppose $(x, y)$ is a cross edge in same level $L_j$
@@ -524,7 +524,7 @@ A graph can be represented in different ways:
 * Consider the cycle $x \to y$, $y \to z$, and $z \to x$.
 * Its length is $1$ + $(j-i)$ + $(j-i)$, which is odd.
 
-![](../../Images/img_20251130_113604.png)
+![](../../../Images/img_20251130_113604.png)
 
 **Corollary**: A graph $G$ is bipartite $\text{iff}$ it contains no odd length cycle
 
@@ -559,7 +559,7 @@ A graph can be represented in different ways:
 * Run true iff all nodes are reached in both BFS executions
 * Correctness follows immediately from previous lemma
 
-![](../../Images/img_20251130_114321.png)
+![](../../../Images/img_20251130_114321.png)
 
 ### 4.5 Minimum Spanning Tree
 
@@ -568,7 +568,7 @@ A graph can be represented in different ways:
 
 **Def**. A **cut** is a subset of nodes $S$. The corresponding **cutset** $D$ is the subset of edges with exactly one endpoint in $S$.
 
-![](../../Images/img_20251130_120741.png)
+![](../../../Images/img_20251130_120741.png)
 
 **Cycle-Cut Intersection Property**: A cycle and cutset intersect in an even number of edges.
 
@@ -577,7 +577,7 @@ A graph can be represented in different ways:
 * If we **enter** the cut, then we also must **leave** the cut to get back to our starting point
 * Hence we must traverse edges in the cutset in pairs, so they intersect in an **even number** of edges.
 
-![](../../Images/img_20251130_121157.png)
+![](../../../Images/img_20251130_121157.png)
 
 #### Cut and Cycle Properties for MST
 
@@ -594,7 +594,7 @@ A graph can be represented in different ways:
 * Since $c_e < c_f$, $\text{cost}(T') < \text{cost}(T^*)$. 
 * This is a contradiction.
 
-![](../../Images/img_20251130_122124.png)
+![](../../../Images/img_20251130_122124.png)
 
 **Cycle Property**. Let $C$ be any cycle, and let $f$ be the max cost edge belonging to $C$. Then the MST **does not contain $f$**
 
@@ -624,7 +624,7 @@ Repeat n-1 times {
 * keep set of explored nodes $S$.
 * for each unexplored node $v$, store attachment cost `a[v]` = cost of cheapest edge $v$ to a node in $S$
 
-![](../../Images/img_20251130_122537.png)
+![](../../../Images/img_20251130_122537.png)
 
 **Time complexity**: $O(m \log n)$ when using a priority queue implemented as a binary heap.
 
@@ -642,7 +642,7 @@ Can be implemented using **union-find** on sets
 **Time complexity**: $O(m \log m)$
 * $O(m \log m)$ for sorting and $O(\log m)$ for each union-find
 
-![](../../Images/img_20251130_122948.png)
+![](../../../Images/img_20251130_122948.png)
 
 #### Lexicographical Tiebreaking
 
@@ -653,7 +653,7 @@ Can be implemented using **union-find** on sets
 
 **Implementation**. Handle small perturbations implicitly by breaking ties lexicographically, according to index.
 
-![](../../Images/img_20251130_123234.png)
+![](../../../Images/img_20251130_123234.png)
 
 ### 4.6 Dijkstra's Algorithm
 
@@ -691,7 +691,7 @@ Can be implemented using **union-find** on sets
 * $\implies W(P) \ge d(v)$.
 * hence, any $s \to v$ path $P$ has weight $W(P) \ge c(v) = d(v)$.
 
-![](../../Images/img_20251130_124646.png)
+![](../../../Images/img_20251130_124646.png)
 
 ## 5. Divide and Conquer
 
@@ -717,7 +717,7 @@ The recurrence relation for mergesort is:
 
 We can draw a recursion tree and see how much combining work is done at each level.
 
-![](../../Images/img_20251130_151847.png)
+![](../../../Images/img_20251130_151847.png)
 
 **Analysis**:
 * At level $i$, we have $2^i$ subproblems, each requiring $O(n/2^{i})$ work. 
@@ -749,7 +749,7 @@ From the definition, $T(n) = 2T(n/2) + n$
 **Key Idea**: use floor and ceil to make inputs to $T$ an integer
 * Note that we must use floor on one and ceil on the other to make them add up to $n$.
 
-![](../../Images/img_20251130_153321.png)
+![](../../../Images/img_20251130_153321.png)
 
 ### 5.2 Counting Inversions
 
@@ -764,7 +764,7 @@ From the definition, $T(n) = 2T(n/2) + n$
 * and combine in $O(n)$
 * base cases are inputs of size 2, which we can use a comparison to check easily
 
-![](../../Images/img_20251130_153637.png)
+![](../../../Images/img_20251130_153637.png)
 
 **Combining**:
 * how many items on left each one on the right has to 'leapfrog'?
@@ -790,8 +790,8 @@ function count_cross_inversions(sorted_left, sorted_right) {
 
 Alternatively, you can **merge and count** at the same time:
 
-![](../../Images/img_20251130_155111.png)
-![](../../Images/img_20251130_155134.png)
+![](../../../Images/img_20251130_155111.png)
+![](../../../Images/img_20251130_155134.png)
 
 **Time complexity**: $T(n) = 2T(n/2) + O(n) = O(n \log n)$ assuming $n$ is a power of 2.
 
@@ -805,7 +805,7 @@ Alternatively, you can **merge and count** at the same time:
 * combine in $O(n \log n)$ time using a geometry trick
 * return the best of three solutions
 
-![](../../Images/img_20251130_155644.png)
+![](../../../Images/img_20251130_155644.png)
 
 **Define**:
 * $\delta_1$ = closest pair distance on the left side
@@ -823,7 +823,7 @@ Alternatively, you can **merge and count** at the same time:
 * **Claim**. we **only** need to look in the remaining $15$ squares.
     * any point outside the grid is at least $3$ rows/columns away, which means the points must be at least $3\delta/2$ apart, so we don't need to look at them.
 
-![](../../Images/img_20251130_160155.png)
+![](../../../Images/img_20251130_160155.png)
 
 
 * Hence, we can:
@@ -834,7 +834,7 @@ Alternatively, you can **merge and count** at the same time:
 
 **Algorithm**.
 
-![](../../Images/img_20251130_155955.png)
+![](../../../Images/img_20251130_155955.png)
 
 **Time Complexity**.
 * The combine step is dominated by the sorting stage
@@ -853,7 +853,7 @@ In the case $f(n) = \Theta(n^c)$, we have a direct solution.
 * **Case 3**: $c < \log_b a$
     * then $T(n) = \Theta(n^{\log_b a})$
 
-![](../../Images/img_20251130_161109.png)
+![](../../../Images/img_20251130_161109.png)
 
 An extra case: if $f(n)$ is $\Theta(n^{\log_b a} \log^k n)$, then
 * $T(n) = \Theta(n^{\log_b a} \log^{k+1} n)$
@@ -861,7 +861,7 @@ An extra case: if $f(n)$ is $\Theta(n^{\log_b a} \log^k n)$, then
 This is useful in showing that for the recurrence $T(n) = 2T(n/2) + \Theta(n \log n)$,
 * $T(n) = \Theta(n\log^2 n)$
 
-![](../../Images/img_20251130_161302.png)
+![](../../../Images/img_20251130_161302.png)
 
 
 ### 5.5 Integer Multiplication
@@ -883,7 +883,7 @@ This yields the recurrence relation
 * applying the master theorem with $a = 3, b = 2, c = 1$, we get $T(n) = O(n^{\log_2 3})$
 * which is roughly $O(n^{1.585})$
 
-![](../../Images/img_20251130_162109.png)
+![](../../../Images/img_20251130_162109.png)
 
 ### 5.6 Matrix Multiplication
 
@@ -895,7 +895,7 @@ This yields the recurrence relation
 * divide each matrix $\textbf{C} = \textbf{A} \times \textbf{B}$ into four submatrices
 * we can express matrix multiplication in terms of $7$ smaller matrix multiplications and more additions.
 
-![](../../Images/img_20251130_162400.png)
+![](../../../Images/img_20251130_162400.png)
 
 **Algorithm**:
 * **Divide**: partition $\textbf{A}$ and $\textbf{B}$ into $n/2$ by $n/2$ blocks
@@ -934,19 +934,19 @@ The solution is a dynamic programming approach using **binary choice**
 
 This yields the bellman equation:
 
-![](../../Images/img_20251130_165140.png)
+![](../../../Images/img_20251130_165140.png)
 
 **Implementation**. Either using memoization or a 1D-DP table for tabulation.
 
-![](../../Images/img_20251130_165229.png)
+![](../../../Images/img_20251130_165229.png)
 
 **Memoziation**:
 
-![](../../Images/img_20251130_165349.png)
+![](../../../Images/img_20251130_165349.png)
 
 **Tabulation**:
 
-![](../../Images/img_20251130_165330.png)
+![](../../../Images/img_20251130_165330.png)
 
 **Time complexity**:
 * DP section takes $O(n)$
@@ -968,11 +968,11 @@ This yields the bellman equation:
 * the cost is $e(i,j ) + c + OPT(i-1)$
 * take the minimum over all possible divisions
 
-![](../../Images/img_20251130_170043.png)
+![](../../../Images/img_20251130_170043.png)
 
 **Algorithm**:
 
-![](../../Images/img_20251130_170112.png)
+![](../../../Images/img_20251130_170112.png)
 
 **Time complexity**:
 * DP section takes $O(n^2)$ time and $O(n)$ space if we precompute everything before. 
@@ -993,11 +993,11 @@ This is an example of a 2D dynamic programming problem: the bellman equation has
 * case 2: select item $i$
     * use items up to $i-1$ with reduced capacity $W - w_i$.
 
-![](../../Images/img_20251130_170641.png)
+![](../../../Images/img_20251130_170641.png)
 
 **Algorithm**:
 
-![](../../Images/img_20251130_170615.png)
+![](../../../Images/img_20251130_170615.png)
 
 **Time complexity**:
 * $O(nW)$ due to the two for loops.
@@ -1013,7 +1013,7 @@ This is an example of a 2D dynamic programming problem: the bellman equation has
 
 **Equivalently**. find a secondary structure $S$ that maximises the number of base pairs
 
-![](../../Images/img_20251130_172552.png)
+![](../../../Images/img_20251130_172552.png)
 
 **Key Idea**: perform dynamic programming over intervals - this is a 2D problem.
 
@@ -1029,11 +1029,11 @@ This is an example of a 2D dynamic programming problem: the bellman equation has
     * sum the base pairs in each substring and add 1 for the initial base pair
     * take the maximum over all possible $t$ s.t. $i \le j-4$ and $b_t, b_j$ are base pairs.
 
-![](../../Images/img_20260427_212046.png)
+![](../../../Images/img_20260427_212046.png)
 
 **Algorithm**:
 
-![](../../Images/img_20251130_172858.png)
+![](../../../Images/img_20251130_172858.png)
 
 **Time Complexity**
 * there are $n^2$ cells in the table and each takes $O(n)$ to fill
@@ -1070,7 +1070,7 @@ This is an example of a 2D dynamic programming problem: the bellman equation has
     * and the minimum cost of aligning all of $X$ and remaining part of $Y$
     * $\text{cost} = \delta + OPT(i, j-1)$
 
-![](../../Images/img_20251130_173451.png)
+![](../../../Images/img_20251130_173451.png)
 
 **N.B.** This is very similar to leetcode edit distance where:
 * case 1 matches **replace** or **match**
@@ -1079,7 +1079,7 @@ This is an example of a 2D dynamic programming problem: the bellman equation has
 
 **Algorithm**:
 
-![](../../Images/img_20251130_173512.png)
+![](../../../Images/img_20251130_173512.png)
 
 
 **Time and Space Complexity**
@@ -1190,7 +1190,7 @@ However, computers are deterministic. The deterministic version is **brute force
 
 **Def**. An *independent set* in $G$ is a set of vertices such that no two vertices are adjacent in $G$.
 
-![black vertices form an independent set](../../Images/img_20260428_103511.png)
+![black vertices form an independent set](../../../Images/img_20260428_103511.png)
 
 **Theorem**. $\text{INDEPENDENT-SET} \in \text{NP}$
 
@@ -1284,7 +1284,7 @@ Intuitively, this means that $X$ and $Y$ are equal in difficulty.
 
 **Def**. A *vertex cover* in $G$ is a set of vertices such that every edge in $G$ has at least one endpoint in the set.
 
-![white vertices form a vertex cover](../../Images/img_20260428_112229.png)
+![white vertices form a vertex cover](../../../Images/img_20260428_112229.png)
 
 **Theorem**. The complement of a vertex cover is an independent set. (and vice versa).
 
@@ -1345,7 +1345,7 @@ Suppose we have problems $A, B, C$ where $A \le_P B$ and $B \le_P C$. By transit
 * our reduction from $B$ to $C$ makes use of an oracle for $C$
 * so we can construct a reduction from $A$ to $C$ by *substituting* the oracle for $B$ with its reduction (remember that a reduction is itself an algorithm)
 
-![Proof of transitivity](../../Images/img_20260429_164623.png)
+![Proof of transitivity](../../../Images/img_20260429_164623.png)
 
 This is useful in proving NP hardness of a problem $X$. We just need to prove that some **known NP-complete problem** $Y$ reduces to $X$ in polynomial time. ($Y \le_P X$)
 
@@ -1430,7 +1430,7 @@ Since $Y \le_P \text{SAT}$ for all $Y \in \text{NP}$, and we now know $\text{SAT
 * Call $\text{INDEPENDENT-SET}$ with this graph and $k$ = number of clauses.
 * Return the result
 
-![example of graph construction](../../Images/img_20260429_204651.png)
+![example of graph construction](../../../Images/img_20260429_204651.png)
 
 For every reduction we provide, we **must** prove it is correct. To do this, we prove both directions of the reduction. For the reduction $X \le_P Y$, we show:
 1. If $X$ returns true, then $Y$ returns true
@@ -1587,7 +1587,7 @@ A **flow network** is an abstraction for material *flowing* through the edges. t
 
 $$\text{cap}(A,B) = \sum_{e \text{ leaving }A} c(e)$$
 
-![s-t cut](../../Images/img_20260429_220241.png)
+![s-t cut](../../../Images/img_20260429_220241.png)
 
 **Minimum s-t cut problem**. Find a $s$-$t$ cut of *minimum* capacity.
 * minimum sum of edge weights leaving the cut
@@ -1604,7 +1604,7 @@ $$\text{cap}(A,B) = \sum_{e \text{ leaving }A} c(e)$$
 
 $$v(f) = \sum_{e \text{ leaving } s} f(e)$$
 
-![example flow](../../Images/img_20260429_220917.png)
+![example flow](../../../Images/img_20260429_220917.png)
 
 **Max flow problem**. Find a $s$-$t$ flow of *maximum* value.
 
@@ -1658,7 +1658,7 @@ This works because:
 * augment flow along path $P$
 * repeat until you get stuck
 
-![Ford-Fulkerson Algorithm](../../Images/img_20260430_095308.png)
+![Ford-Fulkerson Algorithm](../../../Images/img_20260430_095308.png)
 
 #### Residual Graph
 
@@ -1684,7 +1684,7 @@ $$c_f(e) = \begin{cases}c(e) - f(e) \text{ if } e \in E \\ f(e^R) \hspace{2.25em
 
 **Augmenting Flow**. To augment flow along path $P$, subtract the minimum bottleneck flow $b$ from every edge along the path. Flow increases by $b$.
 
-![augmenting flow along a path](../../Images/img_20260430_100041.png)
+![augmenting flow along a path](../../../Images/img_20260430_100041.png)
 
 #### Max-Flow Min-Cut Theorem
 
@@ -1754,7 +1754,7 @@ Then, $v(f) = \sum_{e \text{ leaving }A}f(e) - \sum_{e \text{ leaving }A}f(e)$
 * maintain a scaling parameter $\Delta$
 * Let $G_f(\Delta)$ be the subgraph of the residual graph consisting of only edges with capacity $\ge \Delta$.
 
-![scaling max flow](../../Images/img_20260430_102428.png)
+![scaling max flow](../../../Images/img_20260430_102428.png)
 
 **Idea**:
 * start with large value of $\Delta$
@@ -1784,7 +1784,7 @@ Then, $v(f) = \sum_{e \text{ leaving }A}f(e) - \sum_{e \text{ leaving }A}f(e)$
 * run ford-fulkerson to find the flow
 * construct the matching
 
-![reducing bipartite matching to maximum flow](../../Images/img_20260430_103803.png)
+![reducing bipartite matching to maximum flow](../../../Images/img_20260430_103803.png)
 **Theorem**. Max cardinality matching in $G$ = value of max flow in $G'$
 
 **Proof of correctness**.
@@ -1795,7 +1795,7 @@ First, show matching size $\le$ value of max flow
 * $f$ is a flow and has value $k$.
 * so $v(f) \ge k$.
 
-![matching size <= value of max flow](../../Images/img_20260430_104314.png)
+![matching size <= value of max flow](../../../Images/img_20260430_104314.png)
 
 Next, show matching size $\ge$ max flow
 * let $f$ be a max flow in $G'$ of value $k$
@@ -1805,7 +1805,7 @@ Next, show matching size $\ge$ max flow
     * follows from the *flow conservation law*. we have $1$ entering and $1$ leaving so only one edge *can* be leaving/incoming.
 * so $M$ is a matching of size $k$. consider cut $(L \cup \{s\}, R \cup \{t\})$.
 
-![max matching >= max flow](../../Images/img_20260430_104400.png)
+![max matching >= max flow](../../../Images/img_20260430_104400.png)
 
 ### Perfect Matching
 
@@ -1836,7 +1836,7 @@ Next, show matching size $\ge$ max flow
 
 **Proof**: If there is a negative cost cycle, just loop forever.
 
-![negative cycles](../../Images/img_20260430_110320.png)
+![negative cycles](../../../Images/img_20260430_110320.png)
 
 ### Bellman Ford Algorithm
 
@@ -1850,13 +1850,13 @@ Next, show matching size $\ge$ max flow
     * split $v$-$t$ path into edge $(v,w)$ and path $w$-$t$
     * calculate the sum using $OPT(i-1, w)$ and take the minimum over all choices.
 
-![bellman ford](../../Images/img_20260430_110551.png)
+![bellman ford](../../../Images/img_20260430_110551.png)
 
 **Remark**. If the graph has no negative cycles, then $OPT(n-1, v)$ is the length of the shortest $v$-$t$ path.
 
 **Algorithm**:
 
-![bellman ford algorithm](../../Images/img_20260430_110636.png)
+![bellman ford algorithm](../../../Images/img_20260430_110636.png)
 
 **Time complexity**. $\Theta(mn)$ time, $\Theta(n^2)$ space 
 * table has $(n-1) \times n$ entries

@@ -108,7 +108,7 @@ $$P(E \cap F \space | \space G) = \frac{P(E \cap F \cap G)}{P(G)} = 0$$
 * but $P(E|G), P(F|G) > 0$ as they are pairwise non-disjoint.
 * so they aren't conditionally independent.
 
-![conditional independence example](../../Images/img_20260507_101638.png)
+![conditional independence example](../../../Images/img_20260507_101638.png)
 
 ### Law of Total Probability
 
@@ -131,7 +131,7 @@ $$
 
 </div>
 
-![partition E's event space using F](../../Images/img_20260507_102607.png)
+![partition E's event space using F](../../../Images/img_20260507_102607.png)
 
 **Generalised Law of Total Probability**. Let $F_1, F_2, \cdots, F_n$ partition the sample space $\Omega$. Then,
 
@@ -758,7 +758,7 @@ $$
 
 #### Summary of Discrete Distributions
 
-![summary of discrete distributions](../../Images/img_20251118_184208.png)
+![summary of discrete distributions](../../../Images/img_20251118_184208.png)
 
 ### Higher Central Moments
 
@@ -921,7 +921,7 @@ We write this as $X \ge_{st} Y$.
 
 Graphically, if we graph the tails of $X$ and $Y$, the tail of $X$ is always above or equal to the tail of $Y$.
 
-![stochastic dominance](../../Images/img_20260509_180810.png)
+![stochastic dominance](../../../Images/img_20260509_180810.png)
 
 ### Jensen's Inequality
 
@@ -989,7 +989,7 @@ $$f_X(x)dx \approx P(x \le X \le x + dx)$$
 
 On a graph of $x$ against the p.d.f. $f_X(x)$, the **area** under the graph represents the *probability*.
 
-![probability density function](../../Images/img_20260510_142042.png)
+![probability density function](../../../Images/img_20260510_142042.png)
 
 **Notes**.
 * $f_X(x)$ **is not a probability**, $f_X(x)dx$ is.
@@ -1023,7 +1023,7 @@ and the c.d.f. is
 
 $$F_X(x) = \int_{a}^x \frac{1}{b-a} dt = \frac{x-a}{b-a}, \quad a \le x \le b$$
 
-![uniform distribution](../../Images/img_20260510_142951.png)
+![uniform distribution](../../../Images/img_20260510_142951.png)
 
 #### Exponential
 
@@ -1038,7 +1038,7 @@ and the c.d.f. $F_X$ and c.c.d.f. $\bar{F}_X$ are given by
 $$F_X(x) = \int_{-\infty}^x f_X(t) dt = \begin{cases} 1 - e^{-\lambda x} & \text{if } x \ge 0 \\ 0 & \text{if } x < 0\end{cases}$$
 $$\bar{F}_X(x) = 1- F_X(x) = e^{-\lambda x}, \quad \text{if } x \ge 0$$
 
-![exponential distribution](../../Images/img_20260510_143252.png)
+![exponential distribution](../../../Images/img_20260510_143252.png)
 
 #### Memoryless Property
 
@@ -1308,7 +1308,7 @@ and where
 
 $$\int_{-\infty}^\infty \int_{-\infty}^\infty f_{X,Y}(x,y)dxdy = 1$$
 
-![joint density function](../../Images/img_20260511_200358.png)
+![joint density function](../../../Images/img_20260511_200358.png)
 
 **Intuition**. We can think of $f_{X,Y}(x,y)$ as a *two-dimensional rate*, where we have to multiply by $dxdy$ to get the probability:
 
@@ -1492,7 +1492,7 @@ $$f_X(x) = \frac{1}{\sqrt{2\pi}\sigma}e^{-\frac{1}{2}(\frac{x-\mu}{\sigma})^2}, 
 
 where $\mu$ is the *mean* and $\sigma > 0$ is the *standard deviation*.
 
-![normal distribution](../../Images/img_20260512_170004.png)
+![normal distribution](../../../Images/img_20260512_170004.png)
 
 **Theorem**. Let $X \sim \text{Normal}(\mu, \sigma^2)$, then $E[X] = \mu$, and $\text{Var}(x) = \sigma^2$.
 
@@ -1742,7 +1742,7 @@ Hence, $\lim_{\delta \to 0} Z_\delta \sim \text{Exp}(\lambda)$.
 
 </div>
 
-![delta step proof](../../Images/img_20260514_220849.png)
+![delta step proof](../../../Images/img_20260514_220849.png)
 
 **Theorem**. Let $X \sim \text{Exp}(\lambda)$. Then $X$ represents the time to a successful event, given that an event occurs every $\delta$-step and is successful with probability $\lambda \delta$, where $\delta \to 0$.
 
@@ -1845,7 +1845,7 @@ The Poisson process  is the most widely used model for outside arrivals into a s
 
 The Poisson process is a stochastic arrival process - it is a sequence of arrivals indexed by time. The arrival times are called "events".
 
-![arrival process](../../Images/img_20260515_115239.png)
+![arrival process](../../../Images/img_20260515_115239.png)
 
 ##### Definitions
 
@@ -1956,7 +1956,7 @@ $$Y_1 - X_1 \space | \space X_1 < Y_1 \sim \text{Exp}(\lambda_2) \quad \text{by 
 
 So, the second inter-arrival time $Z_2$ is also distributed $\text{Exp}(\lambda_1 + \lambda_2)$. Using the second definition, we have a Poisson process of rate $\lambda_1 + \lambda_2$.
 
-![poisson merging](../../Images/img_20260515_122620.png)
+![poisson merging](../../../Images/img_20260515_122620.png)
 
 ### Poisson Splitting
 
@@ -1972,7 +1972,7 @@ Suppose we toss a *second coin*, a $p$-coin every $\delta$-step to determine the
 
 Hence, we can split the Poisson process into two independent parts, one with rate $\lambda p$ and one with rate $\lambda (1-p)$. Crucially, the rates **add up to** $\lambda$.
 
-![poisson splitting](../../Images/img_20260515_213148.png)
+![poisson splitting](../../../Images/img_20260515_213148.png)
 
 ### Uniformity
 
@@ -2045,7 +2045,7 @@ It rains with probability $p$ on each commute. Determine the fraction of commute
 
 We draw a DTMC with three states: the number of umbrellas available at the current location, regardless of what the current location is. Thus, states are $0, 1, 2$. Each transition represents a commute.
 
-![dtmc example](../../Images/img_20260516_145606.png)
+![dtmc example](../../../Images/img_20260516_145606.png)
 
 The transition probability matrix is
 
@@ -2067,7 +2067,7 @@ By definition,
 
 $$(\textbf{P}^2)_{ij} = \sum_k P_{ik} \cdot P_{kj}$$
 
-![matrix multiplication](../../Images/img_20260516_150415.png)
+![matrix multiplication](../../../Images/img_20260516_150415.png)
 
 This is the law of total probability by conditioning on $k$:
 
@@ -2128,7 +2128,7 @@ represents the **limiting distribution** of being in each state.
 
 $$\vec{\pi} \cdot P = \vec{\pi} \text{ and } \sum_{i=0}^{M-1} \pi_i = 1$$
 
-![stationary matrix equation](../../Images/img_20260516_154528.png)
+![stationary matrix equation](../../../Images/img_20260516_154528.png)
 
 Doing the row-by-column multiplication results in the following **stationary equations**, written compactly as follows:
 

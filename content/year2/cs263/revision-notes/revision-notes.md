@@ -1222,7 +1222,7 @@ The **Nmap Scripting Engine** (NSE) lets `nmap` run scripts for more advanced ch
 
 NSE scripts are classified into several categories, which are shown below:
 
-![nmap scripting engine script classifications](../../Images/img_2026_05_31_15_06.png)
+![nmap scripting engine script classifications](../../../Images/img_2026_05_31_15_06.png)
 
 **Important**: safe/default scripts are usually suitable for general scanning. Intrusive, brute, dos, and exploit scripts can be risky and need explicit permission.
 
@@ -1238,7 +1238,7 @@ nmap -sC -sV 192.168.1.10
 
 **Useful commands include:**
 
-![tcpdump useful commands](../../Images/img_2026_05_31_15_08.png)
+![tcpdump useful commands](../../../Images/img_2026_05_31_15_08.png)
 
 #### traceroute
 
@@ -1623,7 +1623,7 @@ Three useful testing frameworks or methodologies are:
 From a testing perspective, these are important as sometimes dangerous methods like `PUT`, `DELETE`, or `TRACE` may be enabled accidentally. E.g. if `PUT` is enabled on a poorly configured server, an attacker might be able to upload files.
 
 
-![http methods](../../Images/img_2026_05_31_19_55.png)
+![http methods](../../../Images/img_2026_05_31_19_55.png)
 
 Each browser interacts with websites with its `user-agent` string. This identifiers your browser and provides certain system details to servers. Using this information, websites can adapt and tailor their content to show correctly on different OS's and browsers.
 
@@ -2208,13 +2208,13 @@ The simplified idea is:
 4. Bob challenges Alice using a nonce
 5. Alice proves she knows the session key
 
-![replay attack](../../Images/img_2026_06_01_13_51.png)
+![replay attack](../../../Images/img_2026_06_01_13_51.png)
 
 The vulnerability in this protocol is that if an old session key is compromised, an attacker can replay an old ticket to Bob and impersonate Alice. This is done by skipping steps 1 and 2, and **repeating step 3**.
 
 The fix shown is to add a timestamp, so Bob can reject old tickets. This prevents valid messages from being valid forever.
 
-![fixing needham-schoreder using timestamps](../../Images/img_2026_06_01_13_55.png)
+![fixing needham-schoreder using timestamps](../../../Images/img_2026_06_01_13_55.png)
 
 #### Quantum key-distribution protocols
 
@@ -3046,7 +3046,7 @@ A flow diagram has several benefits:
 * integrate risk assessment early in your project design
 
 
-![data flow diagram](../../Images/img_2026_06_02_15_39.png)
+![data flow diagram](../../../Images/img_2026_06_02_15_39.png)
 
 ### Threat Modelling Techniques
 
@@ -3123,7 +3123,7 @@ The flow of the OAuth protocol is as follows:
 6. the client uses the access token to access the protected resource
 
 
-![OAuth 2.0 data flow diagram](../../Images/img_2026_06_02_15_51.png)
+![OAuth 2.0 data flow diagram](../../../Images/img_2026_06_02_15_51.png)
 
 
 #### Threat Modelling in OAuth
@@ -3300,7 +3300,7 @@ Recently, companies are using **Managed Detection and Response tools** (MDR) ins
 
 Some key differences between SIEM and MDR:
 
-![differences between SIEM and MDR](../../Images/img_2026_06_02_16_57.png)
+![differences between SIEM and MDR](../../../Images/img_2026_06_02_16_57.png)
 
 **Key difference**. SIEM is an internal tool that requires your own security team to configure the alerts. MDR is an out-sourced service that provides the technology *and* the security experts.
 
