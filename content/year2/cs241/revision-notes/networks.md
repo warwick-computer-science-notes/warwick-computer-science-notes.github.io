@@ -83,7 +83,7 @@
 
 - This maps closely to the **Open Systems Interconnection** (OSI) 7 layer stack:
 
-![](../../Images/img_20260116_113729.png)
+![](../../../Images/img_20260116_113729.png)
 
 ## 2. Application Layer
 
@@ -154,7 +154,7 @@
     * Headers (key/value), e.g. `Host`, `User-Agent`, `Accept`, `Authorization`
     * Optional body (common for POST/PUT), separated by a blank line (`\r\n`)
 
-![](../../Images/img_20260116_120756.png)
+![](../../../Images/img_20260116_120756.png)
 
 - HTTP uses multiple methods for different types of requests:
     * `GET` - fetch resource, **no body**
@@ -166,7 +166,7 @@
 - The HTTP response starts off with the **status line**
     * Protocol Status Code, Status Phrase
 
-![](../../Images/img_20260116_120820.png)
+![](../../../Images/img_20260116_120820.png)
 
 - Status Codes are grouped by their start digit:
     * `1xx` - informational response
@@ -285,7 +285,7 @@
     * receiver needs to distinguish between the old packet 0 and packet $N$ (the next packet to send)
     * another reason is that the receiver has a receive window of size $1$
 
-![](../../Images/img_20260116_213403.png)
+![](../../../Images/img_20260116_213403.png)
 
 #### Selective Repeat (SR)
 
@@ -301,7 +301,7 @@
     * receiver needs to distinguish between the old $N$ packets and the next $N$ packets
     * the second $N$ comes from that the receiver has a receive window of size $N$
 
-![](../../Images/img_20260116_213721.png)
+![](../../../Images/img_20260116_213721.png)
 
 #### TCP Reliable Data Transfer
 
@@ -311,7 +311,7 @@
 
 - TCP adds **sequence numbers**, which refer to the *bytes* in the entire data, rather than numbering the packets/segments
 
-![](../../Images/img_20260116_214000.png)
+![](../../../Images/img_20260116_214000.png)
 
 - ACK number is the **next expected byte**
     * e.g. `ACK(100)` means the receiver received bytes 0-99, and ready to receive data starting at byte 100
@@ -321,7 +321,7 @@
     * reduces the number of transmissions
     * **NOTE**: ACK is always one more than last piece of data received
 
-![](../../Images/img_20260116_214214.png)
+![](../../../Images/img_20260116_214214.png)
 
 
 - **TCP Fast Retransmit**
@@ -332,7 +332,7 @@
     * **Sequence Number**: indicates number of first byte
     * **ACK Number**: Next byte expected
 
-![](../../Images/img_20260116_214654.png)
+![](../../../Images/img_20260116_214654.png)
 
 ### 3.4 Flow and Congestion Control
 
@@ -353,7 +353,7 @@
     * Delays: packets will **queue** in link's memory, causing huge latency
     * Losses: packets may be dropped if link's memory fills up
 
-![](../../Images/img_20260426_112250.png)
+![](../../../Images/img_20260426_112250.png)
 
 - In this example, the incoming flow rate is $\lambda + \lambda = 2\lambda$
     * As $\lambda \to C/2$, average delay $\to$ infinity as queues build up
@@ -443,7 +443,7 @@
 - Interface is chosen using **longest prefix matching** - choose the entry with the longest matching prefix of bits
     * There may be multiple matching interfaces, but choose the most *specific* one
 
-![](../../Images/img_20260117_103337.png)
+![](../../../Images/img_20260117_103337.png)
 
 #### Subnets and CIDR
 
@@ -455,7 +455,7 @@
     * Better address management (avoid wasting IPs)
     * Enables hierarchical design (e.g. for ISPs)
 
-![](../../Images/img_20260117_104848.png)
+![](../../../Images/img_20260117_104848.png)
 
 - A subnet is denoted by the **network address** and a **subnet mask**
     * subnet masks are always a continuous set of 1s followed by 0s
@@ -536,7 +536,7 @@
 - **Cons**:
     * NAT is controversial - port numbers should identify processes, not hosts
 
-![](../../Images/img_20260117_110509.png)
+![](../../../Images/img_20260117_110509.png)
 
 ### 4.4 Routing
 

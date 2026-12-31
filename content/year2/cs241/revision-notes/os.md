@@ -76,7 +76,7 @@ The **kernel** is the core part of the OS that provides most of these functions,
 
 - A process goes through different states:
 
-![](../../Images/img_20260114_163156.png)
+![](../../../Images/img_20260114_163156.png)
 
 ### Process Control Block
 
@@ -761,7 +761,7 @@ Philosopher i: {
     * $\tau_{n+1]: \alpha t_n + (1 - \alpha) \tau_n$
     * Expanding gives $\tau_{n+1} = \sum_{i=0}^n \alpha(1-\alpha)^i t_{n-i}$
 
-![](../../Images/img_20260115_110622.png)
+![](../../../Images/img_20260115_110622.png)
 
 - Has two versions:
     * **Non-preemptive SJF** - once chosen, run to end of its burst
@@ -848,7 +848,7 @@ Philosopher i: {
     * cycle is **necessary but not sufficient** for deadlock
     * so detecting cycles isn't sufficient for detecting deadlocks
 
-![](../../Images/img_20260425_225047.png)
+![](../../../Images/img_20260425_225047.png)
 
 ### Deadlock Handling Strategies
 
@@ -880,7 +880,7 @@ Philosopher i: {
 - A state is **safe** if there exists some sequence of process executions that can complete given the currently allocated + available resources
 - Represented as a table of allocations, maximum need, and availability of resources.
 
-![](../../Images/img_20260115_152143.png)
+![](../../../Images/img_20260115_152143.png)
 
 - Algorithm:
 
