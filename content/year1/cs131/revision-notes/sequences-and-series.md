@@ -26,7 +26,7 @@ $$\lim_{n \to \infty } {a_n} = l \hspace{1em} \text{or} \hspace{1em} a_{n} \to l
 
 - Note that $|a_n - l|$ is the distance between the points $a_n$ and $l$ on the real line. The definition says that *no matter how small* a positive number $\epsilon$ is, the numbers $a_n$ will eventually lie between $l-\epsilon$ and $l+\epsilon$.
 
-![Screenshot](../../Images/Pasted_image_20250513151916.png)
+![Screenshot](../../../Images/Pasted_image_20250513151916.png)
 
 **Examples**
 - Any constant sequence $a_n = c$ converges to $c$, since for every $\epsilon > 0$, we have $|a_n-c| = 0 < \epsilon$ for all $n > 1$.
@@ -171,7 +171,7 @@ $$\lim_{n \to \infty } {a_n} = l \hspace{1em} \text{or} \hspace{1em} a_{n} \to l
 - **Note** - the particular solution **cannot** have any terms in common with the complementary function of the homogeneous recurrence.
 - **To mitigate this** - multiply by $n$ until you find a term that works
 
-![Screenshot](../../Images/Pasted_image_20250513175543.png)
+![Screenshot](../../../Images/Pasted_image_20250513175543.png)
 
 ## 3.3 Series
 

@@ -21,7 +21,7 @@
 
 **Example - Floor and Ceiling Functions**
 
-![Screenshot](../../Images/Pasted_image_20250513214415.png)
+![Screenshot](../../../Images/Pasted_image_20250513214415.png)
 
 - We have the following conclusions for any integer $k$:
 
@@ -117,7 +117,7 @@ $$\lim_{ x \to k^+ } \lceil x \rceil  = k+1$$
 
 - We have *Area of triangle OPQ* < *area of sector* < *area of triangle OAB*
 
-![Screenshot](../../Images/Pasted_image_20250513220912.png)
+![Screenshot](../../../Images/Pasted_image_20250513220912.png)
 
 - Or equivalently: $$\frac{1}{2}\cos x \sin x < \frac{1}{2} (x)(1)^2 < \frac{1}{2 }(1)\left( \frac{\sin{x}}{\cos{x}} \right)$$
 - By some algebraic manipulation, we get: $$\cos x < \frac{\sin{x}}{x} < \frac{1}{\cos x}$$
@@ -147,7 +147,7 @@ $$\lim_{ x \to k^+ } \lceil x \rceil  = k+1$$
 - for all $x \in [a,b]$
 - This means that a continuous function on a finite interval always has a *minimum* and *maximum*
 
-![Screenshot](../../Images/Pasted_image_20250513222644.png)
+![Screenshot](../../../Images/Pasted_image_20250513222644.png)
 
 ## 4.2 Differentiation
 
@@ -282,7 +282,7 @@ $$\frac{\partial f(x,y)}{\partial y} = -x\cos xy$$
 - We can **note** that $h(a) = f(a)$ and $h(b) = f(b) - (f(b) - f(a)) = f(a)$. 
 - Hence $h(a) = h(b)$ and we can apply Rolle's theorem
 
-![Screenshot](../../Images/Pasted_image_20250514120139.png)
+![Screenshot](../../../Images/Pasted_image_20250514120139.png)
 
 ### Consequences of the Mean Value Theorem
 
@@ -336,7 +336,7 @@ $$\frac{\partial f(x,y)}{\partial y} = -x\cos xy$$
 5. Determine the behaviour of $f(x)$ as $x \to \pm \infty$
 6. Investigate the nature of $f(x)$ in the neighbourhood of points where $f(x)$ becomes infinite.
 
-![Screenshot](../../Images/Pasted_image_20250514121546.png)
+![Screenshot](../../../Images/Pasted_image_20250514121546.png)
 
 ## 4.4 L'Hopital's Rule, Implicit Differentiation
 
@@ -440,7 +440,7 @@ $$\implies k = f(x + h) - y = f(x + h) - f(x)$$
 - Then we have $m_r \le f(x) \le M_r$ whenever $x_{r-1} \le x \le x_r$, so the area of the graph of $f$ between $x_{r-1}$ and $x_r$ to lie between $(x_r - x_{r-1})m_r$ and $(x_r - x_{r-1})M_r$.
 - To estimate the area under the graph between $a$ and $b$, we sum contributions from all these sub-intervals.
 
-![Screenshot](../../Images/Pasted_image_20250514151157.png)
+![Screenshot](../../../Images/Pasted_image_20250514151157.png)
 
 - For each partition $P = \{x_0, x_1, ..., x_n\}$ of $[a,b]$ we define the lower sum $L(f, P)$ and the upper sum $U(f, P)$ by $$L(f, P) = \sum_{r=1}^n(x_{r}-x_{r-1})m_{r}$$
 $$U(f, P) = \sum_{r=1}^n(x_{r}-x_{r-1})M_{r}$$
@@ -544,7 +544,7 @@ $$ = F(x_{n}) - F(x_{0}) = F(b) - F(a)$$
 - Hence these two functions are related by $$y = \exp(x) \iff x = \log y \hspace{2em} (x \in \mathbb{R}, y > 0)$$
 - We also define $e$ to be the number $\exp(1)$.
 
-![Screenshot](../../Images/Pasted_image_20250514155745.png)
+![Screenshot](../../../Images/Pasted_image_20250514155745.png)
 
 **Properties of the Exponential Function**
 - For any $x,y \in \mathbb{R}$:
@@ -732,4 +732,4 @@ $$-\log(1-x) = x + \frac{x^2}{2} + \frac{x^3}{3} + \dots = \sum_{n=1}^\infty \fr
 
 - The particular solution **MUST NOT** contain terms in the complementary function (solution to the homogenous case), so we multiply by $x$ until we find a unique term
 
-![Screenshot](../../Images/Pasted_image_20250514204420.png)
+![Screenshot](../../../Images/Pasted_image_20250514204420.png)

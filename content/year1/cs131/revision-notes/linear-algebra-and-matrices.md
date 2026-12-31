@@ -287,7 +287,7 @@ $$\text{Column Vector: }\begin{bmatrix} a_{11}\\ a_{21}\\ \cdots \\ a_{m1}\end{b
 	$c_{ij} = \sum_{r=1}^p{a_{ir}b_{rj}} = (a_{i1}, a_{i2}, \cdots, a_{ip}) \cdot (b_{1j}, b_{2j}, \cdots, b_{pj})$
 - i.e. the scalar product of the $i$th row vector of $\textbf{A}$ with the $j$th column vevtor of $\textbf{B}$.
 
-![Screenshot](../../Images/Pasted_image_20250512141233.png)
+![Screenshot](../../../Images/Pasted_image_20250512141233.png)
 
 **Square Matrices**
 - A *square matrix* is a matrix with the same number of rows as columns
@@ -353,8 +353,8 @@ $$\textbf{A}^{-1} = \frac{1}{ad-bc}\begin{bmatrix} d & -b \\ -c & a\end{bmatrix}
 **Augmented Matrices**
 - A common way to write the system of linear equations $\textbf{Ax} = \textbf{b}$ is using an augmented matrix $[\textbf{A}|\textbf{b}]$
 
-![Screenshot](../../Images/Pasted_image_20250512143115.png)
-![Screenshot](../../Images/Pasted_image_20250512143243.png)
+![Screenshot](../../../Images/Pasted_image_20250512143115.png)
+![Screenshot](../../../Images/Pasted_image_20250512143243.png)
 
 - We can use **elementary row operations** to solve a system of equations in the *Augmented Matrix* form
 
@@ -376,7 +376,7 @@ $$\textbf{A}^{-1} = \frac{1}{ad-bc}\begin{bmatrix} d & -b \\ -c & a\end{bmatrix}
 **Elementary Matrices**
 - Elementary row operations can be performed by multiplying a matrix on the left by a suitable "elementary matrix"
 
-![Screenshot](../../Images/Pasted_image_20250512143804.png)
+![Screenshot](../../../Images/Pasted_image_20250512143804.png)
 
 - More generally we define $n \times n$ elementary matrices as follows:
 	1. $\textbf{E}_{ij}$ is obtained from the identity matrix $\textbf{I}$ by interchanging rows $i$ and $j$
@@ -435,7 +435,7 @@ $$a_{11}\begin{vmatrix}a_{22} & a_{23} \\ a_{32} & a_{33}\end{vmatrix} - a_{12}\
 - The $ij$th cofactor $\textbf{A}_{ij}$ of $\textbf{A}$ is defined by: $$\textbf{A}_{ij} = (-1)^{i + j}\textbf{M}_{ij}$$
 - The signs of the coefficient $(-1)^{i+j} = \pm 1$ is the $ij$th element of the alternating sign matrix:
 
-![Screenshot](../../Images/Pasted_image_20250512162716.png)
+![Screenshot](../../../Images/Pasted_image_20250512162716.png)
 
 - This does not mean that the signs of the cofactors follow this pattern. This means that you multiply the $ij$th sign with the $ij$th minor to get the $ij$th cofactor
 
@@ -497,7 +497,7 @@ $$\textbf{B} = a_{i1}\textbf{B}_{i1} + a_{i2}\textbf{B}_{i2} + \cdots + a_{in}\t
 
 **Conclusion** - we can use elementary row operations to compute determinants. For example:
 
-![Screenshot](../../Images/Pasted_image_20250512170446.png)
+![Screenshot](../../../Images/Pasted_image_20250512170446.png)
 
 ### Adjoint Matrix and Matrix Inverse
 

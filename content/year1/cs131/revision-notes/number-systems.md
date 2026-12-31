@@ -39,7 +39,7 @@ $$x_nb^n + x_{n-1}b^{n-1}+\cdots+x^2b^2 + x1b + x_0$$
 
 **Euclidean Algorithm**
 
-![Screenshot](../../Images/Pasted_image_20250511165940.png)
+![Screenshot](../../../Images/Pasted_image_20250511165940.png)
 
 ```pseudocode
 function gcd(a, b):
