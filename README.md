@@ -72,22 +72,23 @@ name of the book and puts Operating Systems before Networks.
 1. Create or edit the Markdown and `note.json` together. Use H1 and H2 for
    headings that should appear in the reader sidebar. Keep image paths
    relative to the Markdown file, for example `../../../Images/diagram.png`.
-2. Map each source to one unique HTML file in
-   [the Tatum render list](.tatum/render-list.json). Use forward slashes
-   and keep outputs under `notes/<year>/<module>/`. These are the CS241
-   entries in that JSON object.
+2. Add each Markdown file to [the Tatum render list](.tatum/render-list.json).
+   Replace the leading `content/` with `notes/` and the final `.md` with
+   `.html`. Keep every directory, the filename stem and the letter case
+   identical. Use forward slashes, including on Windows. This rule also
+   applies to single-page notes. For example, CS241 uses these entries.
 
    ```json
    {
-       "content/year2/cs241/revision-notes/os.md": "notes/year2/cs241/cs241-os.html",
-       "content/year2/cs241/revision-notes/networks.md": "notes/year2/cs241/cs241-networks.html"
+       "content/year2/cs241/revision-notes/os.md": "notes/year2/cs241/revision-notes/os.html",
+       "content/year2/cs241/revision-notes/networks.md": "notes/year2/cs241/revision-notes/networks.html"
    }
    ```
 
-3. When moving a source, update the manifest, image paths and render-list
-   key. Keep the existing HTML path so bookmarks still work. Before removing
-   or renaming an **output**, run `make clean` while the old mapping still
-   exists. Otherwise the old HTML can remain in the module.
+3. Before moving, renaming or deleting a page, run `make clean` while the
+   old mapping still exists. Update `note.json`, relative image links and
+   both sides of the render-list entry. Update links to the page because
+   moving or renaming it changes its URL.
 4. [Rebuild the site](#rerendering-notes), run `npx serve -l 3000` and open
    [the local viewer](http://localhost:3000). Check the module's note count,
    titles, page order, images and maths. For multiple pages, try the sidebar
@@ -96,7 +97,8 @@ name of the book and puts Operating Systems before Networks.
 
 Tatum renders the Markdown using the render list. The index generator then
 reads the note manifests, checks the source files and rendered pages, and
-writes `structure.json`. If a page is missing or duplicated, compare its
+writes `structure.json`. The build rejects any output path that does not
+mirror its source. If a page is missing or duplicated, compare its
 filename, render-list mapping and actual output, including letter case.
 Commit the sources, manifests and render list. The generated HTML and
 `structure.json` are ignored by Git.

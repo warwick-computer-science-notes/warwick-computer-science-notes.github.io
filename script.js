@@ -45,8 +45,6 @@ function renderRoute() {
     return;
   }
   let path = normalize(query);
-  // Preserve the original Fast Notes directory bookmark.
-  if (path === '/year1/cs132/cs132-fast-notes') path = '/year1/cs132/fast-notes';
   if (!Object.hasOwn(index, path)) {
     showError('This page could not be found in the notes library.');
     return;

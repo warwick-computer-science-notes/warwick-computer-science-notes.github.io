@@ -34,12 +34,14 @@ function addNote(table, dir, remainingSources, remainingOutputs) {
         if (!remainingSources.delete(source)) {
             throw new Error(`${manifest}: missing or duplicate source ${source}`);
         }
-        // Preserve published URLs even when the source and HTML folders differ.
-        const output = renderList[source];
-        if (!remainingOutputs.delete(output)) {
-            throw new Error(`${manifest}: missing or duplicate HTML for ${source} (check .tatum/render-list.json)`);
+        const key = dir + '/' + file.replace(/\.md$/, '.html');
+        const output = 'notes' + key;
+        if (renderList[source] !== output) {
+            throw new Error(`.tatum/render-list.json: ${source} must map to ${output}`);
         }
-        const key = output.slice('notes'.length);
+        if (!remainingOutputs.delete(output)) {
+            throw new Error(`${manifest}: missing or duplicate HTML ${output}`);
+        }
         table[key] = { isFile: true, children: [], parent: dir, title: title.trim() };
         note.children.push(key);
     }
