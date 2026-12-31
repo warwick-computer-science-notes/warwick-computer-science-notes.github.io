@@ -268,7 +268,7 @@
 
 - Now we plot them on a graph:
 
-![Screenshot](../../Images/img_20250602_112707.png)
+![Screenshot](../../../Images/img_20250602_112707.png)
 
 - The highest position on the minimum line occurs at the intersection of lines $c_1$ and $c_3$. Hence, we solve $$6-9p = 2p-3$$
 
@@ -287,41 +287,41 @@
 
 - Most cases will have a **unique optimal solution** which use both strategies
 
-![Screenshot](../../Images/img_20250602_113205.png)
+![Screenshot](../../../Images/img_20250602_113205.png)
 
 - Red line is the minimum of the two columns, i.e. the worst case for the row player
 
 #### Pure Strategy
 
-![Screenshot](../../Images/img_20250602_113237.png)
+![Screenshot](../../../Images/img_20250602_113237.png)
 
 - If the highest point occurs at the two lines $p = 0$ or $p = 1$, then we have a pure strategy.
 - In this case, row 1 dominates row 2 and the solution is $(r_1, c_1)$.
 
 #### Total Domination
 
-![Screenshot](../../Images/img_20250602_113335.png)
+![Screenshot](../../../Images/img_20250602_113335.png)
 
 - There can be cases where one column always dominates the other column
 - In this case, $c_1$ dominates $c_2$. The solution is $(r_2, c_1)$.
 
 #### Full Range
 
-![Screenshot](../../Images/img_20250602_113438.png)
+![Screenshot](../../../Images/img_20250602_113438.png)
 
 - There can be cases where all the probability values are optimal.
 - The minimum line is equal to $c_1$, so all $p$ values are optimal.
 
 #### Partial Range
 
-![Screenshot](../../Images/img_20250602_113519.png)
+![Screenshot](../../../Images/img_20250602_113519.png)
 
 - There can be a line segment of optimal $p$ values
 - i.e. there is a sub-interval of $p$ values of $[0,1]$ that produce the optimal result.
 
 #### Triple Intersection
 
-![Screenshot](../../Images/img_20250602_113639.png)
+![Screenshot](../../../Images/img_20250602_113639.png)
 
 - There can be cases where there is a triple intersection at the maximum point.
 - In this case, you can take away the green/blue lines and the maximum point will stay the same. But taking away the red line will result in the maximum point changing.
@@ -330,7 +330,7 @@
 
 - Consider a $2 \times 2$ matrix game, and we plot the graph to find the mixed strategy.
 
-![Screenshot](../../Images/img_20250602_113913.png)
+![Screenshot](../../../Images/img_20250602_113913.png)
 
 - Now consider the line corresponding to a weighted sum of the two lines. This represents the column player's gain.
     * The column player wants to minimise, the row player wants to maximise
@@ -340,7 +340,7 @@
 - The $y$ value of the horizontal line is equal to the **height** of the intersection line
     * i.e. the value of the game for the row and column player is the **same**
 
-![Screenshot](../../Images/img_20250602_114126.png)
+![Screenshot](../../../Images/img_20250602_114126.png)
 
 ## 3.4 Converting a Game to an LP
 

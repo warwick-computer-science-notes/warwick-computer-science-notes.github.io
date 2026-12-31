@@ -1,0 +1,17 @@
+{
+    "title": "Revision Notes",
+    "pages": [
+        {
+            "title": "1. Basics of Linear Programming",
+            "file": "basics-of-linear-programming.md"
+        },
+        {
+            "title": "2. Duality of Linear Programming",
+            "file": "duality-of-linear-programming.md"
+        },
+        {
+            "title": "3. Game Theory",
+            "file": "game-theory.md"
+        }
+    ]
+}

@@ -80,7 +80,7 @@
     * The coefficients of the constraints are transposed
 - There are nuances about the forms of the constraints and the decision variable's signs, given in this table
 
-![Screenshot](../../Images/img_20250531_173011.png)
+![Screenshot](../../../Images/img_20250531_173011.png)
 
 - **TLDR**:
     * $\max \to \min$
@@ -182,7 +182,7 @@
 
 - We can tidy up the dual a bit more to produce:
 
-![Screenshot](../../Images/img_20250601_112930.png)
+![Screenshot](../../../Images/img_20250601_112930.png)
 
 ## 2.3 Duality in LP - Part III (Duality Theorems)
 
@@ -236,7 +236,7 @@
 
 - The primal is unbounded, as shown by this graph:
 
-![Screenshot](../../Images/img_20250601_115829.png)
+![Screenshot](../../../Images/img_20250601_115829.png)
 
 - The dual is infeasible, as $x_1, x_2 \le 0$ but we need $x_1 + x_2 \ge 10$. This is impossible as $x_1 + x_2$ will always be non-positive.
 - This is an example of **Case 2** in the **Strong Duality Theorem**.
@@ -305,7 +305,7 @@
 
 - The **TP** can be represented as a **complete bipartite graph** $K_{mn}$, where edges go from *supply points* to *demand points*, and the weight of each edge is $c_{ij}$.
 
-![Screenshot](../../Images/img_20250601_132239.png)
+![Screenshot](../../../Images/img_20250601_132239.png)
 
 #### LP Formulation
 
@@ -627,7 +627,7 @@
 
 - Examples:
 
-![Screenshot](../../Images/img_20250602_090402.png)
+![Screenshot](../../../Images/img_20250602_090402.png)
 
 * 1. It is a loop
 * 2. It is a loop
@@ -695,7 +695,7 @@ $$\begin{cases}d_{13} = u_1 + v_3 - c_{13} = 0 + 14 - 14 = 0 \\ d_{14} = u_1 + v
     * **Odd variables**: $x_{14}, x_{33}, x_{22}$
     * **Even variables: $x_{34}, x_{23}, x_{12}$
 
-![Screenshot](../../Images/img_20250602_092937.png)
+![Screenshot](../../../Images/img_20250602_092937.png)
 
 - The smallest value among all even variables is $\alpha = 15$. Hence the even variable to leave the current basis is $x_{12}$.
 

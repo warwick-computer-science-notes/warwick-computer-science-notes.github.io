@@ -60,7 +60,7 @@
 
 #### Models
 
-![Screenshot](../../Images/img_20250531_113754.png)
+![Screenshot](../../../Images/img_20250531_113754.png)
 
 - **Development Cycle**:
     1. Modelling
@@ -180,7 +180,7 @@
     3. highlight the feasible region on the graph
 - The **feasible** region contains the optimal solution
 
-![Screenshot](../../Images/img_20250531_142546.png)
+![Screenshot](../../../Images/img_20250531_142546.png)
 
 ### Method 1
 
@@ -190,7 +190,7 @@
     2. Shift the objective function line to find the optimum $z$
     3. For a $\max$ problem, increase $z$ until you find a $z$ such that increasing further makes the line not intersect the feasible region. For a $\min$ problem, decrease $z$ instead.
 
-![Screenshot](../../Images/img_20250531_142759.png)
+![Screenshot](../../../Images/img_20250531_142759.png)
 
 ### Method 2
 
@@ -203,7 +203,7 @@
     * Corresponding values are $z = 0, 40, 45, 50$
     * Hence the maximum $z$ is $z = 50$
 
-![Screenshot](../../Images/img_20250531_142945.png)
+![Screenshot](../../../Images/img_20250531_142945.png)
 
 ### Special Cases in the Graphical Method
 
@@ -216,7 +216,7 @@
         * $x, y \ge 0$
 - All solution points on the **red interval** are optimal with an objective function value of $40$.
 
-![Screenshot](../../Images/img_20250531_143134.png)
+![Screenshot](../../../Images/img_20250531_143134.png)
 
 #### Unbounded Solutions
 
@@ -229,7 +229,7 @@
 - If the **objective function value** is unbounded, the **feasible region** must be unbounded but no the other way round.
 - We could have a $\min$ optimiation and an unbounded feasible region but have a bounded optimal value
 
-![Screenshot](../../Images/img_20250531_143333.png)
+![Screenshot](../../../Images/img_20250531_143333.png)
 
 #### Infeasibility
 
@@ -240,4 +240,4 @@
         * $x, y \ge 0$
 - There is no $(x, y)$ that satisfies all the constraints.
 
-![Screenshot](../../Images/img_20250531_143437.png)
+![Screenshot](../../../Images/img_20250531_143437.png)
