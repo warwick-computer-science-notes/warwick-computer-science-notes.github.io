@@ -25,15 +25,91 @@ Computer Science revision notes collab, organised by year and module. Visit the 
 
 ## Contributing
 
+### Notes and pagination
+
+The library is organised as **year → module → note → page**. Every module
+lists its notes, even when it has only one. The open-book icon identifies a
+note. A single-page note opens directly in the reader. A multi-page note
+opens a list of pages in reading order.
+
+Each note has its own folder under `content/<year>/<module>/`. Keep the
+Markdown files and one `note.json` together. For example, CS241 has one
+note with two pages.
+
+```text
+content/year2/cs241/
+└── revision-notes/
+    ├── note.json
+    ├── os.md
+    └── networks.md
+```
+
+The [CS241 manifest](content/year2/cs241/revision-notes/note.json) sets the
+name of the book and puts Operating Systems before Networks.
+
+```json
+{
+    "title": "Revision Notes",
+    "pages": [
+        { "title": "Operating Systems", "file": "os.md" },
+        { "title": "Networks", "file": "networks.md" }
+    ]
+}
+```
+
+- Use a non-empty title for the note and each page. Each `file` is a Markdown
+  filename relative to the note folder. List every page exactly once.
+- For a single page, use the same format with one entry, as in
+  [CS118](content/year1/cs118/revision-notes/note.json).
+- To add a separate set of notes to a module, create a sibling folder with
+  its own manifest, as in [CS132](content/year1/cs132).
+- To add a chapter to an existing note, add a Markdown file and insert its
+  entry in `pages`. Reorder the array to change the page list, sidebar,
+  header arrows and footer links. Filenames can stay the same.
+
+### Adding or moving a page
+
+1. Create or edit the Markdown and `note.json` together. Use H1 and H2 for
+   headings that should appear in the reader sidebar. Keep image paths
+   relative to the Markdown file, for example `../../../Images/diagram.png`.
+2. Map each source to one unique HTML file in
+   [the Tatum render list](.tatum/render-list.json). Use forward slashes
+   and keep outputs under `notes/<year>/<module>/`. These are the CS241
+   entries in that JSON object.
+
+   ```json
+   {
+       "content/year2/cs241/revision-notes/os.md": "notes/year2/cs241/cs241-os.html",
+       "content/year2/cs241/revision-notes/networks.md": "notes/year2/cs241/cs241-networks.html"
+   }
+   ```
+
+3. When moving a source, update the manifest, image paths and render-list
+   key. Keep the existing HTML path so bookmarks still work. Before removing
+   or renaming an **output**, run `make clean` while the old mapping still
+   exists. Otherwise the old HTML can remain in the module.
+4. [Rebuild the site](#rerendering-notes), run `npx serve -l 3000` and open
+   [the local viewer](http://localhost:3000). Check the module's note count,
+   titles, page order, images and maths. For multiple pages, try the sidebar
+   and both sets of navigation controls. For a single page, check the reader
+   opens without a page list or pagination controls.
+
+Tatum renders the Markdown using the render list. The index generator then
+reads the note manifests, checks the source files and rendered pages, and
+writes `structure.json`. If a page is missing or duplicated, compare its
+filename, render-list mapping and actual output, including letter case.
+Commit the sources, manifests and render list. The generated HTML and
+`structure.json` are ignored by Git.
+
 ### Website viewer
 
-The homepage, directories and reader share `index.html`, `style.css` and the router in `script.js`. Frontend modules in `scripts/` handle directory listings, the reader and the title animation. Their styles live in `styles/`, with the book icon in `assets/`. The reader applies `styles/note.css` to the iframe for responsive layout. Tatum supplies the note colours and typography.
+The homepage, directories and reader share `index.html`, `style.css` and the router in `script.js`. Frontend modules in `scripts/` handle directory listings, the reader and the title animation. Their styles live in `styles/`, with the icons in `assets/`. The reader applies `styles/note.css` to the iframe for responsive layout. Tatum supplies the note colours and typography.
 
 Use the existing `?note=` URLs when sharing a directory or note. The viewer accepts both Windows and Linux path separators. When adding frontend files, check the artifact assembly step in `.github/workflows/pages.yml` so the PR preview and deployed site include them.
 
 ### Rerendering Notes
 
-Markdown note files are located in the `content/` directory, separated by year and module. The rendered HTML notes are located in the `notes/` directory. Building requires [Tatum](https://github.com/BlueTot/tatum), Node.js, and GNU Make.
+Building requires [Tatum](https://github.com/BlueTot/tatum), Node.js and GNU Make. The GitHub Pages workflow uses Node.js 24.
 
 From the repository root, rebuild the complete website with:
 
@@ -68,67 +144,3 @@ node scripts/update-dir-structure.js
 Generated pages in `notes/` and the generated `structure.json` are ignored by Git. A pull request targeting `main` runs `.github/workflows/pages.yml` to clean and build the site. The build result appears as the `build` check on the PR, and the `pr-site` artifact can be downloaded from the workflow run. PRs do not deploy. A push to `main` runs the same build and deploys the resulting site as a GitHub Pages artifact. The workflow can also be started manually from the repository's **Actions** tab.
 
 In the GitHub repository settings, set **Pages > Build and deployment > Source** to **GitHub Actions**. Build and deployment results are shown in the repository's **Actions** tab. To require the build before merging, add the `build` job as a required status check in the protection rules for `main`.
-
-### Adding a markdown file
-
-To render a new markdown file, add a line to `.tatum/render-list.json` in the format `"<markdown path>": "<html path>`. For example:
-
-```json
-"content/year2/cs275/notes.md": "notes/year2/cs275/cs275-revision-notes.html"
-```
-
-### Note folders in CS118 and CS132
-
-These two modules use one folder per note, even for a single page. Each folder
-contains its Markdown files and a `note.json` manifest. For example,
-[CS118 Revision Notes](content/year1/cs118/revision-notes/note.json) uses
-
-```json
-{
-    "title": "Revision Notes",
-    "pages": [
-        { "title": "Revision Notes", "file": "revision-notes.md" }
-    ]
-}
-```
-
-The viewer shows each note as an open book and uses the array order for its
-pages. Modules always list their notes, even when there is only one.
-Selecting a single-page note opens the reader directly. See
-[CS132 Fast Notes](content/year1/cs132/fast-notes/note.json) for a multi-page example.
-
-When migrating a module, move all of its notes together and update relative
-image paths. Update the source keys in `.tatum/render-list.json` and keep the
-existing HTML paths within the module so bookmarks still work. Each rendered
-page must belong to exactly one note. Other modules still use the format below.
-
-### Paginated modules
-
-Run `make clean`, then `make build`, then `node scripts/update-dir-structure.js --demo`.
-Start the preview server and open [Year 1 / Sample](http://localhost:3000/?note=/year1/sample).
-Run `node scripts/update-dir-structure.js` again to hide the sample from navigation.
-The normal build still renders its HTML.
-
-To paginate a module, give each topic its own Markdown file and render-list entry.
-Add a [pages.json](content/year1/sample/pages.json) array in the same directory.
-Each entry needs a `title` and a local Markdown filename in `file`. List every rendered
-page in the folder exactly once. Array order controls the module listing and the Back and Next
-links. Back is omitted on the first page and Next on the last. Folders without a manifest retain
-their existing sorting and have no pagination.
-
-#### Migration plan
-
-1. Pilot CS131. Start with Number Systems, Linear Algebra and Matrices, Sequences and
-   Series, and Calculus. Split long topics further at subsection boundaries, for
-   example vectors and bases (2.1-2.4), matrix operations (2.5-2.8), and linear
-   transformations and eigenvalues (2.9-2.11).
-2. Keep the existing HTML URL for the opening page. Preserve the original wording,
-   numbering, examples, proofs and equations. Promote topic and subsection headings
-   to H1 and H2 for the reader. Keep each proof, list and maths block together.
-3. Compare the concatenated sources in manifest order with the original, allowing
-   only heading depth and boundary whitespace changes. Check links, images and
-   anchors across splits. Remove obsolete generated files before changing mappings.
-4. Clean-build and test direct links, the section list, Next and browser Back on
-   desktop and mobile. Compare initial HTML size and load time with the original.
-   Repeat module by module. Keep independent sets of notes in separate folders
-   when they need different reading orders.

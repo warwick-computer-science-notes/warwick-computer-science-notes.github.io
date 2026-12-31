@@ -1,5 +1,0 @@
-[
-    { "title": "Linear search", "file": "search.md" },
-    { "title": "Binary search", "file": "halving.md" },
-    { "title": "Choosing a search algorithm", "file": "comparison.md" }
-]

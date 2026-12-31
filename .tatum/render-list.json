@@ -1,7 +1,4 @@
 {
-    "content/year1/sample/search.md": "notes/year1/sample/linear-search.html",
-    "content/year1/sample/halving.md": "notes/year1/sample/binary-search.html",
-    "content/year1/sample/comparison.md": "notes/year1/sample/comparison.html",
     "content/year1/cs118/revision-notes/revision-notes.md": "notes/year1/cs118/cs118-revision-notes.html",
     "content/year1/cs126/revision-notes/cs126-revision-notes.md": "notes/year1/cs126/cs126-revision-notes.html",
     "content/year1/cs130/revision-notes/cs130-revision-notes.md": "notes/year1/cs130/cs130-revision-notes.html",

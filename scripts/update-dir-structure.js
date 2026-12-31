@@ -2,12 +2,28 @@ const fs = require('fs');
 const path = require('path');
 const renderList = require('../.tatum/render-list.json');
 
-function addPages(table, dir, manifest, pages, remaining) {
+function filesUnder(root, pattern) {
+    return fs.readdirSync(root, { recursive: true, withFileTypes: true })
+        .filter(entry => entry.isFile() && pattern.test(entry.name))
+        .map(entry => path.join(entry.parentPath, entry.name).split(path.sep).join('/'));
+}
+
+function folder(parent) {
+    return { isFile: false, children: [], parent };
+}
+
+function addNote(table, dir, remainingSources, remainingOutputs) {
+    const manifest = 'content' + dir + '/note.json';
+    const { title, pages } = JSON.parse(fs.readFileSync(manifest, 'utf8')) ?? {};
+    if (typeof title !== 'string' || !title.trim()) throw new Error(`${manifest}: missing note title`);
     if (!Array.isArray(pages) || !pages.length) {
-        throw new Error(`${manifest} must contain a non-empty array of pages`);
+        throw new Error(`${manifest}: expected a non-empty pages array`);
     }
 
-    const ordered = [];
+    const parent = path.posix.dirname(dir);
+    const note = { ...folder(parent), type: 'note', title: title.trim(), paginated: pages.length > 1 };
+    table[parent].children.push(dir);
+    table[dir] = note;
     for (const page of pages) {
         const { title, file } = page ?? {};
         if (typeof title !== 'string' || !title.trim() ||
@@ -15,69 +31,60 @@ function addPages(table, dir, manifest, pages, remaining) {
             throw new Error(`${manifest}: expected a title and a local Markdown filename`);
         }
         const source = 'content' + dir + '/' + file;
-        const key = renderList[source]?.replace(/^notes\//, '/');
-        if (!fs.existsSync(source) || !remaining.delete(key) || !/\.html$/i.test(key)) {
-            throw new Error(`${manifest}: missing or duplicate page for ${source} (check .tatum/render-list.json)`);
+        if (!remainingSources.delete(source)) {
+            throw new Error(`${manifest}: missing or duplicate source ${source}`);
         }
+        // Preserve published URLs even when the source and HTML folders differ.
+        const output = renderList[source];
+        if (!remainingOutputs.delete(output)) {
+            throw new Error(`${manifest}: missing or duplicate HTML for ${source} (check .tatum/render-list.json)`);
+        }
+        const key = output.slice('notes'.length);
         table[key] = { isFile: true, children: [], parent: dir, title: title.trim() };
-        ordered.push(key);
-    }
-    table[dir].children = ordered;
-    table[dir].paginated = ordered.length > 1;
-}
-
-function checkRemaining(manifest, remaining) {
-    if (remaining.size) {
-        throw new Error(`${manifest}: unlisted entries: ${[...remaining].join(', ')}`);
+        note.children.push(key);
     }
 }
 
-// A note owns its pages even when their original HTML URLs predate the note folder.
-function addNotes(table, dir) {
-    const source = 'content' + dir;
-    if (!fs.existsSync(source)) return false;
-    const notes = fs.readdirSync(source).filter(name => fs.existsSync(path.join(source, name, 'note.json')));
-    if (!notes.length) return false;
-    if (fs.existsSync(path.join(source, 'pages.json'))) {
-        throw new Error(`${source}: cannot mix pages.json with note folders`);
-    }
-    const remaining = new Set(fs.readdirSync('notes' + dir, { recursive: true })
-        .filter(file => /\.html$/i.test(file))
-        .map(file => dir + '/' + file.split(path.sep).join('/')));
-    for (const name of notes) {
-        const key = dir + '/' + name;
-        const manifest = 'content' + key + '/note.json';
-        const { title, pages } = JSON.parse(fs.readFileSync(manifest, 'utf8'));
-        if (typeof title !== 'string' || !title.trim()) throw new Error(`${manifest}: missing note title`);
-        table[dir].children.push(key);
-        table[key] = { type: 'note', title: title.trim(), isFile: false, children: [], parent: dir };
-        addPages(table, key, manifest, pages, remaining);
-    }
-    checkRemaining(source, remaining);
-    return true;
+function checkRemaining(files) {
+    if (files.size) throw new Error(`Files missing from note manifests: ${[...files].join(', ')}`);
 }
 
-function toJson(dir, table = {}, parent = null) {
-    table[dir] = { isFile: false, children: [], parent };
-    if (dir.split('/').length === 3 && addNotes(table, dir)) return table;
-    for (const item of fs.readdirSync('notes' + dir, { withFileTypes: true })) {
-        const key = path.posix.join(dir, item.name);
-        if (key === '/year1/sample' && !process.argv.includes('--demo')) continue;
-        if (item.isDirectory()) {
-            table[dir].children.push(key);
-            toJson(key, table, dir);
-        } else if (/\.html$/i.test(item.name)) {
-            table[dir].children.push(key);
-            table[key] = { isFile: true, children: [], parent: dir };
+function buildIndex() {
+    const table = { '/': folder(null) };
+    const sources = new Set();
+    const modules = new Map();
+    for (const file of filesUnder('content', /^(?:note\.json|.*\.md)$/i)) {
+        if (/\.md$/i.test(file)) {
+            sources.add(file);
+            continue;
         }
+        const parts = file.split('/');
+        if (parts.length !== 5 || parts[4] !== 'note.json' || /\.html$/i.test(parts[3])) {
+            throw new Error(`${file}: expected content/<year>/<module>/<note>/note.json`);
+        }
+        const dir = '/' + parts[1] + '/' + parts[2];
+        if (!modules.has(dir)) modules.set(dir, []);
+        modules.get(dir).push(dir + '/' + parts[3]);
     }
-    const manifest = path.join('content', dir, 'pages.json');
-    if (fs.existsSync(manifest)) {
-        const remaining = new Set(table[dir].children);
-        addPages(table, dir, manifest, JSON.parse(fs.readFileSync(manifest, 'utf8')), remaining);
-        checkRemaining(manifest, remaining);
+
+    for (const source of Object.keys(renderList)) {
+        if (!sources.has(source)) throw new Error(`.tatum/render-list.json: missing source ${source}`);
     }
+
+    for (const [dir, notes] of modules) {
+        const year = path.posix.dirname(dir);
+        if (!table[year]) {
+            table['/'].children.push(year);
+            table[year] = folder('/');
+        }
+        table[year].children.push(dir);
+        table[dir] = folder(year);
+        const outputs = new Set(filesUnder('notes' + dir, /\.html$/i));
+        for (const note of notes) addNote(table, note, sources, outputs);
+        checkRemaining(outputs);
+    }
+    checkRemaining(sources);
     return table;
 }
 
-fs.writeFileSync('structure.json', JSON.stringify(toJson('/'), null, 2));
+fs.writeFileSync('structure.json', JSON.stringify(buildIndex(), null, 2));

@@ -110,7 +110,7 @@ Use `examples/proof.md` as the canonical source of complete proof patterns befor
 
 ## Adding and checking notes
 
-When adding a new source note that belongs on the site, add its source-to-output mapping to `.tatum/render-list.json`. Keep the output beneath `notes/` and give it an `.html` extension.
+Keep each note in `content/<year>/<module>/<note>/` with a `note.json` containing a title and a non-empty ordered `pages` array. Give each page a title and a local Markdown filename in `file`. List each page exactly once, even for a single-page note. Map each Markdown source in `.tatum/render-list.json` to a unique HTML output under `notes/<year>/<module>/`. Keep existing output paths stable for bookmarks. See the Notes and pagination section of README.md.
 
 After edits that affect rendering, run from the repository root:
 
