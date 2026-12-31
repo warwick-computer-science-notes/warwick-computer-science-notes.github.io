@@ -163,7 +163,7 @@
 	- **Affected Users** - how many people will be affected?
 	- **Discoverability** - how easy is it to discover the threat?
 
-![Screenshot](../../Images/Pasted_image_20250515100302.png)
+![Screenshot](../../../Images/Pasted_image_20250515100302.png)
 
 ##### Quantitative Methods
 
@@ -179,7 +179,7 @@
 	- *Control Status*
 		- Foot on brake & In Park
 
-![Screenshot](../../Images/Pasted_image_20250515100608.png)
+![Screenshot](../../../Images/Pasted_image_20250515100608.png)
 
 - This can only tell us the probability an attack will occur. Afterwards, we still have to determine the amount of harm that it will cause, and we will get some form of **measurable risk**
 
@@ -241,7 +241,7 @@
 	- `Data Encryption Standard` (DES)
 	- `Advanced Encryption Standard` (AES)
 
-![Screenshot](../../Images/Pasted_image_20250515103228.png)
+![Screenshot](../../../Images/Pasted_image_20250515103228.png)
 
 #### Technique 1 - Steganography
 
@@ -316,7 +316,7 @@
 	- The keyword version can be applied any number of times
 	- Double transposition is where the keyword permutation process is applied **twice** to give a stronger result
 
-	![Screenshot](../../Images/Pasted_image_20250515114559.png)
+	![Screenshot](../../../Images/Pasted_image_20250515114559.png)
 
 #### Technique 4 - Substitution
 
@@ -348,7 +348,7 @@
 
 - For example, the **Vigenère Cipher** uses a table where you lookup the plaintext character and the keystream character to get the ciphertext character
 
-![Screenshot](../../Images/Pasted_image_20250515155958.png)
+![Screenshot](../../../Images/Pasted_image_20250515155958.png)
 
 - **Advantages**
 	- much more resilient to frequency analysis
@@ -400,7 +400,7 @@
 - A *block cipher* encrypts blocks of data one at a time (e.g. DES)
 - A *stream cipher* encrypts each input element (bit or byte) one at a time, producing the matching output element as the process goes along
 
-![Screenshot](../../Images/Pasted_image_20250515161226.png)
+![Screenshot](../../../Images/Pasted_image_20250515161226.png)
 
 ##### Specification
 
@@ -416,7 +416,7 @@
 
 #### The Feistel Approach Overview
 
-![Screenshot](../../Images/Pasted_image_20250515162020.png)
+![Screenshot](../../../Images/Pasted_image_20250515162020.png)
 
 ##### Algorithm
 1. Plaintext block is split into two equal parts $(L_0, R_0)$ each of 32 bits
@@ -433,7 +433,7 @@
 
 #### Subkey Generation
 
-![Screenshot](../../Images/Pasted_image_20250515162556.png)
+![Screenshot](../../../Images/Pasted_image_20250515162556.png)
 
 ##### Algorithm
 - Perform `PC-1` (permuted choice $1$)
@@ -455,7 +455,7 @@
 
 #### Round Function (Feistel Function)
 
-![Screenshot](../../Images/Pasted_image_20250515163209.png)
+![Screenshot](../../../Images/Pasted_image_20250515163209.png)
 
 ##### There are 4 operations in this function
 
@@ -505,7 +505,7 @@
 
 #### Matrix Operations
 
-![Screenshot](../../Images/Pasted_image_20250515165055.png)
+![Screenshot](../../../Images/Pasted_image_20250515165055.png)
 
 ##### 1. Substitution -`SubBytes`
 - Involves splitting the input into bytes and passing each through a **substitution box** (S-box)
@@ -513,7 +513,7 @@
 - Each byte from the input is replaced by a Sub-Byte using an 8-bit substitution box (essentially a lookup table)
 - The $128$-bit block size is represented as a $4 \times 4$ matrix of bytes ($128/16 = 8$)
 
-![Screenshot](../../Images/Pasted_image_20250515165104.png)
+![Screenshot](../../../Images/Pasted_image_20250515165104.png)
 
 ##### 2. Permutation - `ShiftRows`
 - Each row of the $128$-bit internal state of the cipher is shifted by a certain offset
@@ -521,13 +521,13 @@
 - This results in each column of the output state composed of bytes from each column of the input state
 - ***NOTE*** - this is important to avoid the columns being encrypted independently, because that would make AES into 4 independent block ciphers
 
-![Screenshot](../../Images/Pasted_image_20250515165238.png)
+![Screenshot](../../../Images/Pasted_image_20250515165238.png)
 
 ##### 3. Mixing - `MixColumns`
 - The output matrix of the `ShiftRows` step is pre-multiplied by a fixed matrix to mix the columns
 - This helps with diffusion as if you change one cell, the entire output column will change (from matrix multiplication)
 
-![Screenshot](../../Images/Pasted_image_20250515165516.png)
+![Screenshot](../../../Images/Pasted_image_20250515165516.png)
 
 ##### 4. Round Key - `AddRoundKey`
 - The only operation in AES that directly operates on the AES round key
@@ -542,7 +542,7 @@
 
 ### Common Secret Key Encryption Algorithms
 
-![Screenshot](../../Images/Pasted_image_20250515165842.png)
+![Screenshot](../../../Images/Pasted_image_20250515165842.png)
 
 - Note that **PGP** used to use **IDEA** as an encryption algorithm but now uses more common algorithms such as **AES** and **3DES**
 
@@ -754,14 +754,14 @@ CN=Ligang He
 3. If $B$'s certificate is genuine, $B$'s public key contained in $B$'s certificate is genuine
 - This is one way authentication, where $A$ **can authenticate** $B$'s identity
 
-![Screenshot](../../Images/img_20250524_102759.png)
+![Screenshot](../../../Images/img_20250524_102759.png)
 
 ##### Strong Authentication with Certificate
 - $A$'s certificate proves that public key belongs to $A$
 - Use $A$'s public key to verify the message is really signed by $A$'s private key
 - If so, the message must come from $A$
 
-![Screenshot](../../Images/img_20250524_102825.png)
+![Screenshot](../../../Images/img_20250524_102825.png)
 
 ##### Authentication Chain
 - In addition to issuing certificates to users, the CA can also set up a sub-CA, e.g. CA1.
@@ -775,7 +775,7 @@ CN=Ligang He
     3. B uses CA1's public key to verify A's digital certificate
     4. B uses A's public key to verify the integrity of the signed message
 
-![Screenshot](../../Images/img_20250524_102842.png)
+![Screenshot](../../../Images/img_20250524_102842.png)
 
 #### Web of Trust
 
@@ -802,10 +802,10 @@ CN=Ligang He
     * or by at least $n$ users with **marginal** trust set by A, where $n$ is predefined in the web of trust scheme
 
 - Example: when at least one user signed with **full** trust. Trust is *inherited* and *cumulative*
-![Screenshot](../../Images/img_20250524_143221.png)
+![Screenshot](../../../Images/img_20250524_143221.png)
 
 - Example: when $n$ users sign with **marginal** trust
-![Screenshot](../../Images/img_20250524_143538.png)
+![Screenshot](../../../Images/img_20250524_143538.png)
 
 ##### Distance Requirements
 
@@ -814,10 +814,10 @@ CN=Ligang He
 - **However**, if the trust level is *ultimate* throughout, it breaks the restriction of threshold distance
 
 - Example: when the chain distance is greater than the threshold (which is $3$ in this example)
-![Screenshot](../../Images/img_20250524_144059.png)
+![Screenshot](../../../Images/img_20250524_144059.png)
 
 - Example: when *ultimate* trust breaks the restriction
-![Screenshot](../../Images/img_20250524_144143.png)
+![Screenshot](../../../Images/img_20250524_144143.png)
 
 #### Certificate Authority vs Web of Trust
 
@@ -1046,7 +1046,7 @@ $$\text{Time} = \text{(Total Combinations)}/\text{Speed}$$
 - Emails can be **intercepted** on insecure networks (packet sniffers)
     * Poor key-generation (if email is not correctly encrypted) - this compromises email confidentiality
 
-![Screenshot](../../Images/img_20250524_181744.png)
+![Screenshot](../../../Images/img_20250524_181744.png)
 
 #### Solutions to Problems
 
@@ -1088,7 +1088,7 @@ $$\text{Time} = \text{(Total Combinations)}/\text{Speed}$$
     * `GnuPG` (Gnu Privacy Guard) - open source implementation of `OpenPGP`
     * Windows version `Gpg4Win`
 
-![Diagram of PGP Encryption Scheme](../../Images/img_20250524_190118.png)
+![Diagram of PGP Encryption Scheme](../../../Images/img_20250524_190118.png)
 
 ## 7. Password Cracking
 
@@ -1225,7 +1225,7 @@ $$ h (R_k \to) p'_1 (R_1 \to) ... (R_2 \to) ... (R_{k-1} \to) ...$$
 - If the password is not found, continue until finally $R_1$ is first applied.
 - If the password still cannot be found, we say that the password of thegiven hash **is not embedded in the rainbow table**, and we are not able to find it.
 
-![Screenshot](../../Images/img_20250525_155640.png)
+![Screenshot](../../../Images/img_20250525_155640.png)
 
 ### Defence
 
@@ -1276,7 +1276,7 @@ $$H(p + s_1), H(p + s_2), ..., H(p + s_n)$$
     6. Home directory (absolute path)
     7. Command / shell (absolute path), e.g. `/bin/bash` for user shells, `nologin` for `sysadmin`.
 
-![Screenshot](../../Images/img_20250525_160619.png)
+![Screenshot](../../../Images/img_20250525_160619.png)
 
 ##### Shadow File
 
@@ -1315,7 +1315,7 @@ $6$JVGtK2Il$/s.5q4M1WN/ekw2rM26OHId9TPELOcPMmHG.E7zCzSbalzVPgPPGUIB7f7/2mTfj/Lg3
     * Object examples: file, directories, TCP ports, memory segments, IO devices
 - An entity may both be a subject **and** an object
 
-![General procedure of access control](../../Images/img_20250525_162536.png)
+![General procedure of access control](../../../Images/img_20250525_162536.png)
 - **NOTE** - the user who owns the process is called **principal**
 
 #### Principles of Access Control
@@ -1432,7 +1432,7 @@ $6$JVGtK2Il$/s.5q4M1WN/ekw2rM26OHId9TPELOcPMmHG.E7zCzSbalzVPgPPGUIB7f7/2mTfj/Lg3
 
 - Each *subject* is assigned a security label (**clearance**) - $L(s)$
 
-![Security Labels](../../Images/img_20250525_171309.png)
+![Security Labels](../../../Images/img_20250525_171309.png)
 
 #### Examples
 
@@ -1492,8 +1492,8 @@ $$(c_1, X_1) \le (c_2, X_2) \space \text{iff} \space c_1 \le c_2 \land X_1 \subs
 - **"Information only flows upwards"** - i.e. data is kept secret and not leaked
     * Corresponds to information can only flow from $L_1$ to $L_2$ only if $L_2 \ge L_1$
 
-![Screenshot](../../Images/img_20250525_174737.png)
-![Screenshot](../../Images/img_20250525_174748.png)
+![Screenshot](../../../Images/img_20250525_174737.png)
+![Screenshot](../../../Images/img_20250525_174748.png)
 
 #### Implementation of MAC in Linux
 
@@ -1784,14 +1784,14 @@ GMT; Path=/docs; Domain=.example.com; Secure; HttpOnly; HostOnly`.
     * `Hostonly`: Cookie is only sent when the root domain is requested, e.g. `www.example.com` not subdomain like `foo.example.com`
     * `Secure`: Cookie is sent only when `https` protocol is used to request a URL
 
-![Screenshot](../../Images/img_20250525_220245.png)
+![Screenshot](../../../Images/img_20250525_220245.png)
 
 ### HTTPS Protocol
 
 - Runs on top of **SSL** (secure sockets layer) or **TLS** (transport alyer security)
 - Makes use of **SSL**/**TLS** to provide authentication, confidentiality and integrity.
 
-![Screenshot](../../Images/img_20250525_220526.png)
+![Screenshot](../../../Images/img_20250525_220526.png)
 
 #### TLS / SSL
 
@@ -1843,7 +1843,7 @@ GMT; Path=/docs; Domain=.example.com; Secure; HttpOnly; HostOnly`.
 5. Server creates the webpage based on the data obtained
 6. Server composes and sends the http response message
 
-![Screenshot](../../Images/img_20250525_223441.png)
+![Screenshot](../../../Images/img_20250525_223441.png)
 
 ### Cookies-Related Security Attacks
 
@@ -1904,7 +1904,7 @@ GMT; Path=/docs; Domain=.example.com; Secure; HttpOnly; HostOnly`.
 
 > The OS sits between the hardware and its applications and manages the interaction between application and hardware resources. It is the **lowest level software** in a machine.
 
-![Screenshot](../../Images/img_20250526_075623.png)
+![Screenshot](../../../Images/img_20250526_075623.png)
 
 ##### Embedded
 
@@ -1918,7 +1918,7 @@ GMT; Path=/docs; Domain=.example.com; Secure; HttpOnly; HostOnly`.
         * Multiple guest domains share resources with other guest domains (resources are *virtualised*)
     * Can interact with other VMs
 
-![Screenshot](../../Images/img_20250526_080350.png)
+![Screenshot](../../../Images/img_20250526_080350.png)
 
 ##### Non-Embedded
 
@@ -1927,7 +1927,7 @@ GMT; Path=/docs; Domain=.example.com; Secure; HttpOnly; HostOnly`.
     * Translates an instruction in Guest OS to an instruction that can run in host OS
 - **Slower** than embedded, as each instruction has to be translated
 
-![Screenshot](../../Images/img_20250526_080026.png)
+![Screenshot](../../../Images/img_20250526_080026.png)
 
 #### Abstraction of Physical Resources
 

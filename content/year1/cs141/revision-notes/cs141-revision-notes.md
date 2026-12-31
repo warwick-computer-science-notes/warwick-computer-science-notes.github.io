@@ -1623,7 +1623,7 @@ type String = [Char]
 
 - Each node is either a leaf (empty) or an internal node with one or two children.
 
-![Screenshot](../../Images/img_20250608_165402.png)
+![Screenshot](../../../Images/img_20250608_165402.png)
 
 #### Functor Instance
 
@@ -1744,7 +1744,7 @@ type String = [Char]
 - Implementing `fmap` for `BinTree` has no problem, but implementing `fmap` for `OrdTree` can cause problems, as the invariant could be broken:
     * we have preserved the structure, but the binary search tree invariant has been broken!
 
-![Screenshot](../../Images/img_20250608_171013.png)
+![Screenshot](../../../Images/img_20250608_171013.png)
 
 #### Note
 
@@ -1983,7 +1983,7 @@ type String = [Char]
 - The relationships bweteen subtypes form a **disconnected graph**, sometimes known as the *typeclass hierarchy*
 - Arrow means "is a subclass of"
 
-![Screenshot](../../Images/img_20250608_214953.png)
+![Screenshot](../../../Images/img_20250608_214953.png)
 
 ## 17. Semigroup and Monoid
 
@@ -2220,7 +2220,7 @@ type String = [Char]
         f <> g = \x -> f x <> g x
     ```
 
-![Screenshot](../../Images/img_20250609_101004.png)
+![Screenshot](../../../Images/img_20250609_101004.png)
 
 - An example:
 
