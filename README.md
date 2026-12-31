@@ -112,6 +112,8 @@ Use the existing `?note=` URLs when sharing a directory or note. The viewer acce
 
 Building requires [Tatum](https://github.com/BlueTot/tatum), Node.js and GNU Make. The GitHub Pages workflow uses Node.js 24.
 
+Run `make test` from the repository root to run the regression tests with Node.js and GNU Make. CI runs these tests before installing Tatum and building the site.
+
 From the repository root, rebuild the complete website with:
 
 ```bash

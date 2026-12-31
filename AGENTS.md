@@ -14,7 +14,7 @@ See the [README](README.md#contributing) for the manual build steps and GitHub P
 
 ## CI and deployment
 
-The [GitHub Pages workflow](.github/workflows/pages.yml) runs `make clean && make build`. Pull requests targeting `main` get the `build` check and a downloadable `pr-site` preview artifact. Pushes to `main` and manual runs build and deploy to GitHub Pages.
+The [GitHub Pages workflow](.github/workflows/pages.yml) runs `make test` before `make clean && make build`. Pull requests targeting `main` get the `build` check and a downloadable `pr-site` preview artifact. Pushes to `main` and manual runs build and deploy to GitHub Pages.
 
 ## Branches and commits
 
